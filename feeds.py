@@ -60,7 +60,7 @@ JOBS = [(sid, lang, cands, None) for sid, lang, cands in SITES] + [(sid, lang, [
 YT = json.load(open('yt.json', encoding='utf-8'))  # your literature channels on YouTube
 YL = {'marathi': 'mr', 'hindi': 'hi', 'urdu': 'ur', 'perform': 'hi', 'fest': 'und', 'world': 'en'}
 seen = set(db.get('seenChannels', []))
-def add(sid, lang, posts, kind, author):
+def add(sid, lang, posts, kind, author, old=False):
     global added
     for p in posts:
         i = fid(p['url'])
@@ -68,7 +68,7 @@ def add(sid, lang, posts, kind, author):
         d = p['date']
         try: d = datetime.datetime.strptime(d[:25].strip(), '%a, %d %b %Y %H:%M:%S').strftime('%Y-%m-%d')
         except Exception: d = d[:10] if re.match(r'\d{4}-\d\d-\d\d', d) else ''
-        db['items'].insert(0, {'id': i, 'url': p['url'], 'title': p['title'], 'author': p['author'] or author, 'source': sid, 'skind': kind, 'lang': lang, 'date': d, 'desc': p['desc'], 'people': [], 'found': now, 'by': 'claude'})
+        db['items'].insert(0, {'id': i, 'url': p['url'], 'title': p['title'], 'author': p['author'] or author, 'source': sid, 'skind': kind, 'lang': lang, 'date': d, 'desc': p['desc'], 'people': [], 'found': now, 'by': 'claude', **({'old': 1} if old else {})})
         have.add(i); added += 1
 for sid, lang, cands, pat in JOBS:
     got = None; why = []
@@ -79,6 +79,16 @@ for sid, lang, cands, pat in JOBS:
         except Exception as e: why.append(f'{u} -> not a feed: {raw[:60]!r}')
     report.append(f'{sid}: ' + (f'{len(got)} posts in feed' if got is not None else 'NO FEED FOUND | ' + ' ; '.join(why)))
     add(sid, lang, got or [], 'other', '')
+    # first time a site works: walk back through its feed pages to the very first post (WordPress ?paged=N)
+    if got and not pat and sid not in db.setdefault('backfilled', []):
+        base = next((u for u in cands if not why or all(not w.startswith(u + ' ') for w in why)), cands[0]); n_old = 0
+        for pg in range(2, 1500):
+            try: more = parse(fetch1(base + ('&' if '?' in base else '?') + 'paged=%d' % pg))
+            except Exception: break
+            if not more: break
+            before = added; add(sid, lang, more, 'other', '', old=True); n_old += added - before
+            if added == before and pg > 3: break
+        db['backfilled'].append(sid); report.append(f'{sid}: back to the first post, {n_old} older posts kept')
 yt_ok = yt_bad = 0
 for c in YT:
     u = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + c['cid']

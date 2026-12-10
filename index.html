@@ -1903,10 +1903,10 @@ function inboxHTML(){
   else if (!S.demo && S.mode === 'cloud' && !S.canAdmin) body = `<p class="empty">${esc(tt('आवक फक्त या कलाकृतीच्या मालकाला दिसते.', 'The inbox is visible only to the owner of this artifact.'))}</p>`;
   else if (!list.length && f === 'new' && S.mode === 'local' && !S.demo) body = `<p class="empty">${esc(tt('नवं काही नाही. इथे आवक radar.json मधून येते: Claude च्या साप्ताहिक शोधाची प्रत, अ‍ॅप अद्ययावत केलं की नवी येते. स्वतः सापडलेले दुवे खाली जोडा; ते या उपकरणावरच राहतात.', 'Nothing new. Here the inbox comes from radar.json, a snapshot of Claude’s weekly discovery; a fresh one arrives when the app is updated. Add links you find yourself below; they stay on this device.'))}</p>`;
   else if (!list.length) body = `<p class="empty">${esc(f === 'new' ? tt('नवं काही नाही. Claude दर आठवड्याला तुमच्या स्रोतांमध्ये, यूट्यूबवर आणि मराठी, हिंदी, उर्दू साहित्यिक बातम्यांत शोध घेतो; नवं सापडलं की इथे येईल: शीर्षक, लेखक, दुवा आणि एका ओळीत काय आहे ते.', 'Nothing new. Every week Claude searches your sources, YouTube and Marathi, Hindi and Urdu literary news; what is new lands here: title, author, link and one line on what it is.') : tt('इथे काही नाही.', 'Nothing here.'))}</p>`;
-  else if (sxOk === 'all' && skeys.length > 1) body = schips + skeys.map((k, i) => { const g = list.filter(r => (r.source || '') === k); return `<details class="subgrp" data-sg="rx${esc(k)}"${(OPEN['sg:rx' + k] ?? (i === 0)) ? ' open' : ''}><summary><b>${esc(sname(k))}</b> <span class="note small">${fnum(g.length)}</span></summary>${g.map(radarItem).join('')}</details>`; }).join('');
-  else body = schips + list.map(radarItem).join('');
+  else if (sxOk === 'all' && skeys.length > 1) body = schips + skeys.map((k, i) => { const g = list.filter(r => (r.source || '') === k); return `<details class="subgrp" data-sg="rx${esc(k)}"${(OPEN['sg:rx' + k] ?? (i === 0)) ? ' open' : ''}><summary><b>${esc(sname(k))}</b> <span class="note small">${fnum(g.length)}</span></summary>${g.slice(0, 30).map(radarItem).join('')}${g.length > 30 ? `<div style="margin:6px 0">${btn('rxS', tt(`सगळे ${fnum(g.length)} पाहा`, `See all ${g.length}`), 'ghost', `data-k="${esc(k)}"`)}</div>` : ''}</details>`; }).join('');
+  else { const n = S.rxN || 100; body = schips + list.slice(0, n).map(radarItem).join('') + (list.length > n ? `<div style="margin-top:8px">${btn('rxMore', tt('आणखी दाखवा', 'Show more'), 'ghost')}</div>` : ''); }
   return `<section><div class="sp"><h2>${esc(tt('आवक', 'Inbox'))}</h2><span class="note small">${esc(tt('शोधासाठी, पुरावा म्हणून नव्हे', 'for discovery, not as evidence'))}</span></div>
-  <div class="chips" role="group" style="margin-bottom:8px">${[['new', 'नवं', 'New'], ['later', 'नंतर', 'Later'], ['kept', 'वहीत घेतलं', 'Kept'], ['dismissed', 'सोडलेलं', 'Let go']].map(([k, m, e]) => `<button type="button" class="cat" data-a="rxF" data-k="${k}" aria-pressed="${f === k}">${esc(tt(m, e))} ${esc(fnum(counts[k] || 0))}</button>`).join('')}</div>
+  <div class="chips" role="group" style="margin-bottom:8px">${[['new', 'नवं', 'New'], ['archive', 'जुने लेख', 'Older posts'], ['later', 'नंतर', 'Later'], ['kept', 'वहीत घेतलं', 'Kept'], ['dismissed', 'सोडलेलं', 'Let go']].map(([k, m, e]) => `<button type="button" class="cat" data-a="rxF" data-k="${k}" aria-pressed="${f === k}">${esc(tt(m, e))} ${esc(fnum(counts[k] || 0))}</button>`).join('')}</div>
   ${body}
   <details style="margin-top:12px"><summary class="note">${esc(tt('स्वतः सापडलेला दुवा जोडा', 'Add a link you found yourself'))}</summary><div class="form" data-f="rx">${field('rxU', 'https://…', inp('rxU', 'https://', '', 'type="url"'))}${field('rxT', esc(tt('शीर्षक', 'Title')), inp('rxT', ''))}<div class="grid2">${field('rxA', esc(tt('लेखक', 'Author')), inp('rxA', ''))}${field('rxS', esc(tt('स्रोत', 'Source')), sel('rxS', opt('', tt('इतर', 'Other'), val('rxS')) + srcList().map(x => opt(x.id, tt(x.name, x.en || x.name), val('rxS'))).join('')))}${field('rxK', esc(tt('प्रकार', 'Kind')), sel('rxK', listOpts(RKIND, val('rxK', 'poem'))))}</div><div class="row"><button type="button" class="ink" data-a="radarAdd" data-primary>${esc(tt('आवकेत ठेवा', 'Put in the inbox'))}</button></div></div></details></section>`;
 }
@@ -3316,7 +3316,8 @@ const openToast = (msg, hash) => toast(msg, {label: tt('उघडा', 'Open'), 
 
 /* inbox */
 ACT.rxF = b => { D.rxF = b.dataset.k; paint(); };
-ACT.rxS = b => { D.rxS = b.dataset.k; paint(); };
+ACT.rxS = b => { D.rxS = b.dataset.k; S.rxN = 100; paint(); };
+ACT.rxMore = () => { S.rxN = (S.rxN || 100) + 200; paint(); };
 ACT.radarSt = b => radarSet(b.dataset.id, {status: b.dataset.s, decidedAt: nowISO()});
 ACT.radarPerson = b => {
   const name = b.dataset.n, ty = ET[b.dataset.t] ? b.dataset.t : 'Person';
@@ -4659,7 +4660,7 @@ async function pwaSave({filename, data}){
 function loadFeed(){
   fetch('radar.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => {
     const list = j && Array.isArray(j.items) ? j.items : [];
-    S.feed = list.filter(x => x && okId(x.id) && safeUrl(x.url) && typeof x.title === 'string').map(x => ({id: x.id, url: x.url, title: String(x.title).slice(0, 300), author: String(x.author || '').slice(0, 200), source: String(x.source || ''), skind: String(x.skind || 'other'), lang: String(x.lang || ''), date: String(x.date || ''), found: String(x.found || ''), desc: String(x.desc || '').slice(0, 600), people: (Array.isArray(x.people) ? x.people : []).filter(p => p && typeof p.name === 'string').slice(0, 8).map(p => ({name: p.name.slice(0, 120), role: String(p.role || 'Person')})), status: 'new', by: x.by === 'you' ? 'you' : 'claude'}));
+    S.feed = list.filter(x => x && okId(x.id) && safeUrl(x.url) && typeof x.title === 'string').map(x => ({id: x.id, url: x.url, title: String(x.title).slice(0, 300), author: String(x.author || '').slice(0, 200), source: String(x.source || ''), skind: String(x.skind || 'other'), lang: String(x.lang || ''), date: String(x.date || ''), found: String(x.found || ''), desc: String(x.desc || '').slice(0, 600), people: (Array.isArray(x.people) ? x.people : []).filter(p => p && typeof p.name === 'string').slice(0, 8).map(p => ({name: p.name.slice(0, 120), role: String(p.role || 'Person')})), status: x.old ? 'archive' : 'new', by: x.by === 'you' ? 'you' : 'claude'}));
     S.ver++; paint();
     /* keep every post ever shown, in the notebook itself (so it is in backups too), once the notebook is open */
     let n = 0; const arcNow = () => {
