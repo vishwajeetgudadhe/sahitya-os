@@ -20,29 +20,32 @@ def fid(url):  # same id the app makes from a link
         if not x: return 'z' + o
 def text(e): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', e or ''))).strip()
 def fetch(u):
-    rq = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 SahityaOS-feeds'})
+    rq = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'Accept': 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*'})
     return urllib.request.urlopen(rq, timeout=25).read()
 def parse(raw):
-    root = ET.fromstring(raw); out = []
+    raw = raw.lstrip(b'\xef\xbb\xbf \r\n\t'); root = ET.fromstring(raw); out = []
     for it in root.iter():
         tag = it.tag.split('}')[-1]
         if tag not in ('item', 'entry'): continue
         g = {c.tag.split('}')[-1]: c for c in it}
         link = (g['link'].text or g['link'].get('href') or '').strip() if 'link' in g else ''
+        if link.startswith('http://'): link = 'https://' + link[7:]
         if not link.startswith('https://'): continue
         out.append({'url': link, 'title': text(g['title'].text if 'title' in g else '')[:300],
                     'desc': text((g.get('description') if g.get('description') is not None else g.get('summary')).text if (g.get('description') is not None or g.get('summary') is not None) else '')[:400],
                     'author': text(g['creator'].text if 'creator' in g else '')[:120],
-                    'date': text((g.get('pubDate') or g.get('published') or g.get('updated')).text if (g.get('pubDate') is not None or g.get('published') is not None or g.get('updated') is not None) else '')})
+                    'date': text(next((g[k].text for k in ('pubDate', 'published', 'updated', 'date') if k in g), ''))})
     return out
 db = json.load(open('radar.json', encoding='utf-8'))
-have = {x['id'] for x in db['items']}; now = datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'); added = 0; report = []
+have = {x['id'] for x in db['items']}; now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'); added = 0; report = []
 for sid, lang, cands in SITES:
-    got = None
+    got = None; why = []
     for u in cands:
-        try: got = parse(fetch(u)); break
-        except Exception: continue
-    report.append(f'{sid}: ' + (f'{len(got)} posts in feed' if got is not None else 'NO FEED FOUND'))
+        try: raw = fetch(u)
+        except Exception as e: why.append(f'{u} -> {str(e)[:80]}'); continue
+        try: got = parse(raw); break
+        except Exception as e: why.append(f'{u} -> not a feed: {raw[:60]!r}')
+    report.append(f'{sid}: ' + (f'{len(got)} posts in feed' if got is not None else 'NO FEED FOUND | ' + ' ; '.join(why)))
     for p in got or []:
         i = fid(p['url'])
         if i in have or not p['title']: continue
