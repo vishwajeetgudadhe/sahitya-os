@@ -1,0 +1,167 @@
+{
+ "v": 1,
+ "made": "2026-12-10",
+ "note": "Snapshot of Claude's discovery inbox for Sahitya OS. The app merges it with what you decide and add on the device.",
+ "items": [
+  {
+   "id": "z1kxi58f",
+   "url": "https://www.nobelprize.org/prizes/literature/2026/carson/lecture/",
+   "title": "Kinds of Who",
+   "author": "Anne Carson",
+   "source": "nobelprize.org",
+   "skind": "video",
+   "lang": "en",
+   "date": "2026-12-07",
+   "desc": "ॲन कार्सन यांचं नोबेल व्याख्यान, ७ डिसेंबर २०२६. मजकूर इंग्रजी आणि स्वीडिशमध्ये; nobelprize.org वर व्याख्यानांचे व्हिडिओही. यूट्यूब विद्यापीठात घेण्याजोगं.",
+   "people": [
+    {
+     "name": "Anne Carson",
+     "role": "Writer"
+    }
+   ],
+   "found": "2026-12-09T15:00:00Z",
+   "by": "claude"
+  },
+  {
+   "id": "z17a1hmh",
+   "url": "https://newsonair.gov.in/senior-litterateur-sharan-kumar-limbale-elected-president-of-100th-marathi-sahitya-sammelan/",
+   "title": "Senior litterateur Sharan Kumar Limbale elected President of 100th Marathi Sahitya Sammelan",
+   "author": "",
+   "source": "newsonair.gov.in",
+   "skind": "news",
+   "lang": "en",
+   "date": "2026-11-24",
+   "desc": "शंभराव्या अखिल भारतीय मराठी साहित्य संमेलनाच्या अध्यक्षपदी शरणकुमार लिंबाळे यांची निवड; संमेलन जानेवारी २०२७ मध्ये पुण्यात.",
+   "people": [
+    {
+     "name": "शरणकुमार लिंबाळे",
+     "role": "Writer"
+    }
+   ],
+   "found": "2026-12-09T15:00:00Z",
+   "by": "claude"
+  },
+  {
+   "id": "z1z0fc13",
+   "url": "https://openthemagazine.com/books/anne-carson-scholar-poet-trespasser-2",
+   "title": "Anne Carson: Scholar, Poet, Trespasser",
+   "author": "",
+   "source": "openthemagazine.com",
+   "skind": "criticism",
+   "lang": "en",
+   "date": "",
+   "desc": "नोबेलनंतरचा समीक्षालेख: कार्सन होमर, पॉल सेलान, सिमोन वेल आणि व्हर्जिनिया वुल्फ यांच्याकडे स्मारकं म्हणून नव्हे, सहकारी समकालीन म्हणून पाहतात, हा मुद्दा.",
+   "people": [
+    {
+     "name": "Anne Carson",
+     "role": "Writer"
+    },
+    {
+     "name": "Paul Celan",
+     "role": "Writer"
+    }
+   ],
+   "found": "2026-12-09T15:00:00Z",
+   "by": "claude"
+  },
+  {
+   "id": "zdo2krg",
+   "url": "https://www.timeout.com/delhi/news/jashn-e-rekhta-returns-to-delhi-this-january-for-its-11th-edition-102126",
+   "title": "Jashn-e-Rekhta returns to Delhi this January for its 11th edition",
+   "author": "",
+   "source": "timeout.com",
+   "skind": "news",
+   "lang": "en",
+   "date": "",
+   "desc": "रेख़्ता फ़ाउंडेशनचा उर्दू भाषा-साहित्याचा ‘जश्न-ए-रेख़्ता’, अकरावी आवृत्ती: २९ ते ३१ जानेवारी २०२७, दिल्ली.",
+   "people": [],
+   "found": "2026-12-09T15:00:00Z",
+   "by": "claude"
+  },
+  {
+   "id": "z155lcd7",
+   "url": "https://rekhta.org/videos/best-young-urdu-poets-mushaira-live-at-jashn-e-rekhta/",
+   "title": "Best Young Urdu Poets Mushaira Live at Jashn-e-Rekhta",
+   "author": "",
+   "source": "rekhta",
+   "skind": "video",
+   "lang": "ur",
+   "date": "",
+   "desc": "जश्न-ए-रेख़्तामधला नव्या उर्दू कवींचा मुशायरा. यूट्यूब विद्यापीठात घेऊन उतारा जोडता येईल.",
+   "people": [],
+   "found": "2026-12-09T15:00:00Z",
+   "by": "claude"
+  },
+  {
+   "id": "z8iou51",
+   "url": "https://rekhta.org/poets/20-young-poet-from-india",
+   "title": "20 Young Poets from India",
+   "author": "",
+   "source": "rekhta",
+   "skind": "other",
+   "lang": "ur",
+   "date": "",
+   "desc": "रेख़्तावरची नव्या पिढीतल्या उर्दू कवींची यादी: जन्मवर्ष, शहर आणि एका ओळीत ओळख. नवे कवी शोधण्यासाठी.",
+   "people": [],
+   "found": "2026-12-09T15:00:00Z",
+   "by": "claude"
+  },
+  {
+   "id": "z13lmnr4",
+   "url": "https://www.counterview.net/2026/04/the-aesthetic-of-new-pain-transforming.html?m=1",
+   "title": "The aesthetic of new pain…",
+   "author": "",
+   "source": "counterview.net",
+   "skind": "criticism",
+   "lang": "en",
+   "date": "",
+   "desc": "‘समालोचन’मध्ये एप्रिल २०२६ मध्ये प्रकाशित झालेल्या कुमार अंबुज यांच्या बारा कवितांवरचा इंग्रजी लेख: वैयक्तिक जखमा आणि सामाजिक रचना यांची गुंफण.",
+   "people": [
+    {
+     "name": "कुमार अंबुज",
+     "role": "Writer"
+    }
+   ],
+   "found": "2026-12-09T15:00:00Z",
+   "by": "claude"
+  },
+  {
+   "id": "z1qs7qqu",
+   "url": "https://www.counterview.net/2026/04/chromatographies-of-self-gender-labour.html?m=1",
+   "title": "Chromatographies of self…",
+   "author": "",
+   "source": "counterview.net",
+   "skind": "criticism",
+   "lang": "en",
+   "date": "",
+   "desc": "‘समालोचन’मध्ये प्रकाशित झालेल्या दीप्ती कुशवाह यांच्या आठ कवितांवरचा इंग्रजी लेख: स्व, लिंगभाव आणि श्रम.",
+   "people": [
+    {
+     "name": "दीप्ती कुशवाह",
+     "role": "Writer"
+    }
+   ],
+   "found": "2026-12-09T15:00:00Z",
+   "by": "claude"
+  },
+  {
+   "id": "z76madl",
+   "url": "https://www.hindwi.org/poets/sanskar-piplawa",
+   "title": "लंबी कविताओं पर खुलकर हुई बहस : ‘अर्थात्’ की पाँचवीं कड़ी रही ख़ास",
+   "author": "संस्कार पीपलवा",
+   "source": "hindwi",
+   "skind": "debate",
+   "lang": "hi",
+   "date": "2026-04-27",
+   "desc": "हिन्दवीच्या ‘बेला’मधला वृत्तांत: ‘अर्थात्’च्या पाचव्या भागात दीर्घ कवितेवर झालेली चर्चा. दुवा लेखकाच्या पानावर नेतो, तिथे हा लेख आहे.",
+   "people": [
+    {
+     "name": "संस्कार पीपलवा",
+     "role": "Writer"
+    }
+   ],
+   "found": "2026-12-09T15:00:00Z",
+   "by": "claude"
+  }
+ ]
+}

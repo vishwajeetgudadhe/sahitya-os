@@ -1,0 +1,20 @@
+{
+  "name": "साहित्य OS",
+  "short_name": "साहित्य OS",
+  "description": "भेटींची वही: a Marathi writer's notebook of encounters with literature, with a library of veterans, works, lectures, reading trails and a year's plan.",
+  "lang": "mr",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#c8a274",
+  "categories": ["books", "education", "productivity"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
