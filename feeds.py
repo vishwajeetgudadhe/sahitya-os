@@ -1,4 +1,4 @@
-"""Checks each site's feed and adds new posts to radar.json (run by GitHub every few hours)."""
+ """Checks each site's feed and adds new posts to radar.json (run by GitHub every few hours)."""
 import json, time, urllib.request, xml.etree.ElementTree as ET, datetime, html, re
 SITES = [  # (source id, language, feed addresses to try in order)
  ('rekhta', 'ur', ['https://blog.rekhta.org/feed', 'https://www.rekhta.org/feed']),
@@ -42,13 +42,16 @@ def parse(raw):
                     'date': text(next((g[k].text for k in ('pubDate', 'published', 'updated', 'date') if k in g), ''))})
     return out
 PAGES = [  # sites without a feed: read the listing page itself (source id, language, page, link pattern)
- ('hindwi', 'hi', 'https://www.hindwi.org/bela', r'https://www\.hindwi\.org/bela/[a-z0-9-]+'),
+ ('hindwi', 'hi', 'https://www.hindwi.org/bela', r'(?:https://www\.hindwi\.org)?/bela/[A-Za-z0-9%-]+'),
 ]
 def page_posts(u, pat):
     h = fetch(u).decode('utf-8', 'replace'); out = {}
-    for m in re.finditer(r'<a[^>]+href="(' + pat + r')"[^>]*>(.*?)</a>', h, re.S):
+    base = re.match(r'https://[^/]+', u).group(0)
+    for m in re.finditer(r'<a[^>]+href=["\'](' + pat + r')["\'][^>]*>(.*?)</a>', h, re.S):
+        k = m.group(1) if m.group(1).startswith('https://') else base + m.group(1)
         t = text(m.group(2))
-        if len(t) > 3 and not out.get(m.group(1)): out[m.group(1)] = t
+        if len(t) > 3 and not out.get(k): out[k] = t
+    if not out: print('hindwi page sample:', len(h), 'chars;', re.findall(r'bela/[^"\'\s<>]{3,60}', h)[:5])
     return [{'url': k, 'title': v, 'desc': '', 'author': '', 'date': ''} for k, v in out.items() if v]
 db = json.load(open('radar.json', encoding='utf-8'))
 have = {x['id'] for x in db['items']}; now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'); added = 0; report = []
