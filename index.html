@@ -56,6 +56,7 @@ img{max-width:100%}
 #nav a{flex:none;padding:11px 15px 10px;border-radius:10px 10px 0 0;color:var(--kink);text-decoration:none;font:600 16px/1.2 var(--sans)}
 #nav a:hover{background:color-mix(in srgb,var(--bg) 30%,transparent)}
 #nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+@media (max-width:640px){#nav{margin:4px -4px 0;gap:0}#nav a{flex:1 1 auto;padding:11px 6px 10px;text-align:center;font-size:15px}}
 .demo-bar{background:var(--vwash);color:var(--ink);border-bottom:1.5px dashed var(--vio)}
 .demo-bar div{max-width:1240px;margin:0 auto;padding:10px max(4vw,16px);display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;font-size:15px}
 .wrap{max-width:1240px;margin:0 auto;padding:26px max(4vw,16px) 72px}
@@ -877,17 +878,24 @@ function route(){
   const n = ['home', 'archive', 'return', 'discover', 'tube', 'social', 'reading', 'graph', 'trails', 'atlas', 'entities', 'workshop', 'ghazal', 'craft', 'lab', 'words', 'voice', 'dossiers', 'charter', 'data', 'close', 'arts', 'shelf', 'lives', 'mags', 'essays', 'know'].includes(h) ? h : 'discover';
   return {name: n === 'data' ? 'charter' : n, arg: n === 'data' ? 'data' : null, key: n};
 }
-const NAV = [['discover', 'शोध', 'Discover'], ['graph', 'नाती', 'Relations'], ['workshop', 'लेखनशाळा', 'Workshop'], ['shelf', 'ग्रंथालय', 'Library'], ['dossiers', 'मतांतरे', 'Dossiers'], ['charter', 'संहिता', 'Charter']];
-const NAVMAP = {enc: 'archive', ent: 'graph', trail: 'graph', trails: 'graph', atlas: 'graph', entities: 'graph', dos: 'dossiers', tr: 'workshop', lab: 'workshop', ghazal: 'workshop', craft: 'workshop', words: 'workshop', voice: 'workshop', work: 'workshop', tube: 'discover', social: 'discover', reading: 'discover', video: 'discover', vet: 'graph', ctrail: 'graph', close: 'workshop', arts: 'discover', lives: 'shelf', mags: 'shelf', essays: 'shelf', know: 'shelf'};
+/* six rooms, by what you came to do */
+const NAV = [['discover', 'आवक', 'Inbox'], ['close', 'वाचन', 'Read'], ['tube', 'ऐका-पाहा', 'Watch & listen'], ['atlas', 'लेखक', 'Writers'], ['workshop', 'लेखन', 'Write'], ['charter', 'वही', 'Notebook']];
 const SUB = {
-  shelf: [['shelf', 'माझं कपाट', 'My shelf'], ['lives', 'चरित्रं', 'Lives'], ['mags', 'नियतकालिकं', 'Magazines'], ['essays', 'काव्यशास्त्र व समीक्षा', 'Poetics & criticism'], ['know', 'इतिहास व विज्ञान', 'History & science']],
-  discover: [['discover', 'स्रोत आणि आवक', 'Sources & inbox'], ['tube', 'विद्यापीठ', 'YouTube University'], ['social', 'समकालीन रडार', 'Contemporary radar'], ['reading', 'वाचनयादी', 'Reading list'], ['arts', 'चित्र आणि संगीत', 'Painting & music']],
-  graph: [['graph', 'जाळं', 'Web'], ['trails', 'मार्ग', 'Trails'], ['atlas', 'साहित्य-नकाशा', 'Literary atlas'], ['entities', 'घटक', 'Entities']],
-  workshop: [['workshop', 'हस्तलिखितं', 'Manuscripts'], ['close', 'सूक्ष्म वाचन', 'Close reading'], ['ghazal', 'गझल व वृत्त', 'Ghazal & prosody'], ['craft', 'तंत्र', 'Craft'], ['lab', 'अनुवाद', 'Translation'], ['words', 'शब्दसंपदा', 'Vocabulary'], ['voice', 'आवाज', 'Voice']]
+  discover: [['discover', 'स्रोत आणि आवक', 'Sources & inbox'], ['social', 'समकालीन रडार', 'Contemporary radar']],
+  close: [['close', 'आठवड्याचा कवी', 'Poet of the week'], ['shelf', 'माझं कपाट', 'My shelf'], ['reading', 'वाचनयादी', 'Reading list'], ['essays', 'काव्यशास्त्र व समीक्षा', 'Poetics & criticism'], ['know', 'इतिहास व विज्ञान', 'History & science'], ['dossiers', 'मतांतरे', 'Debates']],
+  tube: [['tube', 'यूट्यूब विद्यापीठ', 'YouTube University'], ['arts', 'चित्र आणि संगीत', 'Painting & music']],
+  atlas: [['atlas', 'साहित्य-नकाशा', 'Literary atlas'], ['lives', 'चरित्रं', 'Lives'], ['trails', 'वाचनमार्ग', 'Reading trails'], ['graph', 'नात्यांचं जाळं', 'Web of links'], ['entities', 'सगळे घटक', 'All entries']],
+  workshop: [['workshop', 'हस्तलिखितं', 'Manuscripts'], ['craft', 'तंत्र', 'Craft'], ['ghazal', 'गझल व वृत्त', 'Ghazal & prosody'], ['lab', 'अनुवाद', 'Translation'], ['words', 'शब्दसंपदा', 'Vocabulary'], ['voice', 'आवाज', 'Voice'], ['mags', 'नियतकालिकं', 'Where to publish']],
+  charter: [['charter', 'संहिता', 'Charter'], ['data', 'डेटा, प्रत व यंत्र', 'Data, backup & machine'], ['archive', 'जुन्या नोंदी', 'Old entries'], ['home', 'नवी नोंद', 'New entry']]
 };
-const SUBOF = {video: 'tube', work: 'workshop', tr: 'lab', ent: 'entities', trail: 'trails', vet: 'atlas', ctrail: 'trails'};
-function subnav(group, active){
-  return `<nav class="subnav" aria-label="${esc(tt('उपविभाग', 'Sub-sections'))}">${SUB[group].map(([k, m, e]) => `<a href="#${k}"${k === (SUBOF[active] || active) ? ' aria-current="page"' : ''}>${esc(tt(m, e))}</a>`).join('')}</nav>`;
+const SUBOF = {video: 'tube', work: 'workshop', tr: 'lab', ent: 'entities', trail: 'trails', vet: 'atlas', ctrail: 'trails', enc: 'archive', dos: 'dossiers', return: 'archive'};
+const NAVMAP = {};
+for (const [g, items] of Object.entries(SUB)) for (const [k] of items) NAVMAP[k] = g;
+for (const [k, v] of Object.entries(SUBOF)) NAVMAP[k] = NAVMAP[v];
+function subnav(){
+  const r = route(), a = SUBOF[r.name] || r.key, g = Object.keys(SUB).find(x => SUB[x].some(([k]) => k === a));
+  if (!g) return '';
+  return `<nav class="subnav" aria-label="${esc(tt('उपविभाग', 'Sub-sections'))}">${SUB[g].map(([k, m, e]) => `<a href="#${k}"${k === a ? ' aria-current="page"' : ''}>${esc(tt(m, e))}</a>`).join('')}</nav>`;
 }
 const PRIN = {
   depth: ['वेगाआधी खोली', 'Depth before speed', 'वाचा, पुन्हा वाचा, समजून घ्या.', 'Read, reread and understand.'],
@@ -903,7 +911,7 @@ function render(full){
   const r = route();
   const V = ROUTES[r.name] || ROUTES.home;
   let parts;
-  try { parts = V(r.arg); }
+  try { parts = V(r.arg); if (!parts.some(x => x[0] === 'sub')){ const sn = subnav(); if (sn) parts.unshift(['sub', sn]); } }
   catch (e) { console.error(e); parts = [['err', `<p class="note">${esc(tt('हे पान दाखवताना अडचण आली.', 'Something went wrong showing this page.'))}</p>`]]; }
   const view = $('#view');
   const cls = 'wrap v-' + r.name;
