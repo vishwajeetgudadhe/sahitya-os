@@ -36,14 +36,24 @@ def parse(raw):
                     'author': text(g['creator'].text if 'creator' in g else '')[:120],
                     'date': text(next((g[k].text for k in ('pubDate', 'published', 'updated', 'date') if k in g), ''))})
     return out
+PAGES = [  # sites without a feed: read the listing page itself (source id, language, page, link pattern)
+ ('hindwi', 'hi', 'https://www.hindwi.org/bela', r'https://www\.hindwi\.org/bela/[a-z0-9-]+'),
+]
+def page_posts(u, pat):
+    h = fetch(u).decode('utf-8', 'replace'); out = {}
+    for m in re.finditer(r'<a[^>]+href="(' + pat + r')"[^>]*>(.*?)</a>', h, re.S):
+        t = text(m.group(2))
+        if len(t) > 3 and not out.get(m.group(1)): out[m.group(1)] = t
+    return [{'url': k, 'title': v, 'desc': '', 'author': '', 'date': ''} for k, v in out.items() if v]
 db = json.load(open('radar.json', encoding='utf-8'))
 have = {x['id'] for x in db['items']}; now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'); added = 0; report = []
-for sid, lang, cands in SITES:
+JOBS = [(sid, lang, cands, None) for sid, lang, cands in SITES] + [(sid, lang, [u], pat) for sid, lang, u, pat in PAGES]
+for sid, lang, cands, pat in JOBS:
     got = None; why = []
     for u in cands:
         try: raw = fetch(u)
         except Exception as e: why.append(f'{u} -> {str(e)[:80]}'); continue
-        try: got = parse(raw); break
+        try: got = page_posts(u, pat) if pat else parse(raw); break
         except Exception as e: why.append(f'{u} -> not a feed: {raw[:60]!r}')
     report.append(f'{sid}: ' + (f'{len(got)} posts in feed' if got is not None else 'NO FEED FOUND | ' + ' ; '.join(why)))
     for p in got or []:
