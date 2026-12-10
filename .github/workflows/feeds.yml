@@ -1,0 +1,18 @@
+name: Check feeds
+on:
+  schedule:
+    - cron: '17 */4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  feeds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 feeds.py
+      - run: |
+          git config user.name "feeds"
+          git config user.email "feeds@users.noreply.github.com"
+          git add radar.json
+          git diff --cached --quiet || (git commit -m "New posts from feeds" && git push)
