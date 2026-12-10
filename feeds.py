@@ -8,6 +8,7 @@ SITES = [  # (source id, language, feed addresses to try in order)
  ('nayapath', 'hi', ['https://nayapath.in/feed/']),
  ('vagartha', 'hi', ['https://vagartha.bharatiyabhashaparishad.org/feed/']),
  ('naandipath', 'hi', ['https://naandipath.in/feed/']),
+ ('sammukh', 'hi', ['https://sammukh.com/feed/', 'https://www.sammukh.com/feed/', 'https://sammukh.com/rss']),
  ('sadhana', 'mr', ['https://www.weeklysadhana.in/feed/', 'http://www.weeklysadhana.in/feed/']),
 ]
 def fid(url):  # same id the app makes from a link
