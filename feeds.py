@@ -1,7 +1,6 @@
 """Checks each site's feed and adds new posts to radar.json (run by GitHub every few hours)."""
-import json, urllib.request, xml.etree.ElementTree as ET, datetime, html, re
+import json, time, urllib.request, xml.etree.ElementTree as ET, datetime, html, re
 SITES = [  # (source id, language, feed addresses to try in order)
- ('hindwi', 'hi', ['https://www.hindwi.org/feed', 'https://www.hindwi.org/blog/feed', 'https://www.hindwi.org/rss']),
  ('rekhta', 'ur', ['https://blog.rekhta.org/feed', 'https://www.rekhta.org/feed']),
  ('samalochan', 'hi', ['https://samalochan.com/feed/']),
  ('sadaneera', 'hi', ['https://sadaneera.com/feed/']),
@@ -20,8 +19,14 @@ def fid(url):  # same id the app makes from a link
         if not x: return 'z' + o
 def text(e): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', e or ''))).strip()
 def fetch(u):
+    for n in range(3):
+        try: return fetch1(u)
+        except Exception as e:
+            if n == 2 or '404' in str(e) or 'CERTIFICATE' in str(e): raise
+            time.sleep(10)
+def fetch1(u):
     rq = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'Accept': 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*'})
-    return urllib.request.urlopen(rq, timeout=25).read()
+    return urllib.request.urlopen(rq, timeout=60).read()
 def parse(raw):
     raw = raw.lstrip(b'\xef\xbb\xbf \r\n\t'); root = ET.fromstring(raw); out = []
     for it in root.iter():
