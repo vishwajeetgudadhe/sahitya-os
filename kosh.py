@@ -106,7 +106,7 @@ def ur_norm(s):
 
 
 # ---------------------------------------------------------------- 1) WordNet ----------------------------------------------------------------
-IWN_URL = 'https://www.dropbox.com/s/t29eqq19nt5eygs/iwn_data.tar.gz?dl=1'
+IWN_URLS = ['https://dl.dropboxusercontent.com/s/t29eqq19nt5eygs/iwn_data.tar.gz', 'https://www.dropbox.com/s/t29eqq19nt5eygs/iwn_data.tar.gz?raw=1', 'https://www.dropbox.com/s/t29eqq19nt5eygs/iwn_data.tar.gz?dl=1']
 POS = {'hindi': {'NOUN': 'संज्ञा', 'VERB': 'क्रिया', 'ADJECTIVE': 'विशेषण', 'ADVERB': 'क्रिया-विशेषण'},
        'marathi': {'NOUN': 'नाम', 'VERB': 'क्रियापद', 'ADJECTIVE': 'विशेषण', 'ADVERB': 'क्रियाविशेषण'}}
 LINE = re.compile(r'^([0-9]+)\t(.+?)\t(.*)\t([A-Za-z_]+)\s*$')
@@ -150,15 +150,16 @@ def wn_write(prefix, syn, idx):
 
 def wordnet(meta):
     print('--- WordNet: downloading the IndoWordNet data (about 31 MB)', flush=True)
-    try:
-        raw = get(IWN_URL, binary=True, timeout=300)
-    except Exception as e:
-        print('WordNet download failed:', e); return False
-    print('downloaded', len(raw), 'bytes', flush=True)
-    try:
-        tf = tarfile.open(fileobj=io.BytesIO(raw), mode='r:*')
-    except Exception as e:
-        print('not a tar.gz file:', e, raw[:200]); return False
+    tf = None
+    for url in IWN_URLS:
+        try:
+            raw = get(url, binary=True, timeout=300)
+            print(url, 'downloaded', len(raw), 'bytes', flush=True)
+            tf = tarfile.open(fileobj=io.BytesIO(raw), mode='r:*'); break
+        except Exception as e:
+            print('  not usable:', str(e)[:200])
+    if tf is None:
+        print('WordNet could not be downloaded; Platts still works.'); return False
     names = tf.getnames()
     ok = True
     for lang, prefix in (('hindi', 'h'), ('marathi', 'm')):
@@ -226,6 +227,17 @@ def fields(head_html, hint, body):
 def entries(page, lead=None):
     page = re.sub(r'(?is)<(script|style|head|nav|form)\b.*?</\1>', ' ', page)
     out = []
+    if '<hw>' in page:
+        for m in re.finditer(r'<span class=["\']new_p["\']>(.*?)</span>\s*</div>', page, re.S):
+            raw = m.group(1)
+            h = re.search(r'<hw>(.*?)</hw>', raw, re.S)
+            if not h: continue
+            pa = re.search(r'<pa>(.*?)</pa>', h.group(1), re.S)
+            ro = re.search(r'<i>(.*?)</i>', h.group(1), re.S)
+            body = clean(raw)
+            dv = DVRUN.search(clean(h.group(1))) or DVRUN.search(body.split('[')[0][:90])
+            if pa: out.append([ur_norm(clean(pa.group(1))), dv.group(0) if dv else '', clean(ro.group(1)) if ro else '', body[:4000]])
+        if out: return out
     chunks = BLOCK.split(page)
     if len(chunks) > 1:
         for blk in chunks[1:]:
@@ -348,7 +360,7 @@ if __name__ == '__main__':
     except Exception: pass
     ok = True
     if ONLY in ('', 'wordnet'): ok = wordnet(meta) and ok
-    if ONLY in ('', 'platts'): ok = platts(meta) and ok
+    if ONLY == 'platts' or (ONLY == '' and (meta.get('pl') or 0) < 60000): ok = platts(meta) and ok
     meta['built'] = time.strftime('%Y-%m-%d')
     dump(os.path.join(OUT, 'meta.json'), meta)
     print('meta:', meta)
