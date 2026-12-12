@@ -5655,7 +5655,7 @@ async function gdFlush(app){
       if (!j || !j.ok) throw new Error(j && j.err === 'secret' ? 'secret' : (j && j.err) || 'error');
       const sent = new Map(batch.map(b => [b.id, JSON.stringify(b)])), done = new Set(j.done || []);
       gdSetQ(app, gdQ(app).filter(x => !(done.has(x.id) && sent.get(x.id) === JSON.stringify(x))));
-      lsSet(GD.lastK, JSON.stringify({at: new Date().toISOString(), ok: true, url: j.url || ''}));
+      lsSet(GD.lastK, JSON.stringify({at: new Date().toISOString(), ok: !(j.errs && j.errs.length), err: j.errs && j.errs.length ? j.errs[0] : '', url: j.url || ''}));
       if (!done.size) break;
     }
   } catch (e) {
@@ -5673,19 +5673,22 @@ function gdItem(it){
   const meta = (...xs) => xs.filter(Boolean).join(' · ');
   if (it.kind === 'word') return gdWords();
   if (it.kind === 'enc'){
-    const c = cur(it) || {}, txt = String(c.text || (it.orig && it.orig.text) || ''), o = it.orig || {};
+    /* the whole text, in colour (alternating entry by entry); the source small underneath; nothing else */
+    const c = cur(it) || {}, txt = String(c.text || (it.orig && it.orig.text) || '').trim(), o = it.orig || {};
+    if (!txt) return null;
     const cites = (it.srcs || []).filter(x => x && !x.del && x.cite).map(x => x.cite);
-    return {id: 'e_' + it.id, replace: true, title: (nm(CATS, it.cat) || 'नोंद') + ': ' + clip(txt.replace(/\s+/g, ' '), 60), lines: [txt, meta(o.pause ? 'का थांबलो: ' + o.pause : '', o.where, cites.join('; '))]};
+    const order = all('enc').filter(x => !x.del).sort((a, b) => String(a.at || '').localeCompare(String(b.at || ''))).findIndex(x => x.id === it.id);
+    return {id: 'e_' + it.id, replace: true, clip: true, n: Math.max(0, order), text: txt, src: meta(cites[0] || o.where || '', o.pause ? 'का थांबलो: ' + o.pause : '')};
   }
   return null;
 }
 { const save0 = save; save = function(it){ const r = save0.apply(this, arguments); try { if (!S.demo && it && (it.kind === 'word' || it.kind === 'enc') && gdOn()){ const x = gdItem(it); if (x) gdPut(GD.app, [x]); } } catch (e) {} return r; }; }
-function gdAll(rewrite){ const xs = [gdWords()].concat(all('enc').map(gdItem).filter(Boolean).map(x => Object.assign(x, {replace: !!rewrite}))); gdPut(GD.app, xs); lsSet(GD.initK, '1'); return xs.length; }
+function gdAll(rewrite){ const xs = (all('word').some(w => !w.del) ? [gdWords()] : []).concat(all('enc').map(gdItem).filter(Boolean).map(x => Object.assign(x, {replace: !!rewrite}))); gdPut(GD.app, xs); lsSet(GD.initK, '1'); return xs.length; }
 function gdHTML(){
   const on = gdOn(), last = gdLast(), wait = gdQ(GD.app).length + gdQ('bimbkosh').length;
   return `<section class="sec" id="gdSec"><h2>${esc(tt('Google Doc मध्ये प्रत', 'A copy in your Google Doc'))}</h2>
   <p style="max-width:70ch">${esc(tt('जतन केलेले शब्द, उतारे आणि वहीतल्या नोंदी तुमच्या Google Drive मधल्या एका Doc मध्येही लिहिल्या जातात, बिंबकोशमधल्या शब्दांसह. ॲपमधून काही काढलं तरी Doc मधून काहीच पुसलं जात नाही.', 'Saved words, passages and notebook entries are also written into one Doc in your Google Drive, with Bimbkosh’s words. Removing something in the app never erases it from the Doc.'))}</p>
-  ${on ? `<p class="note">${esc(last && last.ok ? tt(`जोडलेलं. शेवटचं पाठवलं: ${gdDate(last.at)}.`, `Connected. Last sent: ${gdDate(last.at)}.`) : last && last.err === 'secret' ? tt('Doc ने पासवर्ड नाकारला: Code.gs मधला SECRET आणि इथला पासवर्ड एकच हवा.', 'The Doc refused the password: SECRET in Code.gs and the password here must match.') : last && !last.ok ? tt('शेवटचा प्रयत्न जमला नाही; थोड्या वेळाने आपोआप पुन्हा.', 'The last attempt failed; it retries by itself.') : tt('जोडलेलं.', 'Connected.'))}${wait ? ' ' + esc(tt(`${fnum(wait)} पाठवायचे बाकी.`, `${wait} waiting.`)) : ''}${last && last.url ? ` <a href="${esc(last.url)}" target="_blank" rel="noopener">${esc(tt('Doc उघडा', 'Open the Doc'))} ↗</a>` : ''}</p>` : ''}
+  ${on ? `<p class="note">${esc(last && last.ok ? tt(`जोडलेलं. शेवटचं पाठवलं: ${gdDate(last.at)}.`, `Connected. Last sent: ${gdDate(last.at)}.`) : last && last.err === 'secret' ? tt('Doc ने पासवर्ड नाकारला: Code.gs मधला SECRET आणि इथला पासवर्ड एकच हवा.', 'The Doc refused the password: SECRET in Code.gs and the password here must match.') : last && !last.ok ? tt('शेवटचा प्रयत्न जमला नाही (' + clip(last.err || '', 120) + '); थोड्या वेळाने आपोआप पुन्हा.', 'The last attempt failed (' + clip(last.err || '', 120) + '); it retries by itself.') : tt('जोडलेलं.', 'Connected.'))}${wait ? ' ' + esc(tt(`${fnum(wait)} पाठवायचे बाकी.`, `${wait} waiting.`)) : ''}${last && last.url ? ` <a href="${esc(last.url)}" target="_blank" rel="noopener">${esc(tt('Doc उघडा', 'Open the Doc'))} ↗</a>` : ''}</p>` : ''}
   ${field('gdU', esc(tt('Google script चा पत्ता (…/exec)', 'Google script address (…/exec)')), inp('gdU', 'https://script.google.com/macros/s/…/exec', '', 'type="url" autocomplete="off" spellcheck="false"'))}
   ${field('gdS', esc(tt('पासवर्ड (Code.gs मधला SECRET)', 'Password (the SECRET in Code.gs)')), inp('gdS', on ? '••••••' : '', '', 'type="password" autocomplete="off"'))}
   <div class="row" style="margin-top:8px">${btn('gdSave', tt('जोडा', 'Connect'), 'ink')}${on ? btn('gdNow', tt('आत्ता पाठवा', 'Send now'), 'ghost') + btn('gdAll', tt('आतापर्यंतचं सगळं पुन्हा तपासून पाठवा', 'Send everything saved so far'), 'ghost') + btn('gdOff', tt('जोडणी काढा', 'Disconnect'), 'ghost') : ''}</div></section>`;
@@ -5699,11 +5702,11 @@ ACT.gdSave = async () => {
   gdFlush(GD.app); paint();
 };
 ACT.gdNow = () => { gdFlush(GD.app); gdFlush('bimbkosh'); toast(tt('पाठवतोय…', 'Sending…')); };
-ACT.gdAll = () => { const n = gdAll(); toast(tt(`${fnum(n)} तपासून पाठवतोय; Doc मध्ये आधीपासून असलेले पुन्हा लिहिले जात नाहीत.`, `Checking and sending ${n}; what is already in the Doc is not written twice.`)); paint(); };
+ACT.gdAll = () => { const n = gdAll(true); toast(tt(`${fnum(n)} तपासून पाठवतोय; Doc मध्ये आधीपासून असलेले पुन्हा लिहिले जात नाहीत.`, `Checking and sending ${n}; what is already in the Doc is not written twice.`)); paint(); };
 ACT.gdOff = async () => { if (!await ask(tt('Doc ची जोडणी काढायची? Doc तसाच राहील.', 'Disconnect the Doc? The Doc itself stays.'), '', tt('काढा', 'Disconnect'))) return; lsSet(GD.urlK, ''); lsSet(GD.secK, ''); paint(); };
 if (PWA){
   const base = ROUTES.charter; ROUTES.charter = () => { const r = base(); r.push(['gdoc', gdHTML()]); return r; };
-  setTimeout(() => { if (gdOn()){ if (S.mode === 'local' && lsGet('gdoc.fmt.so') !== '4'){ gdAll(true); lsSet('gdoc.fmt.so', '4'); } else if (!lsGet(GD.initK) && S.mode === 'local') gdAll(); gdFlush(GD.app); } }, 4000);
+  setTimeout(() => { if (gdOn()){ if (S.mode === 'local' && lsGet('gdoc.fmt.so') !== '5'){ gdAll(true); lsSet('gdoc.fmt.so', '5'); } else if (!lsGet(GD.initK) && S.mode === 'local') gdAll(); gdFlush(GD.app); } }, 4000);
   window.addEventListener('online', () => gdSoon(GD.app, 1000));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) gdSoon(GD.app, 1500); });
 }
