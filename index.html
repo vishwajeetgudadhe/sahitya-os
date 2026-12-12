@@ -5630,6 +5630,80 @@ ACT.hkSave = () => {
   openToast(tt('उतारा वहीत लिहिला, स्रोतासह.', 'Passage written down, with its source.'), 'enc-' + e.id);
 };
 
+/* ---- 49-gdoc.js ---- */
+/* ================= a copy in your own Google Doc =================
+   Every saved word and notebook entry is also written into one Google Doc in your Drive, through a small
+   Google script that you set up once (Code.gs). Bimbkosh, on the same site, writes into the same Doc.
+   Waiting items are kept on the phone until the Doc confirms them; the Doc never loses what it has. */
+const GD = {urlK: 'gdoc.url', secK: 'gdoc.secret', lastK: 'gdoc.last', initK: 'gdoc.init.so', app: 'sahitya'};
+const GD_URL = /^https:\/\/script\.google(usercontent)?\.com\/macros\/s\/[\w-]+\/exec$/;
+const gdOn = () => GD_URL.test(lsGet(GD.urlK)) && !!lsGet(GD.secK);
+const gdQ = app => { try { return JSON.parse(localStorage.getItem('gdoc.q.' + app) || '[]'); } catch (e) { return []; } };
+const gdSetQ = (app, q) => { try { localStorage.setItem('gdoc.q.' + app, JSON.stringify(q)); } catch (e) {} };
+const gdLast = () => { try { return JSON.parse(lsGet(GD.lastK) || 'null'); } catch (e) { return null; } };
+const GDT = {};
+function gdPut(app, items){ if (!items.length) return; const ids = new Set(items.map(x => x.id)); gdSetQ(app, gdQ(app).filter(x => !ids.has(x.id)).concat(items)); gdSoon(app); }
+function gdSoon(app, ms){ clearTimeout(GDT[app]); GDT[app] = setTimeout(() => gdFlush(app), ms == null ? 3000 : ms); }
+async function gdFlush(app){
+  if (!gdOn() || GDT['b' + app] || navigator.onLine === false) return;
+  GDT['b' + app] = true;
+  try {
+    for (let round = 0; round < 50; round++){
+      const batch = gdQ(app).slice(0, 40); if (!batch.length) break;
+      const r = await fetch(lsGet(GD.urlK), {method: 'POST', headers: {'content-type': 'text/plain;charset=utf-8'}, body: JSON.stringify({secret: lsGet(GD.secK), app, items: batch})});
+      const j = await r.json();
+      if (!j || !j.ok) throw new Error(j && j.err === 'secret' ? 'secret' : (j && j.err) || 'error');
+      const sent = new Map(batch.map(b => [b.id, JSON.stringify(b)])), done = new Set(j.done || []);
+      gdSetQ(app, gdQ(app).filter(x => !(done.has(x.id) && sent.get(x.id) === JSON.stringify(x))));
+      lsSet(GD.lastK, JSON.stringify({at: new Date().toISOString(), ok: true, url: j.url || ''}));
+      if (!done.size) break;
+    }
+  } catch (e) {
+    lsSet(GD.lastK, JSON.stringify(Object.assign({}, gdLast(), {at: new Date().toISOString(), ok: false, err: String(e && e.message || e)})));
+    gdSoon(app, 60000);
+  } finally { GDT['b' + app] = false; if (typeof paint === 'function' && location.hash === '#charter') paint(); }
+}
+/* how an item reads in the Doc */
+const gdDate = s => { try { return new Date(s).toLocaleString('mr-IN', {dateStyle: 'medium', timeStyle: 'short'}); } catch (e) { return String(s || ''); } };
+function gdItem(it){
+  if (!it || it.del) return null;
+  if (it.kind === 'word') return {id: 'w_' + it.id, replace: true, title: 'शब्द: ' + it.w, lines: [it.mean ? 'अर्थ: ' + it.mean : '', it.ctx ? 'वाक्य: ' + it.ctx : '', it.src || it.url ? 'स्रोत: ' + [it.src, it.url].filter(Boolean).join(' · ') : '', it.note ? 'टीप: ' + it.note : '', gdDate(it.at || it.up)]};
+  if (it.kind === 'enc'){
+    const c = cur(it) || {}, srcs = (it.srcs || []).filter(x => x && !x.del).map(x => [x.cite, x.url].filter(Boolean).join(' · ')).filter(Boolean);
+    const txt = String(c.text || (it.orig && it.orig.text) || '');
+    return {id: 'e_' + it.id, replace: true, title: (nm(CATS, it.cat) || 'नोंद') + ': ' + clip(txt.replace(/\s+/g, ' '), 70), lines: [txt, it.orig && it.orig.pause ? 'का थांबलो: ' + it.orig.pause : '', it.orig && it.orig.where ? 'कुठे: ' + it.orig.where : '', srcs.length ? 'स्रोत: ' + srcs.join(' | ') : '', gdDate(it.at || it.up)]};
+  }
+  return null;
+}
+{ const save0 = save; save = function(it){ const r = save0.apply(this, arguments); try { if (!S.demo && it && (it.kind === 'word' || it.kind === 'enc') && gdOn()){ const x = gdItem(it); if (x) gdPut(GD.app, [x]); } } catch (e) {} return r; }; }
+function gdAll(){ const xs = all('word').concat(all('enc')).map(gdItem).filter(Boolean).map(x => Object.assign(x, {replace: false})); gdPut(GD.app, xs); lsSet(GD.initK, '1'); return xs.length; }
+function gdHTML(){
+  const on = gdOn(), last = gdLast(), wait = gdQ(GD.app).length + gdQ('bimbkosh').length;
+  return `<section class="sec" id="gdSec"><h2>${esc(tt('Google Doc मध्ये प्रत', 'A copy in your Google Doc'))}</h2>
+  <p style="max-width:70ch">${esc(tt('जतन केलेले शब्द, उतारे आणि वहीतल्या नोंदी तुमच्या Google Drive मधल्या एका Doc मध्येही लिहिल्या जातात, बिंबकोशमधल्या शब्दांसह. ॲपमधून काही काढलं तरी Doc मधून काहीच पुसलं जात नाही.', 'Saved words, passages and notebook entries are also written into one Doc in your Google Drive, with Bimbkosh’s words. Removing something in the app never erases it from the Doc.'))}</p>
+  ${on ? `<p class="note">${esc(last && last.ok ? tt(`जोडलेलं. शेवटचं पाठवलं: ${gdDate(last.at)}.`, `Connected. Last sent: ${gdDate(last.at)}.`) : last && last.err === 'secret' ? tt('Doc ने पासवर्ड नाकारला: Code.gs मधला SECRET आणि इथला पासवर्ड एकच हवा.', 'The Doc refused the password: SECRET in Code.gs and the password here must match.') : last && !last.ok ? tt('शेवटचा प्रयत्न जमला नाही; थोड्या वेळाने आपोआप पुन्हा.', 'The last attempt failed; it retries by itself.') : tt('जोडलेलं.', 'Connected.'))}${wait ? ' ' + esc(tt(`${fnum(wait)} पाठवायचे बाकी.`, `${wait} waiting.`)) : ''}${last && last.url ? ` <a href="${esc(last.url)}" target="_blank" rel="noopener">${esc(tt('Doc उघडा', 'Open the Doc'))} ↗</a>` : ''}</p>` : ''}
+  ${field('gdU', esc(tt('Google script चा पत्ता (…/exec)', 'Google script address (…/exec)')), inp('gdU', 'https://script.google.com/macros/s/…/exec', '', 'type="url" autocomplete="off" spellcheck="false"'))}
+  ${field('gdS', esc(tt('पासवर्ड (Code.gs मधला SECRET)', 'Password (the SECRET in Code.gs)')), inp('gdS', on ? '••••••' : '', '', 'type="password" autocomplete="off"'))}
+  <div class="row" style="margin-top:8px">${btn('gdSave', tt('जोडा', 'Connect'), 'ink')}${on ? btn('gdNow', tt('आत्ता पाठवा', 'Send now'), 'ghost') + btn('gdAll', tt('आतापर्यंतचं सगळं पुन्हा तपासून पाठवा', 'Send everything saved so far'), 'ghost') + btn('gdOff', tt('जोडणी काढा', 'Disconnect'), 'ghost') : ''}</div></section>`;
+}
+ACT.gdSave = async () => {
+  const u = String(val('gdU', '') || lsGet(GD.urlK)).trim(), p = String(val('gdS', '') || lsGet(GD.secK)).trim();
+  if (!GD_URL.test(u)) return toast(tt('हा पत्ता …/exec ने संपणारा Google script चा हवा.', 'The address must be the Google script one, ending in /exec.'));
+  if (p.length < 6) return toast(tt('Code.gs मधला पासवर्ड द्या.', 'Enter the password from Code.gs.'));
+  lsSet(GD.urlK, u); lsSet(GD.secK, p); clr('gdU', 'gdS');
+  if (!lsGet(GD.initK)){ const n = gdAll(); toast(tt(`जोडलं. आतापर्यंतचे ${fnum(n)} शब्द आणि नोंदी Doc कडे जात आहेत.`, `Connected. ${n} words and entries are on their way to the Doc.`)); }
+  gdFlush(GD.app); paint();
+};
+ACT.gdNow = () => { gdFlush(GD.app); gdFlush('bimbkosh'); toast(tt('पाठवतोय…', 'Sending…')); };
+ACT.gdAll = () => { const n = gdAll(); toast(tt(`${fnum(n)} तपासून पाठवतोय; Doc मध्ये आधीपासून असलेले पुन्हा लिहिले जात नाहीत.`, `Checking and sending ${n}; what is already in the Doc is not written twice.`)); paint(); };
+ACT.gdOff = async () => { if (!await ask(tt('Doc ची जोडणी काढायची? Doc तसाच राहील.', 'Disconnect the Doc? The Doc itself stays.'), '', tt('काढा', 'Disconnect'))) return; lsSet(GD.urlK, ''); lsSet(GD.secK, ''); paint(); };
+if (PWA){
+  const base = ROUTES.charter; ROUTES.charter = () => { const r = base(); r.push(['gdoc', gdHTML()]); return r; };
+  setTimeout(() => { if (gdOn()){ if (!lsGet(GD.initK) && S.mode === 'local') gdAll(); gdFlush(GD.app); } }, 4000);
+  window.addEventListener('online', () => gdSoon(GD.app, 1000));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) gdSoon(GD.app, 1500); });
+}
+
 /* ---- 50-io.js ---- */
 /* ================= export and import ================= */
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++){ let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
