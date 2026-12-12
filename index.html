@@ -5665,11 +5665,13 @@ async function gdFlush(app){
 }
 /* how an item reads in the Doc */
 const gdDate = s => { try { return new Date(s).toLocaleString('mr-IN', {dateStyle: 'medium', timeStyle: 'short'}); } catch (e) { return String(s || ''); } };
+/* all saved words as one flowing line, oldest first, new ones at the end */
+function gdWords(){ const ws = all('word').filter(w => !w.del).sort((a, b) => String(a.at || '').localeCompare(String(b.at || ''))); return {id: 'so_words', replace: true, title: 'शब्दसंपदा · ' + ws.length, flow: ws.map(w => ({w: w.w, m: w.mean ? clip(w.mean, 60) : ''})), color: '#1f4e79', clean: 'e_w_', keep: []}; }
 /* compact: a heading and one or two short paragraphs; no links */
 function gdItem(it){
   if (!it || it.del) return null;
   const meta = (...xs) => xs.filter(Boolean).join(' · ');
-  if (it.kind === 'word') return {id: 'w_' + it.id, replace: true, inline: true, title: it.w, lines: [it.mean || '—', meta(it.ctx ? '“' + clip(it.ctx, 160) + '”' : '', it.src ? clip(it.src, 60) : '', it.note)]};
+  if (it.kind === 'word') return gdWords();
   if (it.kind === 'enc'){
     const c = cur(it) || {}, txt = String(c.text || (it.orig && it.orig.text) || ''), o = it.orig || {};
     const cites = (it.srcs || []).filter(x => x && !x.del && x.cite).map(x => x.cite);
@@ -5678,7 +5680,7 @@ function gdItem(it){
   return null;
 }
 { const save0 = save; save = function(it){ const r = save0.apply(this, arguments); try { if (!S.demo && it && (it.kind === 'word' || it.kind === 'enc') && gdOn()){ const x = gdItem(it); if (x) gdPut(GD.app, [x]); } } catch (e) {} return r; }; }
-function gdAll(rewrite){ const xs = all('word').concat(all('enc')).map(gdItem).filter(Boolean).map(x => Object.assign(x, {replace: !!rewrite})); gdPut(GD.app, xs); lsSet(GD.initK, '1'); return xs.length; }
+function gdAll(rewrite){ const xs = [gdWords()].concat(all('enc').map(gdItem).filter(Boolean).map(x => Object.assign(x, {replace: !!rewrite}))); gdPut(GD.app, xs); lsSet(GD.initK, '1'); return xs.length; }
 function gdHTML(){
   const on = gdOn(), last = gdLast(), wait = gdQ(GD.app).length + gdQ('bimbkosh').length;
   return `<section class="sec" id="gdSec"><h2>${esc(tt('Google Doc मध्ये प्रत', 'A copy in your Google Doc'))}</h2>
@@ -5701,7 +5703,7 @@ ACT.gdAll = () => { const n = gdAll(); toast(tt(`${fnum(n)} तपासून �
 ACT.gdOff = async () => { if (!await ask(tt('Doc ची जोडणी काढायची? Doc तसाच राहील.', 'Disconnect the Doc? The Doc itself stays.'), '', tt('काढा', 'Disconnect'))) return; lsSet(GD.urlK, ''); lsSet(GD.secK, ''); paint(); };
 if (PWA){
   const base = ROUTES.charter; ROUTES.charter = () => { const r = base(); r.push(['gdoc', gdHTML()]); return r; };
-  setTimeout(() => { if (gdOn()){ if (S.mode === 'local' && lsGet('gdoc.fmt.so') !== '3'){ gdAll(true); lsSet('gdoc.fmt.so', '3'); } else if (!lsGet(GD.initK) && S.mode === 'local') gdAll(); gdFlush(GD.app); } }, 4000);
+  setTimeout(() => { if (gdOn()){ if (S.mode === 'local' && lsGet('gdoc.fmt.so') !== '4'){ gdAll(true); lsSet('gdoc.fmt.so', '4'); } else if (!lsGet(GD.initK) && S.mode === 'local') gdAll(); gdFlush(GD.app); } }, 4000);
   window.addEventListener('online', () => gdSoon(GD.app, 1000));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) gdSoon(GD.app, 1500); });
 }
