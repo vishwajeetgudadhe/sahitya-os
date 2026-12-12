@@ -5706,9 +5706,12 @@ async function gdFlush(app){
       if (!done.size) break;
     }
   } catch (e) {
+    if (S.gdTell && Date.now() - S.gdTell < 60000){ S.gdTell = 0; toast(tt('Doc मध्ये पाठवता आलं नाही; जोडणी आली की आपोआप पुन्हा.', 'Could not reach the Doc; it will retry by itself.'), {label: tt('पुन्हा पाठवा', 'Send again'), fn: () => { S.gdTell = Date.now(); gdFlush(GD.app); }}); }
     lsSet(GD.lastK, JSON.stringify(Object.assign({}, gdLast(), {at: new Date().toISOString(), ok: false, err: String(e && e.message || e)})));
     gdSoon(app, 60000);
-  } finally { GDT['b' + app] = false; if (typeof paint === 'function' && location.hash === '#charter') paint(); }
+  } finally {
+    if (app === GD.app && S.gdTell && Date.now() - S.gdTell < 60000 && !gdQ(app).length){ S.gdTell = 0; const L = gdLast(); setTimeout(() => toast(tt('Google Doc मध्ये गेलं ✓', 'Saved to your Google Doc ✓'), L && L.url ? {label: tt('Doc उघडा', 'Open the Doc'), fn: () => window.open(L.url, '_blank', 'noopener')} : undefined), 1800); }
+    GDT['b' + app] = false; if (typeof paint === 'function' && location.hash === '#charter') paint(); }
 }
 /* how an item reads in the Doc: sections by kind, newest first within each */
 const GD_SECS = [['कविता', ['poem']], ['अवतरणं', ['quote']], ['साहित्यिक उतारे', ['sentence', 'conversation', 'character']], ['वैचारिक निरीक्षणं', ['idea', 'question']], ['माहिती', ['info']], ['इतर शोध', ['find', 'image', 'film', 'music', 'memory', 'place']], ['शब्दसंपदा', []]];
@@ -5732,7 +5735,7 @@ function gdItem(it){
   }
   return null;
 }
-{ const save0 = save; save = function(it){ const r = save0.apply(this, arguments); try { if (!S.demo && it && (it.kind === 'word' || it.kind === 'enc') && gdOn()){ const x = gdItem(it); if (x){ if (it.kind === 'enc'){ let m = {}; try { m = JSON.parse(lsGet('gdoc.cat.so') || '{}'); } catch (e) {} if (m[it.id] && m[it.id] !== it.cat) x.move = true; m[it.id] = it.cat; lsSet('gdoc.cat.so', JSON.stringify(m)); } gdPut(GD.app, [x]); } } } catch (e) {} return r; }; }
+{ const save0 = save; save = function(it){ const r = save0.apply(this, arguments); try { if (!S.demo && it && (it.kind === 'word' || it.kind === 'enc') && gdOn()){ const x = gdItem(it); if (x){ if (it.kind === 'enc'){ let m = {}; try { m = JSON.parse(lsGet('gdoc.cat.so') || '{}'); } catch (e) {} if (m[it.id] && m[it.id] !== it.cat) x.move = true; m[it.id] = it.cat; lsSet('gdoc.cat.so', JSON.stringify(m)); } gdPut(GD.app, [x]); gdSoon(GD.app, 600); S.gdTell = Date.now(); } } } catch (e) {} return r; }; }
 function gdAll(rewrite){
   /* oldest first, each moved to the top of its section, so the newest ends up on top */
   const encs = all('enc').filter(x => !x.del).sort((a, b) => String(a.at || '').localeCompare(String(b.at || '')));
@@ -5761,7 +5764,7 @@ ACT.gdNow = () => { gdFlush(GD.app); gdFlush('bimbkosh'); toast(tt('पाठव
 ACT.gdAll = () => { const n = gdAll(true); toast(tt(`${fnum(n)} तपासून पाठवतोय; Doc मध्ये आधीपासून असलेले पुन्हा लिहिले जात नाहीत.`, `Checking and sending ${n}; what is already in the Doc is not written twice.`)); paint(); };
 ACT.gdOff = async () => { if (!await ask(tt('Doc ची जोडणी काढायची? Doc तसाच राहील.', 'Disconnect the Doc? The Doc itself stays.'), '', tt('काढा', 'Disconnect'))) return; lsSet(GD.urlK, ''); lsSet(GD.secK, ''); paint(); };
 if (PWA){
-  const base = ROUTES.charter; ROUTES.charter = () => { const r = base(); r.push(['gdoc', gdHTML()]); return r; };
+  const base = ROUTES.charter; ROUTES.charter = () => { const r = base(), i = r.findIndex(x => x[0] !== 'sub'); r.splice(Math.max(0, i) + 1, 0, ['gdoc', gdHTML()]); return r; };
   setTimeout(() => { if (gdOn()){ if (S.mode === 'local' && lsGet('gdoc.fmt.so') !== '6'){ gdAll(true); lsSet('gdoc.fmt.so', '6'); } else if (!lsGet(GD.initK) && S.mode === 'local') gdAll(); gdFlush(GD.app); } }, 4000);
   window.addEventListener('online', () => gdSoon(GD.app, 1000));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) gdSoon(GD.app, 1500); });
