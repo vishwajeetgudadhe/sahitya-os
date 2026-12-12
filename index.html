@@ -596,7 +596,7 @@ const RT = Object.fromEntries(RTYPES.map(r => [r[0], {cls: r[1], m: r[2], e: r[3
 const rtName = k => k.startsWith('link:') ? roleName(k.slice(5)) : RT[k] ? tt(RT[k].m, RT[k].e) : k;
 const CLS = {src: ['स्रोतांनी नोंदलेलं', 'documented by a source'], critic: ['कोणाच्या तरी मते', 'according to someone'], you: ['तुम्ही जोडलेलं', 'yours'], ai: ['यंत्राची सूचना', 'machine suggestion']};
 const DANGERS = [['influence', 'मोठ्या लेखकांच्या अतिप्रभावाखाली जाणं', 'becoming too influenced by great writers'], ['shallow', 'वैचारिक उथळपणा', 'becoming intellectually shallow'], ['predictable', 'राजकीयदृष्ट्या अपेक्षित होणं', 'becoming politically predictable'], ['hoarding', 'ज्ञान साठत जाणं, मूळ लेखन न होणं', 'accumulating knowledge without producing original work']];
-const KINDS = ['enc', 'ent', 'dos', 'tr', 'trail', 'exp', 'vid', 'work', 'word', 'craft', 'read'];
+const KINDS = ['enc', 'ent', 'dos', 'tr', 'trail', 'exp', 'vid', 'work', 'word', 'craft', 'read', 'person'];
 
 /* ================= store ================= */
 const S = {real: new Map(), demo: null, pending: new Map(), failed: new Map(), retryT: 0, retryDelay: 15000, mode: 'starting', db: null, uid: null, col: {}, metaRef: null, remoteUp: new Map(), uploaded: {}, synced: {}, writing: new Set(), dirty: new Map(), err: null, loading: false, slow: false, revoked: false, assets: null, sample: null, sampleImg: false, sampleOff: false, downloads: null, dict: null, ver: 0, localCount: 0, busy: new Set(), radar: new Map(), radarOn: false, radarErr: null, canAdmin: false, user: null, cfgT: 0};
@@ -616,7 +616,7 @@ const IDB = {
   getMedia(id){ return IDB.tx('media', 'readonly', s => s.get(id)); }
 };
 function blank(kind, id){
-  const b = {id: id || mkid(({enc: 'e', ent: 'n', dos: 'd', tr: 't', trail: 'r', exp: 'x', vid: 'y', work: 'w', word: 'g', craft: 'c', read: 'b'})[kind]), kind, v: 1, created: nowISO(), rels: []};
+  const b = {id: id || mkid(({enc: 'e', ent: 'n', dos: 'd', tr: 't', trail: 'r', exp: 'x', vid: 'y', work: 'w', word: 'g', craft: 'c', read: 'b', person: 'p'})[kind]), kind, v: 1, created: nowISO(), rels: []};
   if (kind === 'enc') Object.assign(b, {cat: 'sentence', orig: {text: '', lang: 'und', script: '', pause: '', where: '', media: [], dictated: false}, revs: [], links: [], motifs: [], claims: [], srcs: [], props: [], refl: [], rets: [], flags: {}, flagLog: []});
   if (kind === 'ent') Object.assign(b, {type: 'Person', names: [], note: '', noteHist: [], by: 'you'});
   if (kind === 'dos') Object.assign(b, {title: '', claim: {text: '', lang: 'mr'}, sup: [], opp: [], ev: [], pos: [], revisit: 5, props: [], encs: []});
@@ -628,6 +628,7 @@ function blank(kind, id){
   if (kind === 'work') Object.assign(b, {title: '', form: 'poem', lang: 'mr', status: 'draft', drafts: [], fed: [], prompt: '', notes: []});
   if (kind === 'word') Object.assign(b, {w: '', lang: 'mr', mean: '', note: '', ctx: '', src: '', box: 1, due: '', hist: []});
   if (kind === 'craft') Object.assign(b, {key: '', ex: [], tries: []});
+  if (kind === 'person') Object.assign(b, {name: '', first: '', note: '', wiki: {}, alts: {}, gen: null, qa: []});
   if (kind === 'read') Object.assign(b, {title: '', author: '', lang: '', why: '', from: null, status: 'want', at: ''});
   return b;
 }
@@ -969,9 +970,9 @@ const clr = (...ids) => { for (const i of ids) delete D[i]; };
 function route(){
   let h = '';
   try { h = decodeURIComponent((location.hash || '').slice(1)); } catch (e) {}
-  const m = /^(enc|ent|dos|tr|trail|video|work|vet|ctrail|rd)-([A-Za-z0-9_-]+)$/.exec(h);
+  const m = /^(enc|ent|dos|tr|trail|video|work|vet|ctrail|rd|pp)-([A-Za-z0-9_-]+)$/.exec(h);
   if (m) return {name: m[1], arg: m[2], key: h};
-  const n = ['home', 'archive', 'return', 'discover', 'tube', 'social', 'reading', 'graph', 'trails', 'atlas', 'entities', 'workshop', 'ghazal', 'craft', 'lab', 'words', 'voice', 'dossiers', 'charter', 'data', 'close', 'arts', 'shelf', 'lives', 'mags', 'essays', 'know', 'phil'].includes(h) ? h : 'discover';
+  const n = ['home', 'archive', 'return', 'discover', 'tube', 'social', 'reading', 'graph', 'trails', 'atlas', 'entities', 'workshop', 'ghazal', 'craft', 'lab', 'words', 'voice', 'dossiers', 'charter', 'data', 'close', 'arts', 'shelf', 'lives', 'mags', 'essays', 'know', 'phil', 'people'].includes(h) ? h : 'discover';
   return {name: n === 'data' ? 'charter' : n, arg: n === 'data' ? 'data' : null, key: n};
 }
 /* six rooms, by what you came to do */
@@ -980,11 +981,11 @@ const SUB = {
   discover: [['discover', 'स्रोत आणि आवक', 'Sources & inbox'], ['social', 'समकालीन रडार', 'Contemporary radar']],
   close: [['close', 'आठवड्याचा कवी', 'Poet of the week'], ['shelf', 'माझं कपाट', 'My shelf'], ['reading', 'वाचनयादी', 'Reading list'], ['essays', 'काव्यशास्त्र व समीक्षा', 'Poetics & criticism'], ['know', 'इतिहास व विज्ञान', 'History & science'], ['dossiers', 'मतांतरे', 'Debates']],
   tube: [['tube', 'यूट्यूब विद्यापीठ', 'YouTube University'], ['arts', 'चित्र आणि संगीत', 'Painting & music']],
-  atlas: [['atlas', 'साहित्य-नकाशा', 'Literary atlas'], ['phil', 'तत्त्वज्ञ', 'Philosophers'], ['lives', 'चरित्रं', 'Lives'], ['trails', 'वाचनमार्ग', 'Reading trails'], ['graph', 'नात्यांचं जाळं', 'Web of links'], ['entities', 'सगळे घटक', 'All entries']],
+  atlas: [['people', 'व्यक्ती', 'People'], ['atlas', 'साहित्य-नकाशा', 'Literary atlas'], ['phil', 'तत्त्वज्ञ', 'Philosophers'], ['lives', 'चरित्रं', 'Lives'], ['trails', 'वाचनमार्ग', 'Reading trails'], ['graph', 'नात्यांचं जाळं', 'Web of links'], ['entities', 'सगळे घटक', 'All entries']],
   workshop: [['workshop', 'हस्तलिखितं', 'Manuscripts'], ['craft', 'तंत्र', 'Craft'], ['ghazal', 'गझल व वृत्त', 'Ghazal & prosody'], ['lab', 'अनुवाद', 'Translation'], ['words', 'शब्दसंपदा', 'Vocabulary'], ['voice', 'आवाज', 'Voice'], ['mags', 'नियतकालिकं', 'Where to publish']],
   charter: [['charter', 'संहिता', 'Charter'], ['data', 'डेटा, प्रत व यंत्र', 'Data, backup & machine'], ['archive', 'जुन्या नोंदी', 'Old entries'], ['home', 'नवी नोंद', 'New entry']]
 };
-const SUBOF = {rd: 'discover', video: 'tube', work: 'workshop', tr: 'lab', ent: 'entities', trail: 'trails', vet: 'atlas', ctrail: 'trails', enc: 'archive', dos: 'dossiers', return: 'archive'};
+const SUBOF = {pp: 'people', rd: 'discover', video: 'tube', work: 'workshop', tr: 'lab', ent: 'entities', trail: 'trails', vet: 'atlas', ctrail: 'trails', enc: 'archive', dos: 'dossiers', return: 'archive'};
 const NAVMAP = {};
 for (const [g, items] of Object.entries(SUB)) for (const [k] of items) NAVMAP[k] = g;
 for (const [k, v] of Object.entries(SUBOF)) NAVMAP[k] = NAVMAP[v];
@@ -5786,6 +5787,122 @@ if (PWA){
   window.addEventListener('online', () => gdSoon(GD.app, 1000));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) gdSoon(GD.app, 1500); });
 }
+
+/* ---- 49-people.js ---- */
+/* ================= व्यक्ती: people met for the first time, kept with where they were met ================= */
+const PP_LANGS = [['mr', 'मराठी'], ['hi', 'हिंदी'], ['en', 'English']];
+const ppNorm = s => normQ(s).replace(/\s+/g, ' ');
+const ppAll = () => all('person').sort((a, b) => String(b.created || '').localeCompare(String(a.created || '')));
+async function ppJSON(u){ const r = await fetch(u); if (!r.ok) throw new Error('http ' + r.status); return r.json(); }
+async function ppSummary(lang, title){
+  const j = await ppJSON(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, '_'))}`);
+  if (!j || j.type === 'disambiguation' || !j.extract) return null;
+  return {t: String(j.title || title).slice(0, 200), d: String(j.description || '').slice(0, 300), x: String(j.extract || '').slice(0, 2500), u: ((j.content_urls || {}).desktop || {}).page || `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title)}`};
+}
+async function ppSearch(lang, q){
+  const j = await ppJSON(`https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&srlimit=6&format=json&origin=*`);
+  return ((j && j.query && j.query.search) || []).map(x => String(x.title));
+}
+/* Marathi, Hindi and English Wikipedia, side by side; the other matches stay as choices */
+async function ppWiki(id){
+  const p = items().get(id); if (!p || S.busy.has('ppw:' + id)) return;
+  S.busy.add('ppw:' + id); paint();
+  const wiki = {}, alts = {};
+  await Promise.all(PP_LANGS.map(async ([l]) => {
+    try {
+      const ts = await ppSearch(l, p.name); alts[l] = ts.slice(0, 6);
+      for (const t of ts.slice(0, 3)){ const s = await ppSummary(l, t); if (s){ wiki[l] = s; break; } }
+    } catch (e) {}
+  }));
+  S.busy.delete('ppw:' + id);
+  edit(id, x => { x.wiki = wiki; x.alts = alts; x.wikiAt = nowISO(); });
+  if (!Object.keys(wiki).length) toast(tt('विकिपीडियावर सापडलं नाही (किंवा नेट नाही). खालच्या शोधदुव्यांतून पाहा.', 'Nothing on Wikipedia (or no connection). Try the search links below.'));
+}
+const ppLinks = p => {
+  const q = encodeURIComponent(p.name), A = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`;
+  return [A('https://www.google.com/search?q=' + q, 'Google'), A('https://www.google.com/search?q=' + q + '&tbm=bks', tt('Google पुस्तकं', 'Google Books')), A('https://mr.wikipedia.org/w/index.php?search=' + q, tt('मराठी विकिपीडिया', 'Marathi Wikipedia')), A('https://en.wikipedia.org/w/index.php?search=' + q, 'Wikipedia'), A('https://vishwakosh.marathi.gov.in/?s=' + q, tt('मराठी विश्वकोश', 'Marathi Vishwakosh')), A('https://www.rekhta.org/search/all?q=' + q, 'Rekhta'), A('https://www.hindwi.org/search/all?q=' + q, 'Hindwi'), A(ytSearch(p.name), tt('यूट्यूब', 'YouTube'))].join(' · ');
+};
+const ppLead = p => { const w = p.wiki || {}, x = w.mr || w.hi || w.en; return x ? (x.d || clip(x.x, 140)) : ''; };
+function ppCard(p){
+  return `<a class="lcard ppcard" href="#pp-${esc(p.id)}"><div class="sp"><b class="serif lct">${esc(p.name)}</b><span class="note small">${esc(fdate(p.created))}</span></div>${ppLead(p) ? `<p class="lnote">${esc(clip(ppLead(p), 160))}</p>` : ''}${p.first ? `<p class="note small" style="margin:0">${esc(tt('पहिली ओळख', 'First met'))}: ${esc(clip(p.first, 140))}</p>` : ''}</a>`;
+}
+ROUTES.people = () => {
+  const L = ppAll(), q = ppNorm(val('ppQ', '')), shown = q ? L.filter(p => ppNorm([p.name, p.first, p.note, ppLead(p)].join(' ')).includes(q)) : L;
+  return [['sub', subnav('atlas', 'people')],
+    ['pph', `<h1>${esc(tt('व्यक्ती', 'People'))}</h1>${prin('memory', tt('वाचताना, ऐकताना पहिल्यांदा भेटलेली माणसं: नाव, कुठे भेटली, आणि त्यांची ओळख. पहिली भेट विसरली जाऊ नये म्हणून.', 'People you meet for the first time while reading or listening: the name, where you met them, and who they are. So the first meeting is not forgotten.'))}
+    <div class="card"><div class="two">${field('ppN', esc(tt('नाव', 'Name')), inp('ppN', tt('उदा. अमीर खुसरो', 'e.g. Amir Khusrau'), '', 'autocomplete="off"'))}${field('ppW', esc(tt('कुठे भेटली? (लेख, पुस्तक, कुणी सांगितलं)', 'Where did you meet them? (article, book, someone mentioned)')), inp('ppW', tt('उदा. आमद-आवुर्दवरचा लेख', 'e.g. the essay on aamad and aavurd'), '', 'autocomplete="off"'))}</div>
+    <div class="row" style="margin-top:8px">${btn('ppAdd', tt('जतन करा आणि ओळख शोधा', 'Keep and find out who they are'), 'ink')}</div></div>`],
+    ['ppl', L.length ? `<div class="sp"><h2 class="sec" style="margin:0">${esc(tt(`ओळखी · ${fnum(L.length)}`, `Introductions · ${L.length}`))}</h2>${L.length > 6 ? inp('ppQ', tt('शोधा', 'Search'), '', 'type="search" style="max-width:220px"') : ''}</div><div class="phgrid">${shown.map(ppCard).join('') || `<p class="note">${esc(tt('जुळणारं कोणी नाही.', 'Nobody matches.'))}</p>`}</div>` : `<p class="note">${esc(tt('अजून कोणी नाही. वर पहिलं नाव लिहा.', 'Nobody yet. Write the first name above.'))}</p>`]];
+};
+ROUTES.pp = id => {
+  const p = items().get(id);
+  if (!p || p.kind !== 'person' || p.del) return [['sub', subnav('atlas', 'people')], ['pph', `<p class="note">${esc(tt('ही नोंद सापडली नाही.', 'This entry was not found.'))} <a href="#people">← ${esc(tt('व्यक्ती', 'People'))}</a></p>`]];
+  const w = p.wiki || {}, busyW = S.busy.has('ppw:' + id), busyG = S.busy.has('ppg:' + id), busyQ = S.busy.has('ppq:' + id), ai = S.sample && !S.sampleOff;
+  const wk = PP_LANGS.filter(([l]) => w[l]).map(([l, n]) => { const x = w[l], alts = ((p.alts || {})[l] || []).filter(t => t !== x.t); return `<div class="prop"><div class="who">${esc(n)} ${esc(tt('विकिपीडिया', 'Wikipedia'))} · <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)} ↗</a></div>${x.d ? `<p style="margin:4px 0"><b>${esc(x.d)}</b></p>` : ''}<p style="margin:4px 0"${langAttr(l)}>${esc(x.x)}</p>${alts.length ? `<p class="note small" style="margin:6px 0 0">${esc(tt('ही व्यक्ती नाही? ', 'Not this person? '))}${alts.slice(0, 5).map(t => btn('ppAlt', t, 'lnk', `data-id="${esc(id)}" data-l="${l}" data-t="${esc(t)}" style="min-height:30px"`)).join(' ')}</p>` : ''}</div>`; }).join('');
+  const g = p.gen;
+  return [['sub', subnav('atlas', 'people')],
+    ['pph', `<p class="note"><a href="#people">← ${esc(tt('व्यक्ती', 'People'))}</a></p><h1 class="serif">${esc(p.name)}</h1>
+    <p class="note">${esc(tt('पहिली ओळख', 'First met'))}: ${esc(fdate(p.created))}${p.first ? ' · ' + esc(p.first) : ''}</p>`],
+    ['ppwk', `<h2 class="sec">${esc(tt('ओळख', 'Who they are'))}</h2>${wk || `<p class="note">${esc(busyW ? tt('विकिपीडियावर शोधतोय…', 'Looking on Wikipedia…') : tt('विकिपीडियावर अजून काही मिळालं नाही.', 'Nothing from Wikipedia yet.'))}</p>`}
+    <div class="row" style="margin:8px 0">${btn('ppWiki', busyW ? tt('शोधतोय…', 'Looking…') : tt('विकिपीडियावर पुन्हा शोधा', 'Look on Wikipedia again'), 'ghost', `data-id="${esc(id)}"${busyW ? ' disabled' : ''}`)}${ai ? btn('ppGen', busyG ? tt('विचारतोय…', 'Asking…') : g ? tt('यंत्राची ओळख पुन्हा', 'Ask the machine again') : tt('यंत्राकडून ओळख (मराठीत)', 'An introduction from the machine'), 'ai', `data-id="${esc(id)}"${busyG ? ' disabled' : ''}`) : ''}</div>
+    ${g ? `<div class="prop"><div class="who">${esc(tt('यंत्राची ओळख', 'The machine’s introduction'))} · ${esc(fdate(g.at))} · ${esc(tt('तपासून वाचा', 'read critically'))}</div>${(g.mr || []).map(x => `<p style="margin:4px 0">• ${esc(x)}</p>`).join('')}${(g.start || []).length ? `<p style="margin:8px 0 2px"><b>${esc(tt('कुठून सुरुवात', 'Where to start'))}</b></p>${g.start.map(x => `<p style="margin:2px 0">${esc(x)}</p>`).join('')}` : ''}${(g.near || []).length ? `<p style="margin:8px 0 0"><b>${esc(tt('जवळची माणसं', 'Kindred people'))}:</b> ${g.near.map(n => btn('ppNear', n, 'lnk', `data-n="${esc(n)}" style="min-height:30px"`)).join(' ')}</p>` : ''}</div>` : ''}
+    <p class="note small" style="margin:10px 0">${esc(tt('शोधा', 'Search'))}: ${ppLinks(p)}</p>`],
+    ['ppqa', `<h2 class="sec">${esc(tt('प्रश्न विचारा', 'Ask about them'))}</h2>
+    ${field('ppAsk' + id, esc(ai ? tt('यंत्र वेबवर शोधून उत्तर देईल; प्रश्न-उत्तर इथेच जपलं जातं', 'The machine searches the web and answers; the question and answer are kept here') : tt('यंत्र जोडलेलं नाही: प्रश्न Google वर उघडेल', 'No machine connected: the question opens in Google')), area('ppAsk' + id, tt('उदा. यांची सर्वांत महत्त्वाची पुस्तकं कोणती?', 'e.g. What are their most important books?'), '', 2))}
+    <div class="row" style="margin-top:6px">${btn('ppAskGo', busyQ ? tt('शोधतोय…', 'Searching…') : ai ? tt('विचारा', 'Ask') : tt('Google वर शोधा', 'Search Google'), 'ink', `data-id="${esc(id)}"${busyQ ? ' disabled' : ''}`)}</div>
+    ${(p.qa || []).map((x, i) => `<div class="prop"><div class="who">${esc(fdate(x.at))}</div><p style="margin:2px 0"><b>${esc(x.q)}</b></p><p style="margin:4px 0;white-space:pre-wrap">${esc(x.a)}</p>${(x.src || []).length ? `<p class="note small">${x.src.map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(clip(s.t || s.u, 50))} ↗</a>`).join(' · ')}</p>` : ''}${btn('ppQDel', '×', 'lnk', `data-id="${esc(id)}" data-i="${i}" aria-label="${esc(tt('काढा', 'Remove'))}"`)}</div>`).join('')}`],
+    ['ppme', `<h2 class="sec">${esc(tt('माझी नोंद', 'My note'))}</h2>
+    ${field('ppF' + id, esc(tt('कुठे भेटली', 'Where you met them')), inp('ppF' + id, '', p.first || ''))}
+    ${field('ppM' + id, esc(tt('तुम्हाला काय भावलं, कशासाठी लक्षात ठेवायचं', 'What struck you, why to remember them')), area('ppM' + id, '', p.note || '', 4, 'class="serif mine"'))}
+    <div class="row" style="margin-top:8px">${btn('ppSave', tt('नोंद जपा', 'Keep the note'), 'ink', `data-id="${esc(id)}"`)}${btn('ppDel', S.ppDel === id ? tt('नक्की? पुन्हा दाबा', 'Sure? Press again') : tt('ही व्यक्ती काढा', 'Remove this person'), 'ghost', `data-id="${esc(id)}"`)}</div>`]];
+};
+function ppAdd(name, first){
+  name = String(name || '').trim().replace(/\s+/g, ' ').slice(0, 160); if (!name) return null;
+  const have = ppAll().find(x => ppNorm(x.name) === ppNorm(name));
+  if (have){ if (first && !have.first) edit(have.id, x => { x.first = first; }); toast(tt('हे नाव आधीच आहे; तेच उघडलं.', 'Already kept; opened it.')); location.hash = 'pp-' + have.id; return have; }
+  const x = blank('person'); Object.assign(x, {name, first: String(first || '').trim().slice(0, 600)});
+  save(x); location.hash = 'pp-' + x.id; ppWiki(x.id); return x;
+}
+ACT.ppAdd = () => { const n = String(val('ppN', '')).trim(); if (!n){ toast(tt('आधी नाव लिहा.', 'Write a name first.')); return; } const w = val('ppW', ''); clr('ppN', 'ppW'); ppAdd(n, w); };
+ACT.ppWiki = b => ppWiki(b.dataset.id);
+ACT.ppAlt = async b => { const {id, l, t} = b.dataset; try { const s = await ppSummary(l, t); if (!s){ toast(tt('त्या पानावर सारांश नाही.', 'That page has no summary.')); return; } edit(id, x => { x.wiki = Object.assign({}, x.wiki); x.wiki[l] = s; }); } catch (e) { toast(tt('नेट नाही?', 'No connection?')); } };
+ACT.ppNear = b => { const n = b.dataset.n; if (n) ppAdd(n, tt('ओळखीतून: ', 'Through: ') + ((items().get((route().arg || '')) || {}).name || '')); };
+ACT.ppSave = b => { const id = b.dataset.id; edit(id, x => { x.first = String(val('ppF' + id, x.first || '')).trim().slice(0, 600); x.note = String(val('ppM' + id, x.note || '')).slice(0, 8000); }); clr('ppF' + id, 'ppM' + id); toast(tt('नोंद जपली.', 'Note kept.')); };
+ACT.ppDel = b => { const id = b.dataset.id; if (S.ppDel !== id){ S.ppDel = id; paint(); return; } S.ppDel = null; edit(id, x => { x.del = true; }); location.hash = 'people'; };
+ACT.ppQDel = b => edit(b.dataset.id, x => { x.qa = (x.qa || []).filter((_, i) => i !== +b.dataset.i); });
+ACT.ppGen = async b => {
+  const id = b.dataset.id, p = items().get(id); if (!p || !S.sample || S.busy.has('ppg:' + id)) return;
+  S.busy.add('ppg:' + id); paint();
+  const w = p.wiki || {}, ctx = Object.values(w).map(x => x.d).filter(Boolean).join('; ');
+  try {
+    const r = await S.sample.json(`For a Marathi poet and reader of Marathi, Hindi, Urdu and world literature, who has just met this person for the first time: «${p.name}»${p.first ? ` (met in: ${p.first})` : ''}${ctx ? ` (Wikipedia says: ${ctx})` : ''}. Search the web if you can. Introduce them plainly and honestly: only facts you are sure of; if the person is obscure or the name is ambiguous, say so.
+Reply with only JSON: {"mr": ["four to six short lines in Marathi: who, when and where, what they did, why they matter, a link to Marathi, Hindi or Urdu literature if there is a real one"], "start": ["two or three real works or places to begin, in Marathi, with original titles"], "near": ["up to four related people, by name"]}`, {modelTier: 'default', web: 2});
+    const A = (a, n, m) => (Array.isArray(a) ? a : []).filter(x => typeof x === 'string' && x.trim()).slice(0, n).map(x => x.slice(0, m));
+    const g = {mr: A(r && r.mr, 7, 400), start: A(r && r.start, 4, 200), near: A(r && r.near, 4, 80), at: nowISO()};
+    if (!g.mr.length) toast(tt('यंत्राने नीट उत्तर दिलं नाही; पुन्हा विचारा.', 'The machine did not answer properly; ask again.'));
+    else edit(id, x => { x.gen = g; });
+  } catch (e) { aiErr(e); }
+  finally { S.busy.delete('ppg:' + id); paint(); }
+};
+ACT.ppAskGo = async b => {
+  const id = b.dataset.id, p = items().get(id), q = String(val('ppAsk' + id, '')).trim(); if (!p || !q) return;
+  if (!S.sample || S.sampleOff){ window.open('https://www.google.com/search?q=' + encodeURIComponent(p.name + ' ' + q), '_blank', 'noopener'); return; }
+  if (S.busy.has('ppq:' + id)) return;
+  S.busy.add('ppq:' + id); paint();
+  try {
+    const r = await S.sample(`About «${p.name}»${p.first ? ` (whom I met in: ${p.first})` : ''}. Question: ${q}
+Search the web if you can. Answer in Marathi (keep names and titles in their original language too), in a few short paragraphs; facts only, and say plainly when something is uncertain. At the end, on separate lines, list up to three sources as: SOURCE: title | https://url`, {modelTier: 'default', web: 3});
+    const t = String((r && r.text) || '').trim(), src = [];
+    const a = t.replace(/^\s*SOURCE:\s*(.*?)\s*\|\s*(https:\/\/\S+)\s*$/gmi, (_, ti, u) => { src.push({t: ti.slice(0, 120), u: u.slice(0, 500)}); return ''; }).trim();
+    if (!a) toast(tt('उत्तर आलं नाही.', 'No answer came.'));
+    else { edit(id, x => { x.qa = [{q: q.slice(0, 600), a: a.slice(0, 6000), src: src.slice(0, 3), at: nowISO()}].concat(x.qa || []).slice(0, 60); }); clr('ppAsk' + id); }
+  } catch (e) { aiErr(e); }
+  finally { S.busy.delete('ppq:' + id); paint(); }
+};
+/* each person also goes to the Google Doc, under व्यक्ती, newest on top */
+{ const save1 = save; save = function(it){ const r = save1.apply(this, arguments); try { if (!S.demo && it && it.kind === 'person' && typeof gdOn === 'function' && gdOn()){ const ps = all('person').sort((a, b) => String(a.created || '').localeCompare(String(b.created || ''))), n = ps.findIndex(x => x.id === it.id), lead = ppLead(it);
+  gdPut(GD.app, [it.del ? null : {id: 'e_' + it.id, replace: true, clip: true, sec: 'व्यक्ती', n: Math.max(0, n), text: [it.name + (lead ? ' — ' + lead : ''), it.note || ''].filter(Boolean).join('\n'), src: it.first ? 'पहिली ओळख: ' + it.first : ''}].filter(Boolean)); gdSoon(GD.app, 600); } } catch (e) {} return r; }; }
+if (typeof GD_SECS !== 'undefined' && !GD_SECS.some(x => x[0] === 'व्यक्ती')) GD_SECS.splice(GD_SECS.length - 1, 0, ['व्यक्ती', []]);
 
 /* ---- 50-io.js ---- */
 /* ================= export and import ================= */
