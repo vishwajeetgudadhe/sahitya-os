@@ -440,6 +440,8 @@ mark{background:color-mix(in srgb,#ffd54a 55%,transparent);color:inherit;border-
 html.ws-open .wrap{padding-bottom:calc(62vh + 40px)}
 .selbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:44;background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:6px;box-shadow:0 6px 22px rgb(0 0 0/.2);-webkit-user-select:none;user-select:none}
 .selbar .row{flex-wrap:nowrap;gap:4px}
+.rdtext .tts-now{background:color-mix(in srgb,var(--blue) 10%,transparent);border-radius:6px;box-shadow:0 0 0 6px color-mix(in srgb,var(--blue) 10%,transparent)}
+.ttsbar .btn,.ttsbar button{min-width:44px;font-size:18px}
 .phcard.big{border-color:var(--t-philosophy);box-shadow:inset 4px 0 0 var(--t-philosophy)}
 .phn{font-size:24px;line-height:1.2}
 .phcard.big .phn{font-size:clamp(26px,4vw,34px)}
@@ -526,7 +528,7 @@ function ago(d){
 }
 
 /* ================= vocabulary of the charter ================= */
-const CATS = [['sentence', 'वाक्य', 'Sentence'], ['poem', 'कविता', 'Poem'], ['quote', 'अवतरण', 'Quote'], ['character', 'व्यक्तिरेखा', 'Character'], ['conversation', 'संवाद', 'Conversation'], ['image', 'चित्र', 'Image'], ['film', 'चित्रपट', 'Film'], ['music', 'संगीत', 'Music'], ['idea', 'विचार', 'Idea'], ['memory', 'आठवण', 'Memory'], ['place', 'जागा', 'Place'], ['question', 'प्रश्न', 'Question']];
+const CATS = [['sentence', 'वाक्य', 'Sentence'], ['poem', 'कविता', 'Poem'], ['quote', 'अवतरण', 'Quote'], ['character', 'व्यक्तिरेखा', 'Character'], ['conversation', 'संवाद', 'Conversation'], ['image', 'चित्र', 'Image'], ['film', 'चित्रपट', 'Film'], ['music', 'संगीत', 'Music'], ['idea', 'विचार', 'Idea'], ['memory', 'आठवण', 'Memory'], ['place', 'जागा', 'Place'], ['question', 'प्रश्न', 'Question'], ['info', 'माहिती', 'Information'], ['find', 'शोध', 'Discovery']];
 const CAT = Object.fromEntries(CATS.map(c => [c[0], c]));
 const catName = k => CAT[k] ? tt(CAT[k][1], CAT[k][2]) : tt('नोंद', 'Entry');
 const STATES = [['inbox', 'आवक', 'Inbox'], ['met', 'भेटलेले', 'Encountered'], ['connected', 'जोडलेले', 'Connected'], ['returned', 'पुन्हा भेटलेले', 'Returned-to'], ['formative', 'घडवणारे', 'Formative'], ['dormant', 'सुप्त', 'Dormant']];
@@ -5264,6 +5266,7 @@ function rdHead(r){
   <div class="row rdtools">${u ? `<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">${esc(tt('मूळ पान', 'Original page'))} ↗</a>` : ''}
   ${r.tmp ? btn('rdKeepInbox', tt('आवकेत ठेवा', 'Put in the inbox'), '', `data-id="${esc(r.id)}"`) : `${k === 'kept' && r.keptAs && get(r.keptAs) ? `<a class="btn ghost" href="#enc-${esc(r.keptAs)}">${esc(tt('वहीतली नोंद', 'The entry'))} →</a>` : btn('tog', tt('वहीत घ्या', 'Keep, with a reason'), '', `data-k="rk:${esc(r.id)}"`)}${k !== 'later' && k !== 'kept' ? btn('radarSt', tt('नंतर', 'Later'), 'ghost', `data-id="${esc(r.id)}" data-s="later"`) : ''}${k !== 'dismissed' && k !== 'kept' ? btn('radarSt', tt('सोडा', 'Let go'), 'ghost', `data-id="${esc(r.id)}" data-s="dismissed"`) : ''}`}
   <span class="row" style="gap:2px">${btn('rdFs', 'अ−', 'ghost', `data-d="-1" aria-label="${esc(tt('अक्षर लहान', 'Smaller text'))}"`)}${btn('rdFs', 'अ+', 'ghost', `data-d="1" aria-label="${esc(tt('अक्षर मोठं', 'Larger text'))}"`)}</span>
+  ${'speechSynthesis' in window ? btn('ttsGo', tt('🔊 ऐका', '🔊 Listen'), 'ghost', `data-id="${esc(r.id)}"`) : ''}
   ${btn('rdTap', tapOn() ? tt('टॅपवर अर्थ: चालू', 'Meaning on tap: on') : tt('टॅपवर अर्थ: बंद', 'Meaning on tap: off'), 'ghost', `aria-pressed="${tapOn()}"`)}</div>
   ${OPEN['rk:' + r.id] && !r.tmp ? rkForm(r) : ''}`;
 }
@@ -5630,6 +5633,50 @@ ACT.hkSave = () => {
   openToast(tt('उतारा वहीत लिहिला, स्रोतासह.', 'Passage written down, with its source.'), 'enc-' + e.id);
 };
 
+/* ================= listen: the phone reads the post aloud, paragraph by paragraph =================
+   Uses the phone's own voices (free, works offline once installed). Hindi and Urdu use a Hindi voice,
+   Marathi a Marathi one if the phone has it (otherwise Hindi, which reads Devanagari well). */
+const TTS = {on: false, paused: false, i: 0, blocks: [], rate: +lsGet('so.ttsrate') || 1, lang: 'hi', id: ''};
+const ttsVoice = L => { const vs = speechSynthesis.getVoices(), want = L === 'mr' ? ['mr-IN', 'hi-IN'] : L === 'en' ? ['en-IN', 'en-GB', 'en-US'] : ['hi-IN', 'ur-IN', 'ur-PK'];
+  for (const w of want){ const v = vs.find(x => x.lang.replace('_', '-').toLowerCase() === w.toLowerCase()) || vs.find(x => x.lang.toLowerCase().startsWith(w.slice(0, 2))); if (v) return v; } return null; };
+function ttsBlocks(){ const a = $('.rdtext'); return a ? [...a.querySelectorAll('p,h2,h3,h4,li,blockquote,figcaption,pre')].filter(el => !el.querySelector('p,li') && el.textContent.trim().length > 1) : []; }
+function ttsMark(){ document.querySelectorAll('.rdtext .tts-now').forEach(x => x.classList.remove('tts-now')); const el = TTS.blocks[TTS.i]; if (el && TTS.on){ el.classList.add('tts-now'); el.scrollIntoView({block: 'center', behavior: 'smooth'}); } }
+function ttsSay(){
+  speechSynthesis.cancel();
+  if (!TTS.on) return;
+  const el = TTS.blocks[TTS.i]; if (!el){ ttsStop(); toast(tt('लेख वाचून झाला.', 'Finished reading.')); return; }
+  /* long paragraphs go in sentence-sized pieces: some phones stop a long utterance midway */
+  const txt = el.textContent.replace(/\s+/g, ' ').trim(), parts = txt.match(/[^।.!?॥]+[।.!?॥]*\s*/g) || [txt];
+  const chunks = []; let cur = ''; for (const x of parts){ if ((cur + x).length > 220 && cur){ chunks.push(cur); cur = ''; } cur += x; } if (cur.trim()) chunks.push(cur);
+  const v = ttsVoice(TTS.lang), my = TTS.i;
+  chunks.forEach((c, k) => { const u = new SpeechSynthesisUtterance(c); if (v){ u.voice = v; u.lang = v.lang; } else u.lang = TTS.lang === 'mr' ? 'mr-IN' : TTS.lang === 'en' ? 'en-IN' : 'hi-IN'; u.rate = TTS.rate;
+    if (k === chunks.length - 1) u.onend = () => { if (TTS.on && !TTS.paused && TTS.i === my){ TTS.i++; ttsMark(); ttsSay(); } };
+    speechSynthesis.speak(u); });
+  ttsMark(); ttsBar();
+}
+function ttsBar(){
+  let b = $('#ttsbar'); if (!TTS.on){ if (b) b.remove(); return; }
+  if (!b){ b = document.createElement('div'); b.id = 'ttsbar'; b.className = 'selbar ttsbar'; document.body.appendChild(b); }
+  b.innerHTML = `<div class="row">${btn('ttsMove', '⏮', 'ghost', 'data-d="-1" aria-label="' + esc(tt('मागचा परिच्छेद', 'Previous paragraph')) + '"')}${btn('ttsPause', TTS.paused ? '▶' : '⏸', 'ink', 'aria-label="' + esc(TTS.paused ? tt('पुढे', 'Resume') : tt('थांबा', 'Pause')) + '"')}${btn('ttsMove', '⏭', 'ghost', 'data-d="1" aria-label="' + esc(tt('पुढचा परिच्छेद', 'Next paragraph')) + '"')}${btn('ttsRate', TTS.rate.toFixed(2).replace(/0$/, '') + '×', 'ghost', 'aria-label="' + esc(tt('वेग', 'Speed')) + '"')}${btn('ttsStop', '⏹', 'ghost', 'aria-label="' + esc(tt('बंद', 'Stop')) + '"')}</div><p class="note small" style="margin:2px 6px 0">${esc(tt(`परिच्छेद ${fnum(TTS.i + 1)}/${fnum(TTS.blocks.length)} · एखाद्या परिच्छेदावर दोनदा टॅप केलं की तिथून`, `Paragraph ${TTS.i + 1}/${TTS.blocks.length} · double-tap a paragraph to read from there`))}</p>`;
+}
+function ttsStop(){ TTS.on = false; TTS.paused = false; try { speechSynthesis.cancel(); } catch (e) {} ttsMark(); ttsBar(); }
+ACT.ttsGo = b => {
+  const r = rdItem(b.dataset.id); TTS.blocks = ttsBlocks();
+  if (!TTS.blocks.length) return toast(tt('आधी लेख उघडू द्या.', 'Let the post load first.'));
+  /* start from the first paragraph on screen */
+  const top = TTS.blocks.findIndex(el => el.getBoundingClientRect().bottom > 80);
+  Object.assign(TTS, {on: true, paused: false, i: Math.max(0, top), lang: (r && r.lang || 'hi').split('-')[0], id: r ? r.id : ''});
+  if (!ttsVoice(TTS.lang) && speechSynthesis.getVoices().length) toast(TTS.lang === 'mr' ? tt('फोनमध्ये मराठी आवाज नाही; हिंदी आवाजात वाचतो. (सेटिंग्जमध्ये मराठी आवाज घालता येतो.)', 'No Marathi voice on the phone; reading with a Hindi one.') : tt('फोनमध्ये हिंदी आवाज सापडला नाही; सेटिंग्ज → ॲक्सेसिबिलिटी → स्पोकन कंटेंट → व्हॉइसेसमध्ये हिंदी घाला.', 'No Hindi voice found; add one in Settings → Accessibility → Spoken Content → Voices.'));
+  try { ttsSay(); } catch (e) { TTS.on = false; ttsBar(); toast(tt('या फोनवर/ब्राउझरमध्ये वाचून दाखवणं चालत नाही.', 'Reading aloud does not work in this browser.')); }
+};
+ACT.ttsPause = () => { if (!TTS.on) return; if (TTS.paused){ TTS.paused = false; ttsSay(); } else { TTS.paused = true; speechSynthesis.cancel(); ttsBar(); } };
+ACT.ttsMove = b => { if (!TTS.on) return; TTS.i = Math.min(TTS.blocks.length - 1, Math.max(0, TTS.i + (+b.dataset.d || 0))); TTS.paused = false; ttsSay(); };
+ACT.ttsRate = () => { const R = [0.8, 0.9, 1, 1.15, 1.3], k = R.indexOf(TTS.rate); TTS.rate = R[(k + 1) % R.length]; lsSet('so.ttsrate', String(TTS.rate)); if (TTS.on && !TTS.paused) ttsSay(); else ttsBar(); };
+ACT.ttsStop = () => ttsStop();
+document.addEventListener('dblclick', e => { if (!TTS.on) return; const el = e.target.closest && e.target.closest('.rdtext p,.rdtext li,.rdtext h2,.rdtext h3,.rdtext h4,.rdtext blockquote'); const k = el ? TTS.blocks.indexOf(el) : -1; if (k >= 0){ TTS.i = k; TTS.paused = false; ttsSay(); } });
+window.addEventListener('hashchange', () => { if (TTS.on && !location.hash.startsWith('#rd-' + TTS.id)) ttsStop(); });
+if ('speechSynthesis' in window){ try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch (e) {} }
+
 /* ---- 49-gdoc.js ---- */
 /* ================= a copy in your own Google Doc =================
    Every saved word and notebook entry is also written into one Google Doc in your Drive, through a small
@@ -5650,7 +5697,7 @@ async function gdFlush(app){
   try {
     for (let round = 0; round < 50; round++){
       const batch = gdQ(app).slice(0, 40); if (!batch.length) break;
-      const r = await fetch(lsGet(GD.urlK), {method: 'POST', headers: {'content-type': 'text/plain;charset=utf-8'}, body: JSON.stringify({secret: lsGet(GD.secK), app, items: batch})});
+      const r = await fetch(lsGet(GD.urlK), {method: 'POST', headers: {'content-type': 'text/plain;charset=utf-8'}, body: JSON.stringify({secret: lsGet(GD.secK), app, secs: app === GD.app ? GD_SECS.map(x => x[0]) : [], items: batch})});
       const j = await r.json();
       if (!j || !j.ok) throw new Error(j && j.err === 'secret' ? 'secret' : (j && j.err) || 'error');
       const sent = new Map(batch.map(b => [b.id, JSON.stringify(b)])), done = new Set(j.done || []);
@@ -5663,10 +5710,13 @@ async function gdFlush(app){
     gdSoon(app, 60000);
   } finally { GDT['b' + app] = false; if (typeof paint === 'function' && location.hash === '#charter') paint(); }
 }
+/* how an item reads in the Doc: sections by kind, newest first within each */
+const GD_SECS = [['कविता', ['poem']], ['अवतरणं', ['quote']], ['साहित्यिक उतारे', ['sentence', 'conversation', 'character']], ['वैचारिक निरीक्षणं', ['idea', 'question']], ['माहिती', ['info']], ['इतर शोध', ['find', 'image', 'film', 'music', 'memory', 'place']], ['शब्दसंपदा', []]];
+const gdSec = cat => (GD_SECS.find(x => x[1].includes(cat)) || GD_SECS[5])[0];
 /* how an item reads in the Doc */
 const gdDate = s => { try { return new Date(s).toLocaleString('mr-IN', {dateStyle: 'medium', timeStyle: 'short'}); } catch (e) { return String(s || ''); } };
 /* all saved words as one flowing line, oldest first, new ones at the end */
-function gdWords(){ const ws = all('word').filter(w => !w.del).sort((a, b) => String(a.at || '').localeCompare(String(b.at || ''))); return {id: 'so_words', replace: true, title: 'शब्दसंपदा · ' + ws.length, flow: ws.map(w => ({w: w.w, m: w.mean ? clip(w.mean, 60) : ''})), color: '#1f4e79', clean: 'e_w_', keep: []}; }
+function gdWords(){ const ws = all('word').filter(w => !w.del).sort((a, b) => String(a.at || '').localeCompare(String(b.at || ''))); return {id: 'so_words', replace: true, sec: 'शब्दसंपदा', title: 'शब्दसंपदा · ' + ws.length, flow: ws.map(w => ({w: w.w, m: w.mean ? clip(w.mean, 60) : ''})), color: '#1f4e79', clean: 'e_w_', keep: []}; }
 /* compact: a heading and one or two short paragraphs; no links */
 function gdItem(it){
   if (!it || it.del) return null;
@@ -5677,13 +5727,19 @@ function gdItem(it){
     const c = cur(it) || {}, txt = String(c.text || (it.orig && it.orig.text) || '').trim(), o = it.orig || {};
     if (!txt) return null;
     const cites = (it.srcs || []).filter(x => x && !x.del && x.cite).map(x => x.cite);
-    const order = all('enc').filter(x => !x.del).sort((a, b) => String(a.at || '').localeCompare(String(b.at || ''))).findIndex(x => x.id === it.id);
-    return {id: 'e_' + it.id, replace: true, clip: true, n: Math.max(0, order), text: txt, src: meta(cites[0] || o.where || '', o.pause ? 'का थांबलो: ' + o.pause : '')};
+    const sec = gdSec(it.cat), order = all('enc').filter(x => !x.del && gdSec(x.cat) === sec).sort((a, b) => String(a.at || '').localeCompare(String(b.at || ''))).findIndex(x => x.id === it.id);
+    return {id: 'e_' + it.id, replace: true, clip: true, sec, n: Math.max(0, order), text: txt, src: meta(cites[0] || o.where || '', o.pause ? 'का थांबलो: ' + o.pause : '')};
   }
   return null;
 }
-{ const save0 = save; save = function(it){ const r = save0.apply(this, arguments); try { if (!S.demo && it && (it.kind === 'word' || it.kind === 'enc') && gdOn()){ const x = gdItem(it); if (x) gdPut(GD.app, [x]); } } catch (e) {} return r; }; }
-function gdAll(rewrite){ const xs = (all('word').some(w => !w.del) ? [gdWords()] : []).concat(all('enc').map(gdItem).filter(Boolean).map(x => Object.assign(x, {replace: !!rewrite}))); gdPut(GD.app, xs); lsSet(GD.initK, '1'); return xs.length; }
+{ const save0 = save; save = function(it){ const r = save0.apply(this, arguments); try { if (!S.demo && it && (it.kind === 'word' || it.kind === 'enc') && gdOn()){ const x = gdItem(it); if (x){ if (it.kind === 'enc'){ let m = {}; try { m = JSON.parse(lsGet('gdoc.cat.so') || '{}'); } catch (e) {} if (m[it.id] && m[it.id] !== it.cat) x.move = true; m[it.id] = it.cat; lsSet('gdoc.cat.so', JSON.stringify(m)); } gdPut(GD.app, [x]); } } } catch (e) {} return r; }; }
+function gdAll(rewrite){
+  /* oldest first, each moved to the top of its section, so the newest ends up on top */
+  const encs = all('enc').filter(x => !x.del).sort((a, b) => String(a.at || '').localeCompare(String(b.at || '')));
+  const xs = encs.map(gdItem).filter(Boolean).map(x => Object.assign(x, {replace: !!rewrite, move: !!rewrite}));
+  if (all('word').some(w => !w.del)) xs.push(Object.assign(gdWords(), {move: !!rewrite}));
+  gdPut(GD.app, xs); lsSet(GD.initK, '1'); return xs.length;
+}
 function gdHTML(){
   const on = gdOn(), last = gdLast(), wait = gdQ(GD.app).length + gdQ('bimbkosh').length;
   return `<section class="sec" id="gdSec"><h2>${esc(tt('Google Doc मध्ये प्रत', 'A copy in your Google Doc'))}</h2>
@@ -5706,7 +5762,7 @@ ACT.gdAll = () => { const n = gdAll(true); toast(tt(`${fnum(n)} तपासू�
 ACT.gdOff = async () => { if (!await ask(tt('Doc ची जोडणी काढायची? Doc तसाच राहील.', 'Disconnect the Doc? The Doc itself stays.'), '', tt('काढा', 'Disconnect'))) return; lsSet(GD.urlK, ''); lsSet(GD.secK, ''); paint(); };
 if (PWA){
   const base = ROUTES.charter; ROUTES.charter = () => { const r = base(); r.push(['gdoc', gdHTML()]); return r; };
-  setTimeout(() => { if (gdOn()){ if (S.mode === 'local' && lsGet('gdoc.fmt.so') !== '5'){ gdAll(true); lsSet('gdoc.fmt.so', '5'); } else if (!lsGet(GD.initK) && S.mode === 'local') gdAll(); gdFlush(GD.app); } }, 4000);
+  setTimeout(() => { if (gdOn()){ if (S.mode === 'local' && lsGet('gdoc.fmt.so') !== '6'){ gdAll(true); lsSet('gdoc.fmt.so', '6'); } else if (!lsGet(GD.initK) && S.mode === 'local') gdAll(); gdFlush(GD.app); } }, 4000);
   window.addEventListener('online', () => gdSoon(GD.app, 1000));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) gdSoon(GD.app, 1500); });
 }
