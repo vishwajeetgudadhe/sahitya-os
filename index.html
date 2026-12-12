@@ -396,6 +396,7 @@ mark{background:color-mix(in srgb,#ffd54a 55%,transparent);color:inherit;border-
 .rdhint{margin:10px 0 14px}
 .rdtext{font-family:var(--serif);line-height:1.85;overflow-wrap:anywhere}
 .rdtext p{margin:0 0 1em}
+.rdtext pre{white-space:pre-wrap;font-family:inherit;font-size:inherit;margin:0 0 1em}
 .rdtext img{max-width:100%;height:auto;border-radius:6px;display:block;margin:12px auto}
 .rdtext blockquote{border-left:3px solid var(--rule);margin:1em 0;padding:0 0 0 16px}
 .rdtext h2,.rdtext h3,.rdtext h4{font-family:var(--serif);font-weight:400;margin:1.4em 0 .5em}
@@ -5218,17 +5219,33 @@ function rdClean(html){
       const t = c.tagName.toUpperCase();
       if (RD_DROP.test(t) || /\b(sharedaddy|jp-relatedposts|share|social|wpcnt|wp-block-buttons|sd-block|addtoany|post-navigation|comments?)\b/i.test(c.getAttribute('class') || '') || /^(jp-|sharing|addtoany)/i.test(c.id || '')){ c.remove(); continue; }
       walk(c);
+      /* a DIV (or similar box) is a line or paragraph of its own: keep the break instead of running it into the next */
+      if (/^(DIV|SECTION|ARTICLE|CENTER|ADDRESS)$/.test(t)){
+        const blockKids = [...c.children].some(k => /^(P|DIV|BLOCKQUOTE|UL|OL|H[1-6]|TABLE|FIGURE|PRE|SECTION)$/.test(k.tagName));
+        if (blockKids){ c.replaceWith(...c.childNodes); continue; }
+        const p = doc.createElement('p'); p.append(...c.childNodes); if (p.textContent.trim().length < 140) p.className = 'ln'; c.replaceWith(p); continue;
+      }
       if (!RD_TAGS.has(t)){ c.replaceWith(...c.childNodes); continue; }
       let keep = null;
       if (t === 'A'){ const h = c.getAttribute('href') || ''; if (/^https:\/\//i.test(h)) keep = ['href', h]; }
       if (t === 'IMG'){ const s = c.getAttribute('src') || c.getAttribute('data-src') || c.getAttribute('data-lazy-src') || ''; if (!/^https:\/\//i.test(s)){ c.remove(); continue; } keep = ['src', s]; }
-      for (const a of [...c.attributes]) c.removeAttribute(a.name);
+      for (const a of [...c.attributes]) if (!(t === 'P' && a.name === 'class' && c.className === 'ln')) c.removeAttribute(a.name);
       if (keep) c.setAttribute(keep[0], keep[1]);
       if (t === 'A' && keep){ c.setAttribute('target', '_blank'); c.setAttribute('rel', 'noopener noreferrer'); }
       if (t === 'IMG'){ c.setAttribute('loading', 'lazy'); c.setAttribute('alt', ''); c.setAttribute('referrerpolicy', 'no-referrer'); }
     }
   };
   walk(root);
+  /* line breaks typed as plain new lines inside a paragraph (common in poems) become real breaks */
+  for (const tn of (() => { const w = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT), out = []; let n; while ((n = w.nextNode())) out.push(n); return out; })()){
+    if (!/\S[ \t]*\r?\n[ \t]*\S/.test(tn.data) || tn.parentElement && tn.parentElement.closest('pre')) continue;
+    const parts = tn.data.replace(/^\s*\n|\n\s*$/g, '').split(/\r?\n/), frag = doc.createDocumentFragment();
+    parts.forEach((x, i) => { if (i) frag.append(doc.createElement('br')); frag.append(doc.createTextNode(x)); });
+    tn.replaceWith(frag);
+  }
+  /* short lines that each came in their own box are one stanza: lines with breaks, not separate paragraphs */
+  for (const p of [...root.querySelectorAll('p.ln')]){ const prev = p.previousElementSibling; if (prev && prev.tagName === 'P' && prev.classList.contains('ln') && p.textContent.trim()){ prev.append(doc.createElement('br'), ...p.childNodes); p.remove(); } }
+  for (const p of [...root.querySelectorAll('p.ln')]) p.removeAttribute('class');
   for (const p of [...root.querySelectorAll('p')]) if (!p.textContent.trim() && !p.querySelector('img')) p.remove();
   return root.innerHTML;
 }
