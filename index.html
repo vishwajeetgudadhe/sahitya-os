@@ -442,6 +442,15 @@ html.ws-open .wrap{padding-bottom:calc(62vh + 40px)}
 .selbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:44;background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:6px;box-shadow:0 6px 22px rgb(0 0 0/.2);-webkit-user-select:none;user-select:none}
 .selbar .row{flex-wrap:nowrap;gap:4px}
 .ttssheet{border-top:1px solid var(--line,#ddd);margin-top:8px;padding:10px 8px 4px}.ttsbig{display:flex;align-items:center;justify-content:center;gap:18px;margin:6px 0}.ttsbig span{font-size:30px;font-weight:600;min-width:4.2em;text-align:center;font-variant-numeric:tabular-nums}.ttsbig button{min-width:48px;min-height:48px;font-size:24px;border-radius:50%}#ttsRange{width:100%;accent-color:currentColor}.ttspre{flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}.ttspre button{min-width:58px}
+.kwic{margin:2px 0;font-size:14px;line-height:1.45}.kwic mark{background:color-mix(in srgb,#f0b35a 40%,transparent);padding:0 2px;border-radius:3px}.kwic span{color:var(--muted,#666)}.kwic small{color:var(--muted,#888)}
+.cpprev{max-height:260px;overflow:auto;white-space:pre-wrap;font-size:15px;line-height:1.5;border:1px solid var(--line,#ddd);border-radius:10px;padding:8px 10px;background:var(--paper,#fff)}
+.urbar{height:5px;border-radius:3px;background:var(--line,#e5e5e5);overflow:hidden;margin:6px 0 2px}.urbar span{display:block;height:100%;background:currentColor;opacity:.55}
+.igsvg{width:100%;max-width:420px;display:block;margin:6px auto}.igsvg text{font-size:11px;fill:currentColor}.igsvg .igc{fill:color-mix(in srgb,currentColor 12%,transparent);stroke:currentColor}.igsvg .igct{font-size:12px;font-weight:700}.igsvg .ign{cursor:pointer}
+.stgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.stgrid div{border:1px solid var(--line,#ddd);border-radius:10px;padding:6px;text-align:center}.stgrid b{display:block;font-size:18px}.stgrid span{font-size:11px;color:var(--muted,#777)}
+.stfreq{display:flex;flex-wrap:wrap;gap:6px}.stfreq span{border:1px solid var(--line,#ddd);border-radius:12px;padding:2px 8px;font-size:14px}.stfreq small{color:var(--muted,#888)}
+.sttab{border-collapse:collapse;width:100%;font-size:14px}.sttab td,.sttab th{border-bottom:1px solid var(--line,#e5e5e5);padding:4px;text-align:left}
+.aulist{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.aulist button{min-height:32px;font-size:14px}
+.rcw{font-size:34px;margin:6px 0}.rcm{font-size:18px;margin:8px 0}
 .rdtext .tts-now{background:color-mix(in srgb,var(--blue) 10%,transparent);border-radius:6px;box-shadow:0 0 0 6px color-mix(in srgb,var(--blue) 10%,transparent)}
 .ttsbar .btn,.ttsbar button{min-width:44px;font-size:18px}
 .phcard.big{border-color:var(--t-philosophy);box-shadow:inset 4px 0 0 var(--t-philosophy)}
@@ -597,7 +606,7 @@ const RT = Object.fromEntries(RTYPES.map(r => [r[0], {cls: r[1], m: r[2], e: r[3
 const rtName = k => k.startsWith('link:') ? roleName(k.slice(5)) : RT[k] ? tt(RT[k].m, RT[k].e) : k;
 const CLS = {src: ['स्रोतांनी नोंदलेलं', 'documented by a source'], critic: ['कोणाच्या तरी मते', 'according to someone'], you: ['तुम्ही जोडलेलं', 'yours'], ai: ['यंत्राची सूचना', 'machine suggestion']};
 const DANGERS = [['influence', 'मोठ्या लेखकांच्या अतिप्रभावाखाली जाणं', 'becoming too influenced by great writers'], ['shallow', 'वैचारिक उथळपणा', 'becoming intellectually shallow'], ['predictable', 'राजकीयदृष्ट्या अपेक्षित होणं', 'becoming politically predictable'], ['hoarding', 'ज्ञान साठत जाणं, मूळ लेखन न होणं', 'accumulating knowledge without producing original work']];
-const KINDS = ['enc', 'ent', 'dos', 'tr', 'trail', 'exp', 'vid', 'work', 'word', 'craft', 'read', 'person'];
+const KINDS = ['enc', 'ent', 'dos', 'tr', 'trail', 'exp', 'vid', 'work', 'word', 'craft', 'read', 'person', 'copy', 'voices', 'motif', 'wjour', 'concept', 'ilink', 'asrch', 'rpos'];
 
 /* ================= store ================= */
 const S = {real: new Map(), demo: null, pending: new Map(), failed: new Map(), retryT: 0, retryDelay: 15000, mode: 'starting', db: null, uid: null, col: {}, metaRef: null, remoteUp: new Map(), uploaded: {}, synced: {}, writing: new Set(), dirty: new Map(), err: null, loading: false, slow: false, revoked: false, assets: null, sample: null, sampleImg: false, sampleOff: false, downloads: null, dict: null, ver: 0, localCount: 0, busy: new Set(), radar: new Map(), radarOn: false, radarErr: null, canAdmin: false, user: null, cfgT: 0};
@@ -617,7 +626,7 @@ const IDB = {
   getMedia(id){ return IDB.tx('media', 'readonly', s => s.get(id)); }
 };
 function blank(kind, id){
-  const b = {id: id || mkid(({enc: 'e', ent: 'n', dos: 'd', tr: 't', trail: 'r', exp: 'x', vid: 'y', work: 'w', word: 'g', craft: 'c', read: 'b', person: 'p'})[kind]), kind, v: 1, created: nowISO(), rels: []};
+  const b = {id: id || mkid(({enc: 'e', ent: 'n', dos: 'd', tr: 't', trail: 'r', exp: 'x', vid: 'y', work: 'w', word: 'g', craft: 'c', read: 'b', person: 'p', copy: 'k', voices: 'v', motif: 'm', wjour: 'j', concept: 'o', ilink: 'l', asrch: 'a', rpos: 'q'})[kind]), kind, v: 1, created: nowISO(), rels: []};
   if (kind === 'enc') Object.assign(b, {cat: 'sentence', orig: {text: '', lang: 'und', script: '', pause: '', where: '', media: [], dictated: false}, revs: [], links: [], motifs: [], claims: [], srcs: [], props: [], refl: [], rets: [], flags: {}, flagLog: []});
   if (kind === 'ent') Object.assign(b, {type: 'Person', names: [], note: '', noteHist: [], by: 'you'});
   if (kind === 'dos') Object.assign(b, {title: '', claim: {text: '', lang: 'mr'}, sup: [], opp: [], ev: [], pos: [], revisit: 5, props: [], encs: []});
@@ -971,22 +980,22 @@ const clr = (...ids) => { for (const i of ids) delete D[i]; };
 function route(){
   let h = '';
   try { h = decodeURIComponent((location.hash || '').slice(1)); } catch (e) {}
-  const m = /^(enc|ent|dos|tr|trail|video|work|vet|ctrail|rd|pp)-([A-Za-z0-9_-]+)$/.exec(h);
+  const m = /^(enc|ent|dos|tr|trail|video|work|vet|ctrail|rd|pp|cp|vo)-([A-Za-z0-9_-]+)$/.exec(h);
   if (m) return {name: m[1], arg: m[2], key: h};
-  const n = ['home', 'archive', 'return', 'discover', 'tube', 'social', 'reading', 'graph', 'trails', 'atlas', 'entities', 'workshop', 'ghazal', 'craft', 'lab', 'words', 'voice', 'dossiers', 'charter', 'data', 'close', 'arts', 'shelf', 'lives', 'mags', 'essays', 'know', 'phil', 'people'].includes(h) ? h : 'discover';
+  const n = ['home', 'archive', 'return', 'discover', 'tube', 'social', 'reading', 'graph', 'trails', 'atlas', 'entities', 'workshop', 'ghazal', 'craft', 'lab', 'words', 'voice', 'dossiers', 'charter', 'data', 'close', 'arts', 'shelf', 'lives', 'mags', 'essays', 'know', 'phil', 'people', 'find', 'copies', 'cpnew', 'unread', 'recall', 'ideas', 'style', 'voices', 'motifs', 'refs', 'authors', 'wjour'].includes(h) ? h : 'discover';
   return {name: n === 'data' ? 'charter' : n, arg: n === 'data' ? 'data' : null, key: n};
 }
 /* six rooms, by what you came to do */
 const NAV = [['discover', 'आवक', 'Inbox'], ['close', 'वाचन', 'Read'], ['tube', 'ऐका-पाहा', 'Watch & listen'], ['atlas', 'लेखक', 'Writers'], ['workshop', 'लेखन', 'Write'], ['charter', 'वही', 'Notebook']];
 const SUB = {
-  discover: [['discover', 'स्रोत आणि आवक', 'Sources & inbox'], ['social', 'समकालीन रडार', 'Contemporary radar']],
-  close: [['close', 'आठवड्याचा कवी', 'Poet of the week'], ['shelf', 'माझं कपाट', 'My shelf'], ['reading', 'वाचनयादी', 'Reading list'], ['essays', 'काव्यशास्त्र व समीक्षा', 'Poetics & criticism'], ['know', 'इतिहास व विज्ञान', 'History & science'], ['dossiers', 'मतांतरे', 'Debates']],
+  discover: [['discover', 'स्रोत आणि आवक', 'Sources & inbox'], ['find', 'अर्थशोध', 'Search everything'], ['social', 'समकालीन रडार', 'Contemporary radar']],
+  close: [['close', 'आठवड्याचा कवी', 'Poet of the week'], ['copies', 'जतन प्रती', 'Kept copies'], ['unread', 'अपूर्ण वाचन', 'Unfinished'], ['refs', 'न वाचलेले संदर्भ', 'References to read'], ['voices', 'अनेक आवाज', 'Many voices'], ['shelf', 'माझं कपाट', 'My shelf'], ['reading', 'वाचनयादी', 'Reading list'], ['essays', 'काव्यशास्त्र व समीक्षा', 'Poetics & criticism'], ['know', 'इतिहास व विज्ञान', 'History & science'], ['dossiers', 'मतांतरे', 'Debates']],
   tube: [['tube', 'यूट्यूब विद्यापीठ', 'YouTube University'], ['arts', 'चित्र आणि संगीत', 'Painting & music']],
-  atlas: [['people', 'व्यक्ती', 'People'], ['atlas', 'साहित्य-नकाशा', 'Literary atlas'], ['phil', 'तत्त्वज्ञ', 'Philosophers'], ['lives', 'चरित्रं', 'Lives'], ['trails', 'वाचनमार्ग', 'Reading trails'], ['graph', 'नात्यांचं जाळं', 'Web of links'], ['entities', 'सगळे घटक', 'All entries']],
-  workshop: [['workshop', 'हस्तलिखितं', 'Manuscripts'], ['craft', 'तंत्र', 'Craft'], ['ghazal', 'गझल व वृत्त', 'Ghazal & prosody'], ['lab', 'अनुवाद', 'Translation'], ['words', 'शब्दसंपदा', 'Vocabulary'], ['voice', 'आवाज', 'Voice'], ['mags', 'नियतकालिकं', 'Where to publish']],
+  atlas: [['people', 'व्यक्ती', 'People'], ['ideas', 'विचारविश्व', 'World of ideas'], ['authors', 'लेखकाच्या शोधात', 'Author search'], ['atlas', 'साहित्य-नकाशा', 'Literary atlas'], ['phil', 'तत्त्वज्ञ', 'Philosophers'], ['lives', 'चरित्रं', 'Lives'], ['trails', 'वाचनमार्ग', 'Reading trails'], ['graph', 'नात्यांचं जाळं', 'Web of links'], ['entities', 'सगळे घटक', 'All entries']],
+  workshop: [['workshop', 'हस्तलिखितं', 'Manuscripts'], ['craft', 'तंत्र', 'Craft'], ['ghazal', 'गझल व वृत्त', 'Ghazal & prosody'], ['lab', 'अनुवाद', 'Translation'], ['words', 'शब्दसंपदा', 'Vocabulary'], ['recall', 'शब्दस्मरण', 'Word recall'], ['motifs', 'बिंबांची वही', 'Images'], ['wjour', 'शब्दांचा प्रवास', 'Word journeys'], ['style', 'भाषाशैली', 'Style study'], ['voice', 'आवाज', 'Voice'], ['mags', 'नियतकालिकं', 'Where to publish']],
   charter: [['charter', 'संहिता', 'Charter'], ['data', 'डेटा, प्रत व यंत्र', 'Data, backup & machine'], ['archive', 'जुन्या नोंदी', 'Old entries'], ['home', 'नवी नोंद', 'New entry']]
 };
-const SUBOF = {pp: 'people', rd: 'discover', video: 'tube', work: 'workshop', tr: 'lab', ent: 'entities', trail: 'trails', vet: 'atlas', ctrail: 'trails', enc: 'archive', dos: 'dossiers', return: 'archive'};
+const SUBOF = {cp: 'copies', vo: 'voices', cpnew: 'copies', pp: 'people', rd: 'discover', video: 'tube', work: 'workshop', tr: 'lab', ent: 'entities', trail: 'trails', vet: 'atlas', ctrail: 'trails', enc: 'archive', dos: 'dossiers', return: 'archive'};
 const NAVMAP = {};
 for (const [g, items] of Object.entries(SUB)) for (const [k] of items) NAVMAP[k] = g;
 for (const [k, v] of Object.entries(SUBOF)) NAVMAP[k] = NAVMAP[v];
@@ -5075,7 +5084,7 @@ function loadFeed(){
       const arc = meta().radarArc || {}, fresh = S.feed.filter(r => !arc[r.id]);
       if (fresh.length) saveMeta(m => { m.radarArc = Object.assign({}, m.radarArc); for (const r of fresh) m.radarArc[r.id] = r; });
     };
-    arcNow();
+    ready.then(arcNow);   /* merge into the archive only after the notebook has loaded */
   }).catch(() => {});
 }
 function localRadar(){
@@ -6109,7 +6118,7 @@ ROUTES.people = () => {
     ['pph', `<h1>${esc(tt('व्यक्ती', 'People'))}</h1>${prin('memory', tt('वाचताना, ऐकताना पहिल्यांदा भेटलेली माणसं: नाव, कुठे भेटली, आणि त्यांची ओळख. पहिली भेट विसरली जाऊ नये म्हणून.', 'People you meet for the first time while reading or listening: the name, where you met them, and who they are. So the first meeting is not forgotten.'))}
     <div class="card"><div class="two">${field('ppN', esc(tt('नाव', 'Name')), inp('ppN', tt('उदा. अमीर खुसरो', 'e.g. Amir Khusrau'), '', 'autocomplete="off"'))}${field('ppW', esc(tt('कुठे भेटली? (लेख, पुस्तक, कुणी सांगितलं)', 'Where did you meet them? (article, book, someone mentioned)')), inp('ppW', tt('उदा. आमद-आवुर्दवरचा लेख', 'e.g. the essay on aamad and aavurd'), '', 'autocomplete="off"'))}</div>
     <div class="row" style="margin-top:8px">${btn('ppAdd', tt('जतन करा आणि ओळख शोधा', 'Keep and find out who they are'), 'ink')}</div></div>`],
-    ['ppl', L.length ? `<div class="sp"><h2 class="sec" style="margin:0">${esc(tt(`ओळखी · ${fnum(L.length)}`, `Introductions · ${L.length}`))}</h2>${L.length > 6 ? inp('ppQ', tt('शोधा', 'Search'), '', 'type="search" style="max-width:220px"') : ''}</div><div class="phgrid">${shown.map(ppCard).join('') || `<p class="note">${esc(tt('जुळणारं कोणी नाही.', 'Nobody matches.'))}</p>`}</div>` : `<p class="note">${esc(tt('अजून कोणी नाही. वर पहिलं नाव लिहा.', 'Nobody yet. Write the first name above.'))}</p>`]];
+    ['ppl', L.length ? `<div class="sp"><h2 class="sec" style="margin:0">${esc(tt(`ओळखी · ${fnum(L.length)}`, `Introductions · ${L.length}`))}</h2>${L.length > 6 ? inp('ppQ', tt('शोधा', 'Search'), '', 'type="search" style="max-width:220px"') : ''}</div>` : ''], ['ppl2', L.length ? `<div class="phgrid">${shown.map(ppCard).join('') || `<p class="note">${esc(tt('जुळणारं कोणी नाही.', 'Nobody matches.'))}</p>`}</div>` : `<p class="note">${esc(tt('अजून कोणी नाही. वर पहिलं नाव लिहा.', 'Nobody yet. Write the first name above.'))}</p>`]];
 };
 ROUTES.pp = id => {
   const p = items().get(id);
@@ -6180,6 +6189,518 @@ Search the web if you can. Answer in Marathi (keep names and titles in their ori
 { const save1 = save; save = function(it){ const r = save1.apply(this, arguments); try { if (!S.demo && it && it.kind === 'person' && typeof gdOn === 'function' && gdOn()){ const ps = all('person').sort((a, b) => String(a.created || '').localeCompare(String(b.created || ''))), n = ps.findIndex(x => x.id === it.id), lead = ppLead(it);
   gdPut(GD.app, [it.del ? null : {id: 'e_' + it.id, replace: true, clip: true, sec: 'व्यक्ती', n: Math.max(0, n), text: [it.name + (lead ? ' — ' + lead : ''), it.note || ''].filter(Boolean).join('\n'), src: it.first ? 'पहिली ओळख: ' + it.first : ''}].filter(Boolean)); gdSoon(GD.app, 600); } } catch (e) {} return r; }; }
 if (typeof GD_SECS !== 'undefined' && !GD_SECS.some(x => x[0] === 'व्यक्ती')) GD_SECS.splice(GD_SECS.length - 1, 0, ['व्यक्ती', []]);
+
+/* ---- 49c-study.js ---- */
+/* ================= study tools, built into the notebook itself =================
+   Everything here is saved with save(): the same device storage, export and backup as every other entry,
+   and the written records also go to the Google Doc. The posts archive (meta.radarArc) is only read, never written. */
+
+/* ---------- shared ---------- */
+const STW = /[\p{L}\p{M}\p{N}]+/gu;
+const sToks = s => String(s || '').toLowerCase().match(STW) || [];
+const postsAll = () => [...radarMap().values()].filter(r => r && !isVidR(r));
+const copiesAll = () => all('copy').sort((a, b) => String(b.created).localeCompare(String(a.created)));
+const encText = e => { const c = cur(e); return String(c.text || ''); };
+const today = () => ymd(Date.now());
+async function sha256(s){ try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); } catch (e) { return ''; } }
+const kwic = (text, q, n, w) => {
+  const out = [], T = String(text), lo = T.toLowerCase(), k = q.toLowerCase(); if (!k) return out;
+  let i = 0; while ((i = lo.indexOf(k, i)) >= 0 && out.length < (n || 5)){ out.push([T.slice(Math.max(0, i - (w || 50)), i), T.slice(i, i + k.length), T.slice(i + k.length, i + k.length + (w || 50))]); i += k.length; }
+  return out;
+};
+const kwicHTML = l => l.map(([a, b, c]) => `<p class="kwic"><span>${esc(a)}</span><mark>${esc(b)}</mark><span>${esc(c)}</span></p>`).join('');
+/* edit with history: the previous version is kept in x.hist */
+function editKeep(id, fn){ edit(id, x => { const prev = clone(x); delete prev.hist; x.hist = (x.hist || []).concat([Object.assign(prev, {savedAt: nowISO()})]).slice(-30); fn(x); x.updated = nowISO(); }); }
+const studyCrumb = (k) => subnav();
+const scopeLbl = s => s === 'full' ? stamp(tt('पूर्ण मजकूर', 'full text'), 'blue') : s === 'excerpt' ? stamp(tt('उतारा', 'excerpt'), 'vio') : stamp(tt('फक्त माहिती', 'metadata only'));
+function dlText(name, text, type){ return saveFile(name, new Blob([text], {type: (type || 'text/plain') + ';charset=utf-8'})); }
+
+/* ---------- 1. अर्थशोध: one search across posts, approved copies, entries, words and people ---------- */
+const THEMES = {
+  'एकटेपणा': ['एकटेपणा', 'एकटा', 'एकटी', 'एकाकी', 'एकांत', 'अकेलापन', 'अकेला', 'अकेली', 'तन्हाई', 'तनहाई', 'तन्हा', 'loneliness', 'lonely', 'solitude', 'alone'],
+  'प्रेम': ['प्रेम', 'प्रीती', 'प्यार', 'इश्क़', 'इश्क', 'मोहब्बत', 'मुहब्बत', 'प्रणय', 'love', 'beloved', 'प्रिय', 'प्रियकर', 'माशूक़'],
+  'विरह': ['विरह', 'हिज्र', 'जुदाई', 'वियोग', 'separation', 'longing', 'आठवण', 'याद'],
+  'मृत्यू': ['मृत्यू', 'मरण', 'मौत', 'मृत्यु', 'death', 'dying', 'कबर', 'क़ब्र', 'स्मशान', 'शोक', 'grief'],
+  'शहर': ['शहर', 'नगर', 'महानगर', 'मुंबई', 'city', 'urban', 'लोकल', 'गर्दी', 'भीड़'],
+  'गाव': ['गाव', 'गांव', 'गाँव', 'खेडं', 'village', 'rural', 'शेत', 'खेत', 'किसान', 'शेतकरी'],
+  'स्त्री': ['स्त्री', 'स्त्रिया', 'औरत', 'महिला', 'नारी', 'woman', 'women', 'feminism', 'स्त्रीवाद', 'आई', 'माँ'],
+  'जात': ['जात', 'जाती', 'जाति', 'दलित', 'caste', 'आंबेडकर', 'अस्पृश्य', 'बहुजन'],
+  'निसर्ग': ['निसर्ग', 'प्रकृति', 'nature', 'नदी', 'डोंगर', 'पहाड़', 'झाड', 'पेड़', 'जंगल', 'पाऊस', 'बारिश'],
+  'स्मृती': ['स्मृती', 'स्मृति', 'आठवण', 'याद', 'memory', 'nostalgia', 'बालपण', 'बचपन'],
+  'स्वातंत्र्य': ['स्वातंत्र्य', 'आज़ादी', 'आजादी', 'मुक्ती', 'स्वतंत्रता', 'freedom', 'liberty'],
+  'धर्म': ['धर्म', 'मज़हब', 'ईश्वर', 'देव', 'ख़ुदा', 'खुदा', 'religion', 'god', 'faith', 'भक्ती', 'सूफ़ी', 'सूफी'],
+  'भूक': ['भूक', 'भूख', 'दारिद्र्य', 'ग़रीबी', 'गरीबी', 'hunger', 'poverty', 'मजूर', 'मज़दूर'],
+  'युद्ध': ['युद्ध', 'जंग', 'लढाई', 'war', 'violence', 'हिंसा', 'फाळणी', 'विभाजन', 'partition'],
+  'भाषा': ['भाषा', 'ज़बान', 'बोली', 'language', 'मराठी', 'हिंदी', 'उर्दू', 'अनुवाद', 'translation'],
+  'काळ': ['काळ', 'वेळ', 'समय', 'वक़्त', 'वक्त', 'time', 'क्षण', 'लम्हा']
+};
+function findTerms(q){
+  const raw = String(q || '').trim(); if (!raw) return {terms: [], themes: []};
+  const ph = [...raw.matchAll(/"([^"]+)"/g)].map(m => m[1].toLowerCase());
+  const rest = raw.replace(/"[^"]*"/g, ' '), ws = sToks(rest), themes = [];
+  let terms = ph.concat(ws);
+  for (const [t, l] of Object.entries(THEMES)) if (l.some(x => ws.includes(x.toLowerCase())) || ws.includes(t)) { themes.push(t); terms = terms.concat(l.map(x => x.toLowerCase())); }
+  terms = terms.concat(S.fdExtra && S.fdExtra.q === raw ? S.fdExtra.ws : []);
+  return {terms: [...new Set(terms)].filter(x => x.length > 1), themes, phrase: ph, raw};
+}
+function findRun(q, scope, lang){
+  const {terms, phrase} = findTerms(q); if (!terms.length) return [];
+  const out = [], sc = (text, w) => { const lo = String(text || '').toLowerCase(); let s = 0; for (const t of terms){ if (lo.includes(t)) s += w * (phrase.includes(t) ? 3 : 1); } return s; };
+  const want = k => scope === 'all' || scope === k;
+  if (want('full') || want('excerpt')) for (const c of copiesAll()){
+    if (!want(c.scope)) continue; if (lang && (c.lang || '') !== lang) continue;
+    const s = sc(c.title, 4) + sc(c.author, 3) + sc(c.text, 1); if (s) out.push({s: s + 2, kind: 'copy', it: c, scope: c.scope, title: c.title, by: c.author, where: srcName(c.source) || c.site || '', href: '#cp-' + c.id, text: c.text});
+  }
+  if (want('excerpt')) for (const e of all('enc')){
+    const c = cur(e), t = encText(e); if (lang && (c.lang || '') !== lang) continue;
+    const s = sc(t, 2) + sc(c.where, 1); if (s) out.push({s, kind: 'enc', scope: 'excerpt', title: clip(t, 80), by: '', where: c.where || '', href: '#enc-' + e.id, text: t});
+  }
+  if (want('meta')) for (const r of postsAll()){
+    if (lang && (r.lang || '') !== lang) continue;
+    const s = sc(r.title, 4) + sc(r.author, 3) + sc(r.desc, 1); if (s) out.push({s, kind: 'post', scope: 'meta', title: r.title, by: r.author, where: srcName(r.source), href: '#rd-' + r.id, text: r.desc || '', date: r.date});
+  }
+  if (scope === 'all'){
+    for (const w of all('word')){ const s = sc(w.w, 3) + sc(w.mean, 1) + sc(w.ctx, 1); if (s) out.push({s, kind: 'word', scope: 'excerpt', title: w.w + (w.mean ? ' — ' + clip(w.mean, 60) : ''), by: '', where: w.src || '', href: '#words', text: w.ctx || ''}); }
+    for (const p of all('person')){ const s = sc(p.name, 4) + sc(p.note, 1) + sc(p.first, 1); if (s) out.push({s, kind: 'person', scope: 'excerpt', title: p.name, by: '', where: p.first || '', href: '#pp-' + p.id, text: p.note || ''}); }
+  }
+  return out.sort((a, b) => b.s - a.s);
+}
+ROUTES.find = () => {
+  const q = val('fdQ', ''), scope = val('fdS', 'all'), lang = val('fdL', ''), {themes, terms} = findTerms(q), res = q.trim() ? findRun(q, scope, lang) : [];
+  const n = S.fdN || 60, first = terms.slice(0, 3);
+  const row = x => `<a class="lcard" href="${esc(x.href)}"><div class="sp"><b class="serif lct">${esc(clip(x.title || '—', 110))}</b>${scopeLbl(x.scope)}</div><p class="note small" style="margin:2px 0">${esc([x.by, x.where, x.date].filter(Boolean).join(' · '))}</p>${x.text ? kwicHTML(kwic(x.text, first.find(t => String(x.text).toLowerCase().includes(t)) || '', 1, 60)) : ''}</a>`;
+  return [['sub', studyCrumb()], ['fdh', `<h1>${esc(tt('अर्थशोध', 'Search everything'))}</h1><p class="note">${esc(tt('आवकेतील सगळे लेख (शीर्षक, लेखक, सारांश), जतन केलेल्या प्रती (पूर्ण मजकूर), वहीतले उतारे, शब्द आणि व्यक्ती, एकाच ठिकाणी. “अवतरणचिन्हांत” दिलेला शब्दसमूह जसाच्या तसा शोधला जातो. ‘एकटेपणा’, ‘प्रेम’, ‘शहर’ असे विषय मराठी, हिंदी, उर्दू, इंग्रजीतल्या जवळच्या शब्दांसह शोधले जातात.', 'All posts in the inbox (title, author, summary), approved copies (full text), notebook excerpts, words and people, in one place. A “quoted phrase” is matched exactly. Themes such as loneliness, love or the city are searched with related words in Marathi, Hindi, Urdu and English.'))}</p>
+    <div class="card">${inp('fdQ', tt('उदा. एकटेपणा, "शब्द ही रह जाते हैं", ग़ालिब', 'e.g. loneliness, "a quoted phrase", Ghalib'), '', 'type="search" enterkeyhint="search" autocomplete="off"')}
+    <div class="row" style="margin-top:8px;flex-wrap:wrap">${[['all', 'सगळं', 'All'], ['full', 'पूर्ण प्रती', 'Full copies'], ['excerpt', 'उतारे', 'Excerpts'], ['meta', 'लेखांची माहिती', 'Post details']].map(([k, m, e]) => btn('fdScope', tt(m, e), scope === k ? 'ink' : 'ghost', `data-k="${k}"`)).join('')}
+    <select id="fdL" aria-label="${esc(tt('भाषा', 'Language'))}"><option value="">${esc(tt('सगळ्या भाषा', 'All languages'))}</option>${[['mr', 'मराठी'], ['hi', 'हिंदी'], ['ur', 'उर्दू'], ['en', 'English']].map(([k, m]) => `<option value="${k}"${lang === k ? ' selected' : ''}>${m}</option>`).join('')}</select>
+    ${S.sample && !S.sampleOff && q.trim() ? btn('fdAI', S.busy.has('fdai') ? tt('विचारतोय…', 'Asking…') : tt('यंत्राकडून जवळचे शब्द', 'Related words from the machine'), 'ai', S.busy.has('fdai') ? 'disabled' : '') : ''}</div>
+    ${themes.length ? `<p class="note small" style="margin:8px 0 0">${esc(tt('विषय', 'Theme'))}: ${themes.map(t => `<b>${esc(t)}</b>`).join(', ')} — ${esc(tt('जवळच्या शब्दांसह', 'with related words'))}</p>` : ''}${S.fdExtra && S.fdExtra.q === q.trim() ? `<p class="note small" style="margin:4px 0 0">${esc(tt('यंत्राचे शब्द', 'Machine’s words'))}: ${S.fdExtra.ws.map(esc).join(', ')}</p>` : ''}</div>`],
+    ['fdr', q.trim() ? `<h2 class="sec">${esc(tt(`${fnum(res.length)} सापडले`, `${res.length} found`))}</h2>${res.slice(0, n).map(row).join('') || `<p class="empty">${esc(tt('काही सापडलं नाही. शब्दाचं दुसरं रूप किंवा दुसरी भाषा वापरून पाहा.', 'Nothing found. Try another form of the word or another language.'))}</p>`}${res.length > n ? btn('fdMore', tt('आणखी दाखवा', 'Show more'), 'ghost') : ''}` : '']];
+};
+ACT.fdScope = b => { D.fdS = b.dataset.k; S.fdN = 60; paint(); };
+ACT.fdMore = () => { S.fdN = (S.fdN || 60) + 100; paint(); };
+document.addEventListener('change', e => { if (e.target && e.target.id === 'fdL'){ D.fdL = e.target.value; paint(); } });
+ACT.fdAI = async () => {
+  const q = String(val('fdQ', '')).trim(); if (!q || !S.sample) return;
+  S.busy.add('fdai'); paint();
+  try {
+    const r = await S.sample.json(`A reader searches their own collection of Marathi, Hindi, Urdu and English literary writing for: «${q}». List up to 24 single words (and their common inflected forms) in Marathi, Hindi (Devanagari), Urdu in Devanagari, and English that a passage about this idea would likely contain. Only words, no explanations. Reply only JSON: {"words": []}`, {modelTier: 'quick'});
+    const ws = (r && Array.isArray(r.words) ? r.words : []).filter(x => typeof x === 'string').map(x => x.trim().toLowerCase()).filter(x => x && x.length < 40).slice(0, 30);
+    S.fdExtra = {q, ws};
+  } catch (e) { aiErr(e); }
+  finally { S.busy.delete('fdai'); paint(); }
+};
+
+/* ---------- 2. संग्रह व प्रत: an article kept only after you approve the exact text ---------- */
+const rdPlain = r => { const c = S.rdc[r.id]; if (!c || c.st !== 'ok') return ''; const d = document.createElement('div'); d.innerHTML = c.html; d.querySelectorAll('br').forEach(x => x.replaceWith('\n')); return [...d.querySelectorAll('p,h2,h3,h4,li,blockquote,pre,figcaption')].filter(el => !el.querySelector('p,li')).map(el => el.textContent.replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').trim()).filter(Boolean).join('\n\n') || d.textContent.trim(); };
+function cpForm(r){
+  const st = S.cpProp; if (!st || st.rid !== r.id) return '';
+  return `<div class="card cpform" id="cpform"><h3 style="margin:0 0 6px">${esc(tt('ही प्रत जतन करायची?', 'Keep a copy of this?'))}</h3>
+    <p class="note small" style="margin:0 0 6px">${esc(tt('खाली दिसतो तोच मजकूर जतन होईल. तुम्ही होकार दिल्याशिवाय काहीही जतन होत नाही.', 'Exactly the text below will be kept. Nothing is kept until you approve.'))}</p>
+    <p style="margin:2px 0"><b>${esc(st.title)}</b></p><p class="note small" style="margin:0 0 6px;word-break:break-all">${esc(st.url || '')}</p>
+    <div class="cpprev">${esc(st.text.slice(0, 1500))}${st.text.length > 1500 ? `<span class="note"> … (${fnum(st.text.length)} ${esc(tt('अक्षरं', 'characters'))})</span>` : ''}</div>
+    <div class="row" style="margin:8px 0;flex-wrap:wrap">${btn('cpScope', tt('उतारा / अपूर्ण मजकूर', 'Excerpt / incomplete'), st.scope === 'excerpt' ? 'ink' : 'ghost', 'data-k="excerpt"')}${btn('cpScope', tt('हा लेखाचा पूर्ण मजकूर आहे', 'This is the full article'), st.scope === 'full' ? 'ink' : 'ghost', 'data-k="full"')}</div>
+    <label class="row" style="gap:8px;align-items:center"><input type="checkbox" id="cpOk"${st.ok ? ' checked' : ''}> <span>${esc(tt('मी हा मजकूर तपासला; हीच प्रत जतन करा.', 'I have checked this text; keep this copy.'))}</span></label>
+    <div class="row" style="margin-top:8px">${btn('cpSave', tt('ही एकच प्रत जतन करा', 'Keep this one copy'), 'ink', st.ok ? '' : 'disabled')}${btn('cpCancel', tt('रद्द', 'Cancel'), 'ghost')}</div></div>`;
+}
+ACT.cpOpen = b => {
+  const r = rdItem(b.dataset.id); if (!r) return; const text = rdPlain(r);
+  if (!text) return toast(tt('आधी लेखाचा मजकूर येऊ द्या, किंवा ‘जतन प्रती’त हाताने चिकटवा.', 'Let the text load first, or paste it by hand under Kept copies.'));
+  S.cpProp = {rid: r.id, title: r.title || (S.rdc[r.id] || {}).title || '', url: safeUrl(r.url) || '', author: r.author || '', source: r.source || '', lang: r.lang || '', date: r.date || '', text, scope: 'excerpt', ok: false};
+  paint(); setTimeout(() => { const f = $('#cpform'); if (f) f.scrollIntoView({block: 'start'}); }, 50);
+};
+ACT.cpScope = b => { if (!S.cpProp) return; S.cpProp.scope = b.dataset.k; S.cpProp.ok = false; paint(); };
+document.addEventListener('change', e => { if (e.target && e.target.id === 'cpOk' && S.cpProp){ S.cpProp.ok = !!e.target.checked; const b = $('[data-a=cpSave]'); if (b) b.disabled = !S.cpProp.ok; } });
+ACT.cpCancel = () => { S.cpProp = null; paint(); };
+async function cpCommit(p){
+  const hash = await sha256([p.title, p.url, p.scope, p.text].join('␞'));
+  const same = copiesAll().find(c => c.hash === hash);
+  if (same){ toast(tt('हीच प्रत आधीच जतन आहे.', 'This exact copy is already kept.')); return same; }
+  const x = blank('copy'); Object.assign(x, {rid: p.rid || '', title: p.title.slice(0, 400), url: p.url, author: p.author, source: p.source, site: p.site || '', lang: p.lang, date: p.date, text: p.text.slice(0, 400000), scope: p.scope, hash, approvedAt: nowISO()});
+  save(x); return x;
+}
+ACT.cpSave = async () => { const p = S.cpProp; if (!p || !p.ok) return; S.cpProp = null; const x = await cpCommit(p); toast(tt('प्रत जतन झाली ✓', 'Copy kept ✓'), {label: tt('उघडा', 'Open'), fn: () => { location.hash = 'cp-' + x.id; }}); paint(); };
+const cpValid = async c => c.hash === await sha256([c.title, c.url, c.scope, c.text].join('␞'));
+ROUTES.copies = () => {
+  const L = copiesAll(), q = nkey(val('cpQ', '')), shown = q ? L.filter(c => nkey([c.title, c.author, c.site, srcName(c.source)].join(' ')).includes(q)) : L;
+  return [['sub', studyCrumb()], ['cph', `<h1>${esc(tt('जतन प्रती', 'Kept copies'))}</h1><p class="note">${esc(tt('तुम्ही एकेक मंजूर केलेले लेख, जसेच्या तसे: नेटशिवाय वाचता येतात, अर्थशोधात पूर्ण मजकूर म्हणून येतात, आणि वहीच्या निर्यातीत (प्रतीत) असतात. लेख वाचताना वरचं ‘प्रत जतन’ वापरा.', 'Articles you approved one by one, exactly as shown: readable offline, searched as full text, and included in the notebook export. Use ‘Keep a copy’ at the top of an article.'))}</p>
+    <details class="card"><summary><b>${esc(tt('मजकूर हाताने चिकटवा', 'Paste a text by hand'))}</b></summary>
+    ${field('cpT', esc(tt('शीर्षक', 'Title')), inp('cpT', '', ''))}${field('cpA', esc(tt('लेखक', 'Author')), inp('cpA', '', ''))}${field('cpU', esc(tt('मूळ दुवा', 'Source link')), inp('cpU', 'https://', '', 'inputmode="url"'))}${field('cpX', esc(tt('मजकूर', 'Text')), area('cpX', '', '', 8, 'class="serif"'))}
+    <div class="row" style="margin-top:6px;flex-wrap:wrap">${btn('cpPasteScope', tt('उतारा', 'Excerpt'), val('cpPS', 'excerpt') === 'excerpt' ? 'ink' : 'ghost', 'data-k="excerpt"')}${btn('cpPasteScope', tt('पूर्ण लेख', 'Full article'), val('cpPS', 'excerpt') === 'full' ? 'ink' : 'ghost', 'data-k="full"')}${btn('cpPaste', tt('तपासून जतन करा', 'Review and keep'), 'ink')}</div></details>`],
+    ['cpl', `<div class="sp"><h2 class="sec" style="margin:0">${esc(tt(`${fnum(L.length)} प्रती`, `${L.length} copies`))}</h2>${L.length > 5 ? inp('cpQ', tt('शोधा', 'Search'), '', 'type="search" style="max-width:200px"') : ''}</div>`], ['cpl2', `
+    ${shown.map(c => `<a class="lcard" href="#cp-${esc(c.id)}"><div class="sp"><b class="serif lct">${esc(c.title || '—')}</b>${scopeLbl(c.scope)}</div><p class="note small" style="margin:2px 0">${esc([c.author, srcName(c.source) || c.site, fdate(c.approvedAt)].filter(Boolean).join(' · '))} · ${fnum(c.text.length)} ${esc(tt('अक्षरं', 'chars'))}</p></a>`).join('') || `<p class="empty">${esc(tt('अजून एकही प्रत नाही.', 'No copies yet.'))}</p>`}
+    ${L.length ? `<h2 class="sec">${esc(tt('संदर्भ-नोंदी निर्यात', 'Export as references'))}</h2><div class="row" style="flex-wrap:wrap">${btn('cpCite', 'CSL-JSON', 'ghost', 'data-f="csl"')}${btn('cpCite', 'RIS', 'ghost', 'data-f="ris"')}${btn('cpCite', 'BibLaTeX', 'ghost', 'data-f="bib"')}${btn('cpCite', 'Markdown', 'ghost', 'data-f="md"')}</div>` : ''}`]];
+};
+ACT.cpPasteScope = b => { D.cpPS = b.dataset.k; paint(); };
+ACT.cpPaste = () => {
+  const text = String(val('cpX', '')).trim(), title = String(val('cpT', '')).trim(); if (!text || !title) return toast(tt('शीर्षक आणि मजकूर दोन्ही हवेत.', 'Title and text are both needed.'));
+  S.cpProp = {rid: '', title, url: safeUrl(String(val('cpU', '')).trim()) || '', author: String(val('cpA', '')).trim(), source: '', lang: (detect(text) || {}).lang || '', date: '', text, scope: val('cpPS', 'excerpt'), ok: false, pasted: true};
+  clr('cpX', 'cpT', 'cpU', 'cpA'); location.hash = 'cpnew';
+};
+ROUTES.cpnew = () => [['sub', studyCrumb()], ['cpn', S.cpProp ? cpForm({id: S.cpProp.rid}) : `<p class="empty"><a href="#copies">← ${esc(tt('जतन प्रती', 'Kept copies'))}</a></p>`]];
+const cpCite = (c, f) => {
+  const au = (c.author || '').trim(), y = (c.date || '').slice(0, 4), site = srcName(c.source) || c.site || '';
+  if (f === 'csl') return {id: c.id, type: 'article', title: c.title, ...(au ? {author: [{literal: au}]} : {}), ...(site ? {'container-title': site} : {}), ...(c.url ? {URL: c.url} : {}), ...(y ? {issued: {'date-parts': [[+y]]}} : {}), accessed: {'date-parts': [[...c.approvedAt.slice(0, 10).split('-').map(Number)]]}, language: c.lang || undefined};
+  if (f === 'ris') return ['TY  - ELEC', 'TI  - ' + c.title, au ? 'AU  - ' + au : '', site ? 'T2  - ' + site : '', y ? 'PY  - ' + y : '', c.url ? 'UR  - ' + c.url : '', 'Y2  - ' + c.approvedAt.slice(0, 10), 'ER  - '].filter(Boolean).join('\n');
+  if (f === 'bib') return `@online{${c.id},\n  title = {${c.title}},\n${au ? `  author = {${au}},\n` : ''}${site ? `  organization = {${site}},\n` : ''}${y ? `  date = {${y}},\n` : ''}${c.url ? `  url = {${c.url}},\n` : ''}  urldate = {${c.approvedAt.slice(0, 10)}}\n}`;
+  return `- ${au ? au + ', ' : ''}“${c.title}”${site ? ', ' + site : ''}${y ? ', ' + y : ''}.${c.url ? ' ' + c.url : ''} (${tt('पाहिलं', 'accessed')} ${c.approvedAt.slice(0, 10)})`;
+};
+ACT.cpCite = b => { const f = b.dataset.f, L = copiesAll(); const body = f === 'csl' ? JSON.stringify(L.map(c => cpCite(c, f)), null, 2) : L.map(c => cpCite(c, f)).join(f === 'md' ? '\n' : '\n\n'); dlText('sahitya-references.' + ({csl: 'json', ris: 'ris', bib: 'bib', md: 'md'})[f], body, f === 'csl' ? 'application/json' : 'text/plain'); };
+ROUTES.cp = id => {
+  const c = items().get(id);
+  if (!c || c.kind !== 'copy' || c.del) return [['sub', studyCrumb()], ['cpx', `<p class="empty">${esc(tt('ही प्रत सापडली नाही.', 'This copy was not found.'))} <a href="#copies">←</a></p>`]];
+  if (S.cpChk === undefined || S.cpChk.id !== id){ S.cpChk = {id, ok: null}; cpValid(c).then(ok => { S.cpChk = {id, ok}; paint(); }); }
+  const pos = rposGet('k_' + id);
+  return [['sub', studyCrumb()], ['cph', `<p class="crumb"><a href="#copies">← ${esc(tt('जतन प्रती', 'Kept copies'))}</a></p><h1 class="rdh"${langAttr(c.lang)}>${esc(c.title)}</h1>
+    <p class="note">${esc([c.author, srcName(c.source) || c.site, c.date].filter(Boolean).join(' · '))} ${scopeLbl(c.scope)} ${S.cpChk.ok === false ? stamp(tt('मजकूर बदललेला दिसतो', 'text seems altered'), 'warn') : ''}</p>
+    <p class="note small">${esc(tt('तुम्ही मंजूर केली', 'Approved by you'))}: ${esc(fdate(c.approvedAt))}</p>
+    <div class="row rdtools">${c.url ? `<a class="btn ghost" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(tt('मूळ पान', 'Original page'))} ↗</a>` : ''}${c.rid && rdItem(c.rid) ? `<a class="btn ghost" href="#rd-${esc(c.rid)}">${esc(tt('आवकेतला लेख', 'In the inbox'))}</a>` : ''}${btn('cpDl', tt('मजकूर उतरवा (.txt)', 'Download (.txt)'), 'ghost', `data-id="${esc(id)}"`)}${pos && !pos.done && pos.r > 0.05 ? btn('rpResume', tt(`जिथे थांबलात (${Math.round(pos.r * 100)}%)`, `Where you stopped (${Math.round(pos.r * 100)}%)`), 'ghost', `data-k="k_${esc(id)}"`) : ''}${btn('cpDel', S.cpDel === id ? tt('नक्की? पुन्हा दाबा', 'Sure? Press again') : tt('प्रत काढा', 'Remove copy'), 'ghost', `data-id="${esc(id)}"`)}</div>`],
+    ['cpb', `<article class="rdtext" data-tap="rd" data-src="${esc(c.rid || '')}"${langAttr(c.lang)} style="font-size:${rdFs()}px">${c.text.split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}</article>`]];
+};
+ACT.cpDl = b => { const c = items().get(b.dataset.id); if (c) dlText((c.title || 'copy').replace(/[^\p{L}\p{N} _-]+/gu, '').slice(0, 60) + '.txt', `${c.title}\n${[c.author, srcName(c.source) || c.site, c.url].filter(Boolean).join(' · ')}\n\n${c.text}\n`); };
+ACT.cpDel = b => { const id = b.dataset.id; if (S.cpDel !== id){ S.cpDel = id; paint(); return; } S.cpDel = null; edit(id, x => { x.del = true; }); location.hash = 'copies'; };
+
+/* ---------- 11. अपूर्ण वाचन: where you stopped, per article or copy (position only, never text) ---------- */
+const rposGet = k => items().get('rp_' + k);
+function rposSave(k, r, info){
+  const id = 'rp_' + k, old = items().get(id);
+  if (old && old.done && r < 0.98) return;
+  if (!old && r < 0.03) return;   /* only opened, not yet read */
+  if (old && Math.abs((old.r || 0) - r) < 0.02 && Date.now() - new Date(old.at).getTime() < 60000) return;
+  const x = old ? clone(old) : blank('rpos', id); Object.assign(x, info, {r: Math.round(r * 1000) / 1000, at: nowISO()}); save(x);
+}
+let rpT = 0;
+window.addEventListener('scroll', () => {
+  clearTimeout(rpT); rpT = setTimeout(() => {
+    const rt = route(), a = $('.rdtext'); if (!a || (rt.name !== 'rd' && rt.name !== 'cp')) return;
+    const b = a.getBoundingClientRect(), h = b.height - innerHeight * 0.6; if (h <= 0) return;
+    const r = Math.max(0, Math.min(1, -b.top / h));
+    if (rt.name === 'rd'){ const p = rdItem(rt.arg); if (p) rposSave(rt.arg, r, {src: 'rd', rid: rt.arg, title: p.title || '', url: safeUrl(p.url) || ''}); }
+    else { const c = items().get(rt.arg); if (c) rposSave('k_' + rt.arg, r, {src: 'cp', cid: rt.arg, title: c.title, url: c.url}); }
+  }, 1200);
+}, {passive: true});
+ACT.rpResume = b => {
+  const p = rposGet(b.dataset.k); const a = $('.rdtext'); if (!p || !a) return;
+  const box = a.getBoundingClientRect(), h = box.height - innerHeight * 0.6; scrollTo({top: scrollY + box.top + p.r * h, behavior: 'smooth'});
+};
+ROUTES.unread = () => {
+  const f = val('urF', 'open'), q = nkey(val('urQ', '')), L = all('rpos').filter(p => f === 'all' || (f === 'done' ? p.done : !p.done)).filter(p => !q || nkey(p.title).includes(q)).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  return [['sub', studyCrumb()], ['urh', `<h1>${esc(tt('अपूर्ण वाचन', 'Unfinished reading'))}</h1><p class="note">${esc(tt('तुम्ही वाचायला घेतलेले लेख आणि प्रती, जिथे थांबलात तिथपर्यंत. फक्त जागा लक्षात ठेवली जाते, मजकूर नाही. लेख ‘वाचलं’ म्हणून तुम्हीच खूण करा.', 'Posts and copies you started, up to where you stopped. Only the position is kept, never the text. You mark a piece as finished yourself.'))}</p>
+    <div class="row" style="flex-wrap:wrap">${[['open', 'अपूर्ण', 'Unfinished'], ['done', 'पूर्ण', 'Finished'], ['all', 'सगळे', 'All']].map(([k, m, e]) => btn('urFilt', tt(m, e), f === k ? 'ink' : 'ghost', `data-k="${k}"`)).join('')}${inp('urQ', tt('शीर्षकात शोधा', 'Search titles'), '', 'type="search" style="max-width:200px"')}</div>`],
+    ['url', L.map(p => `<div class="lcard"><div class="sp"><a href="#${p.src === 'cp' ? 'cp-' + esc(p.cid) : 'rd-' + esc(p.rid)}" data-a="urGo" data-k="${esc(p.id.slice(3))}"><b class="serif lct">${esc(p.title || '—')}</b></a>${p.src === 'cp' ? stamp(tt('प्रत', 'copy'), 'vio') : ''}</div>
+      <div class="urbar"><span style="width:${Math.round((p.r || 0) * 100)}%"></span></div><p class="note small" style="margin:2px 0">${Math.round((p.r || 0) * 100)}% · ${esc(fdate(p.at))}</p>
+      <div class="row">${btn('urGo', tt('पुढे वाचा', 'Resume'), 'ghost', `data-k="${esc(p.id.slice(3))}"`)}${btn('urDone', p.done ? tt('पुन्हा अपूर्ण', 'Reopen') : tt('वाचून झालं', 'Finished'), 'ghost', `data-id="${esc(p.id)}"`)}</div></div>`).join('') || `<p class="empty">${esc(tt('इथे अजून काही नाही. लेख वाचायला घेतला की तो इथे दिसेल.', 'Nothing here yet. A post appears here once you start reading it.'))}</p>`]];
+};
+ACT.urFilt = b => { D.urF = b.dataset.k; paint(); };
+ACT.urDone = b => edit(b.dataset.id, x => { x.done = !x.done; x.doneAt = x.done ? nowISO() : ''; });
+ACT.urGo = b => { const p = rposGet(b.dataset.k); if (!p) return; S.resumeK = b.dataset.k; location.hash = p.src === 'cp' ? 'cp-' + p.cid : 'rd-' + p.rid; };
+/* after opening from the list, scroll to the place once the text is there */
+setInterval(() => { if (!S.resumeK) return; const a = $('.rdtext'); if (!a || a.textContent.length < 50) return; const k = S.resumeK; S.resumeK = null; setTimeout(() => ACT.rpResume({dataset: {k}}), 120); }, 400);
+
+/* ---------- 4. शब्दस्मरण: practice the words already in शब्दसंपदा (same schedule, four answers) ---------- */
+ROUTES.recall = () => {
+  const W = all('word'), due = W.filter(w => !w.due || w.due <= today()).sort((a, b) => String(a.due).localeCompare(String(b.due)));
+  const one = S.rcOne && items().get(S.rcOne), w = one || due[0], show = S.rcShow === (w && w.id);
+  const q = nkey(val('rcQ', '')), found = q ? W.filter(x => nkey(x.w + ' ' + x.mean).includes(q)).slice(0, 12) : [];
+  return [['sub', studyCrumb()], ['rch', `<h1>${esc(tt('शब्दस्मरण', 'Word recall'))}</h1><p class="note">${esc(tt('शब्दसंपदेतले तुमचेच शब्द. आधी अर्थ आठवा, मग उघडा, आणि किती सहज आठवला ते सांगा. स्वतःचं वाक्य लिहिलं की शब्द ओळखीतून वापरात येतो. वेळापत्रक शब्दसंपदेचंच आहे; दुसरं नाही.', 'Your own words from Vocabulary. Recall the meaning first, then reveal it and say how easily it came. Writing your own sentence moves a word from recognition into use. The schedule is Vocabulary’s own; there is no second one.'))}</p><p class="note small">${esc(tt(`आज उजळणीसाठी ${fnum(due.length)} · एकूण ${fnum(W.length)}`, `${due.length} due today · ${W.length} in all`))}</p>`],
+    ['rcc', w ? `<div class="card rccard"><p class="note small" style="margin:0">${one ? esc(tt('निवडलेला शब्द', 'Chosen word')) : esc(tt('पुढचा शब्द', 'Next word'))}${w.box ? ' · ' + esc(tt('पायरी', 'step')) + ' ' + fnum(w.box) : ''}</p>
+      <p class="serif rcw"${langAttr(w.lang)}>${esc(w.w)}</p>${w.ctx ? `<p class="serif note"${langAttr(w.lang)}>${esc(w.ctx).replace(new RegExp(esc(w.w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'), '<b>$&</b>')}</p>` : ''}
+      ${show ? `<p class="rcm">${esc(w.mean || tt('(अर्थ लिहिलेला नाही)', '(no meaning written)'))}</p>${(w.hist || []).filter(h => h.use).slice(-2).map(h => `<p class="note small serif">✎ ${esc(h.use)}</p>`).join('')}
+      ${field('rcU' + w.id, esc(tt('तुमचं स्वतःचं वाक्य (ऐच्छिक)', 'Your own sentence (optional)')), area('rcU' + w.id, '', '', 2, 'class="serif"'))}
+      <div class="row rcgrades" style="margin-top:8px;flex-wrap:wrap">${[[0, 'पुन्हा', 'Again'], [1, 'कठीण', 'Hard'], [2, 'जमलं', 'Good'], [3, 'सहज', 'Easy']].map(([g, m, e]) => btn('rcGrade', tt(m, e), g === 2 ? 'ink' : 'ghost', `data-id="${esc(w.id)}" data-g="${g}"`)).join('')}</div>`
+      : `<div class="row" style="margin-top:10px">${btn('rcShow', tt('अर्थ दाखवा', 'Show the meaning'), 'ink', `data-id="${esc(w.id)}"`)}</div>`}</div>`
+      : `<p class="empty">${esc(W.length ? tt('आजची उजळणी झाली. एखादा शब्द आत्ताच सराव करायचा असेल तर खाली शोधा.', 'Today’s review is done. To practise a word now, search below.') : tt('अजून शब्द नाहीत. वाचताना शब्दावर टॅप करून ‘शब्दसंपदेत’ जतन करा.', 'No words yet. Tap a word while reading and keep it in Vocabulary.'))}</p>`],
+    ['rcs', `<h2 class="sec">${esc(tt('एखादा शब्द आत्ता', 'A word now'))}</h2>${inp('rcQ', tt('शब्द शोधा', 'Find a word'), '', 'type="search" style="max-width:260px"')}`], ['rcf', `<div class="row" style="flex-wrap:wrap;margin-top:6px">${found.map(x => btn('rcPick', x.w, 'ghost', `data-id="${esc(x.id)}"`)).join('')}</div>`]];
+};
+ACT.rcShow = b => { S.rcShow = b.dataset.id; paint(); };
+ACT.rcPick = b => { S.rcOne = b.dataset.id; S.rcShow = null; scrollTo(0, 0); paint(); };
+ACT.rcGrade = b => {
+  const id = b.dataset.id, g = +b.dataset.g, use = String(val('rcU' + id, '')).trim().slice(0, 600);
+  edit(id, w => {
+    const box0 = w.box || 1, box = g === 0 ? 1 : g === 1 ? box0 : g === 2 ? Math.min(6, box0 + 1) : Math.min(6, box0 + 2);
+    const days = g === 0 ? 1 : g === 1 ? Math.max(1, Math.round(BOXD[box] / 2)) : BOXD[box];
+    w.hist = (w.hist || []).concat([Object.assign({at: nowISO(), ok: g > 0, grade: ['again', 'hard', 'good', 'easy'][g]}, use ? {use} : {})]); w.box = box; w.due = ymd(Date.now() + days * DAY);
+  });
+  clr('rcU' + id); S.rcShow = null; S.rcOne = null; paint();
+};
+
+/* ---------- 3. विचारविश्व: a focused web of authors, posts, people, copies and your own ideas ---------- */
+const igLabel = k => {
+  const [t, v] = [k.slice(0, k.indexOf(':')), k.slice(k.indexOf(':') + 1)];
+  if (t === 'a') return v; if (t === 'p'){ const r = rdItem(v); return r ? r.title : v; }
+  const x = items().get(v); return x ? (x.name || x.title || x.w || v) : v;
+};
+const igKind = k => ({a: ['लेखक', 'Author'], p: ['लेख', 'Post'], pp: ['व्यक्ती', 'Person'], c: ['कल्पना', 'Idea'], k: ['प्रत', 'Copy']})[k.split(':')[0]] || ['', ''];
+const igHref = k => { const [t, v] = [k.split(':')[0], k.slice(k.indexOf(':') + 1)]; return t === 'p' ? '#rd-' + v : t === 'pp' ? '#pp-' + v : t === 'k' ? '#cp-' + v : t === 'a' ? '#authors' : ''; };
+function igNeighbours(k){
+  const out = [], add = (to, lab, ev, link) => { if (to !== k && !out.some(o => o.to === to)) out.push({to, lab, ev, link}); };
+  const t = k.split(':')[0], v = k.slice(k.indexOf(':') + 1);
+  if (t === 'a'){ const nk = nkey(v); postsAll().filter(r => nkey(r.author) === nk).slice(0, 10).forEach(r => add('p:' + r.id, tt('लिहिलं', 'wrote'), 'meta')); all('person').filter(p => nkey(p.name) === nk).forEach(p => add('pp:' + p.id, tt('तीच व्यक्ती?', 'same person?'), 'meta')); }
+  if (t === 'p'){ const r = rdItem(v); if (r && r.author) add('a:' + r.author, tt('लेखक', 'author'), 'meta'); copiesAll().filter(c => c.rid === v).forEach(c => add('k:' + c.id, tt('जतन प्रत', 'kept copy'), 'meta')); }
+  if (t === 'k'){ const c = items().get(v); if (c && c.rid) add('p:' + c.rid, tt('मूळ लेख', 'original post'), 'meta'); if (c && c.author) add('a:' + c.author, tt('लेखक', 'author'), 'meta'); }
+  if (t === 'pp'){ const p = items().get(v); if (p) postsAll().filter(r => nkey(r.author) === nkey(p.name)).slice(0, 3).length && add('a:' + p.name, tt('संग्रहातील लेखन', 'writing in the collection'), 'meta'); }
+  for (const l of all('ilink')){ if (l.a === k) add(l.b, l.why, l.ev, l); else if (l.b === k) add(l.a, l.why, l.ev, l); }
+  return out.slice(0, 14);
+}
+function igSvg(k, nb){
+  const W = 360, H = 360, cx = W / 2, cy = H / 2, R = 128, lab = s => { s = String(s || ''); return s.length > 18 ? s.slice(0, 17) + '…' : s; };
+  const pts = nb.map((n, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / Math.max(1, nb.length); return [cx + R * Math.cos(a), cy + R * Math.sin(a), n]; });
+  const col = ev => ev === 'source' ? '#1b6b52' : ev === 'personal' ? '#8a4b08' : ev === 'unverified' ? '#b3261e' : '#9aa0a6';
+  return `<svg class="igsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(tt('नात्यांचा नकाशा', 'Map of links'))}">
+    ${pts.map(([x, y, n]) => `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${col(n.ev)}" stroke-width="${n.ev === 'meta' ? 1 : 2}"${n.ev === 'unverified' ? ' stroke-dasharray="4 3"' : ''}/>`).join('')}
+    <circle cx="${cx}" cy="${cy}" r="34" class="igc"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" class="igct">${esc(lab(igLabel(k)))}</text>
+    ${pts.map(([x, y, n]) => `<g class="ign" data-a="igFocus" data-k="${esc(n.to)}" tabindex="0" role="button"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="${col(n.ev)}"/><text x="${x.toFixed(1)}" y="${(y + (y < cy ? -14 : 22)).toFixed(1)}" text-anchor="middle">${esc(lab(igLabel(n.to)))}</text></g>`).join('')}</svg>`;
+}
+function igSuggest(q){
+  q = nkey(q); if (q.length < 2) return [];
+  const out = [], seen = new Set(), push = (k) => { if (!seen.has(k)){ seen.add(k); out.push(k); } };
+  for (const c of all('concept')) if (nkey(c.name).includes(q)) push('c:' + c.id);
+  for (const p of all('person')) if (nkey(p.name).includes(q)) push('pp:' + p.id);
+  for (const c of copiesAll()) if (nkey(c.title).includes(q)) push('k:' + c.id);
+  const au = new Set(); for (const r of postsAll()){ if (r.author && nkey(r.author).includes(q) && !au.has(r.author)){ au.add(r.author); push('a:' + r.author); } if (out.length > 30) break; }
+  for (const r of postsAll()){ if (out.length > 40) break; if (nkey(r.title).includes(q)) push('p:' + r.id); }
+  return out.slice(0, 16);
+}
+ROUTES.ideas = () => {
+  const k = S.igK, sug = igSuggest(val('igQ', '')), nb = k ? igNeighbours(k) : [], ev = val('igE', 'personal');
+  const recent = all('ilink').sort((a, b) => String(b.created).localeCompare(String(a.created))).slice(0, 8);
+  return [['sub', studyCrumb()], ['igh', `<h1>${esc(tt('विचारविश्व', 'World of ideas'))}</h1><p class="note">${esc(tt('एका वेळी एक केंद्र: लेखक, लेख, व्यक्ती, प्रत किंवा तुमची स्वतःची कल्पना, आणि त्याच्याभोवतीची नाती. राखाडी रेषा म्हणजे फक्त नोंदीतली माहिती (उदा. लेखकाचं नाव); हिरवी म्हणजे स्रोतावर आधारित, तपकिरी म्हणजे तुमचं वैयक्तिक नातं, लाल तुटक म्हणजे अजून न तपासलेलं.', 'One centre at a time: an author, post, person, copy or your own idea, and the links around it. Grey lines are recorded details only (such as a byline); green is source-based, brown is your personal association, dashed red is not yet checked.'))}</p>
+    ${inp('igQ', tt('केंद्र शोधा, किंवा नवी कल्पना लिहा', 'Find a centre, or write a new idea'), '', 'type="search" autocomplete="off"')}`], ['igs', `
+    <div class="row" style="flex-wrap:wrap;margin-top:6px">${sug.map(s => btn('igFocus', igLabel(s) + ' · ' + tt(...igKind(s)), 'ghost', `data-k="${esc(s)}"`)).join('')}${String(val('igQ', '')).trim().length > 1 ? btn('igNew', tt('नवी कल्पना: ', 'New idea: ') + String(val('igQ', '')).trim(), 'ink') : ''}</div>`],
+    ['igm', k ? `<div class="card"><div class="sp"><span>${stamp(tt(...igKind(k)))} <b>${esc(igLabel(k))}</b></span>${igHref(k) ? `<a href="${esc(igHref(k))}">${esc(tt('उघडा', 'Open'))} →</a>` : ''}</div>${igSvg(k, nb)}
+      ${nb.filter(n => n.link).map(n => `<p class="note small" style="margin:2px 0">→ <b>${esc(igLabel(n.to))}</b>: ${esc(n.lab || '')} ${stamp(n.ev === 'source' ? tt('स्रोत', 'source') : n.ev === 'personal' ? tt('वैयक्तिक', 'personal') : tt('न तपासलेलं', 'unchecked'))}${n.link.cite ? ' · ' + esc(n.link.cite) : ''} ${btn('igDel', '×', 'lnk', `data-id="${esc(n.link.id)}" aria-label="${esc(tt('नातं काढा', 'Remove link'))}"`)}</p>`).join('')}</div>
+      <div class="card"><h3 style="margin:0 0 6px">${esc(tt('नवं नातं जोडा', 'Add a link'))}</h3>
+      ${field('igTo', esc(tt('कोणाशी / कशाशी', 'With whom / what')), inp('igTo', tt('नाव, शीर्षक किंवा कल्पना', 'a name, title or idea'), '', 'autocomplete="off"'))}</div>` : ''],
+    ['igts', k ? `<div class="row" style="flex-wrap:wrap">${igSuggest(val('igTo', '')).slice(0, 8).map(s => btn('igTo', igLabel(s) + ' · ' + tt(...igKind(s)), val('igToK', '') === s ? 'ink' : 'ghost', `data-k="${esc(s)}"`)).join('')}</div>` : ''],
+    ['igf', k ? `<div class="card">${field('igWhy', esc(tt('का? (नात्याचं कारण)', 'Why? (the reason for the link)')), inp('igWhy', '', ''))}
+      <div class="row" style="flex-wrap:wrap;margin:6px 0">${[['source', 'स्रोतावर आधारित', 'From a source'], ['personal', 'वैयक्तिक', 'Personal'], ['unverified', 'न तपासलेलं', 'Unchecked']].map(([e, m, n]) => btn('igEv', tt(m, n), ev === e ? 'ink' : 'ghost', `data-k="${e}"`)).join('')}</div>
+      ${ev === 'source' ? field('igCite', esc(tt('स्रोत (आवश्यक)', 'Source (required)')), inp('igCite', tt('पुस्तक, लेख, दुवा', 'book, article, link'), '')) : ''}
+      <div class="row">${btn('igAdd', tt('नातं जतन करा', 'Keep the link'), 'ink')}</div></div>` : ''],
+    ['igr', recent.length ? `<h2 class="sec">${esc(tt('अलीकडची नाती', 'Recent links'))}</h2>${recent.map(l => `<p style="margin:4px 0">${btn('igFocus', igLabel(l.a), 'lnk', `data-k="${esc(l.a)}"`)} → ${btn('igFocus', igLabel(l.b), 'lnk', `data-k="${esc(l.b)}"`)} <span class="note small">${esc(l.why || '')}</span></p>`).join('')}` : '']];
+};
+ACT.igFocus = b => { S.igK = b.dataset.k; clr('igQ'); paint(); scrollTo(0, 0); };
+ACT.igNew = () => { const n = String(val('igQ', '')).trim().slice(0, 120); if (!n) return; const have = all('concept').find(c => nkey(c.name) === nkey(n)); const x = have || Object.assign(blank('concept'), {name: n, note: ''}); if (!have) save(x); S.igK = 'c:' + x.id; clr('igQ'); paint(); };
+ACT.igTo = b => { D.igToK = b.dataset.k; D.igTo = igLabel(b.dataset.k); paint(); };
+ACT.igEv = b => { D.igE = b.dataset.k; paint(); };
+ACT.igAdd = () => {
+  const a = S.igK; let to = val('igToK', ''); const typed = String(val('igTo', '')).trim(), why = String(val('igWhy', '')).trim(), ev = val('igE', 'personal'), cite = String(val('igCite', '')).trim();
+  if (!a) return; if (!to || igLabel(to) !== typed){ if (!typed) return toast(tt('कोणाशी नातं ते लिहा.', 'Say what to link with.')); const have = all('concept').find(c => nkey(c.name) === nkey(typed)); const c = have || Object.assign(blank('concept'), {name: typed.slice(0, 120), note: ''}); if (!have) save(c); to = 'c:' + c.id; }
+  if (!why) return toast(tt('नात्याचं कारण लिहा.', 'Write the reason for the link.'));
+  if (ev === 'source' && !cite) return toast(tt('स्रोतावर आधारित नात्याला स्रोत हवा.', 'A source-based link needs its source.'));
+  const x = blank('ilink'); Object.assign(x, {a, b: to, why: why.slice(0, 500), ev, cite: cite.slice(0, 500)}); save(x); clr('igTo', 'igToK', 'igWhy', 'igCite'); paint();
+};
+ACT.igDel = b => edit(b.dataset.id, x => { x.del = true; });
+
+/* ---------- 5. भाषाशैली अभ्यास: concordance, frequencies, phrases, diversity, comparison ---------- */
+const STOPW = new Set('आणि व किंवा पण की तर हे ते ती तो त्या या आहे आहेत होते होता होती नाही मी तू आम्ही तुम्ही आपण एक काही सर्व म्हणून असे अशी असा जे जो जी ज्या ने ला ना चा ची चे त मध्ये वर है हैं और का की के को में से ने पर भी यह वह था थी थे तो ही न जो कि एक इस उस लिए साथ कर करना the of and a to in is it that was for on with as be by this are at from or an'.split(' '));
+function stCorpus(sel){
+  if (sel === 'paste') return [{t: tt('चिकटवलेला मजकूर', 'Pasted text'), x: String(val('stP', ''))}];
+  if (sel && sel.startsWith('k:')){ const c = items().get(sel.slice(2)); return c ? [{t: c.title, x: c.text}] : []; }
+  if (sel && sel.startsWith('a:')){ const n = nkey(sel.slice(2)); return copiesAll().filter(c => nkey(c.author) === n).map(c => ({t: c.title, x: c.text})).concat(postsAll().filter(r => nkey(r.author) === n && r.desc).map(r => ({t: r.title, x: r.desc}))); }
+  if (sel === 'enc') return all('enc').map(e => ({t: clip(encText(e), 40), x: encText(e)}));
+  return copiesAll().map(c => ({t: c.title, x: c.text}));
+}
+function stStats(docs, noStop){
+  const words = docs.flatMap(d => sToks(d.x)), freq = new Map(), bi = new Map(), tri = new Map();
+  for (let i = 0; i < words.length; i++){ const w = words[i]; freq.set(w, (freq.get(w) || 0) + 1); if (i > 0) { const k = words[i - 1] + ' ' + w; bi.set(k, (bi.get(k) || 0) + 1); } if (i > 1){ const k = words[i - 2] + ' ' + words[i - 1] + ' ' + w; tri.set(k, (tri.get(k) || 0) + 1); } }
+  const top = (m, n, f) => [...m.entries()].filter(([k, v]) => v > 1 && (!f || f(k))).sort((a, b) => b[1] - a[1]).slice(0, n);
+  const ok = k => !noStop || !k.split(' ').every(x => STOPW.has(x));
+  let mattr = 0; const Wn = 100; if (words.length >= Wn){ let s = 0, n = 0; for (let i = 0; i + Wn <= words.length; i += 10){ s += new Set(words.slice(i, i + Wn)).size / Wn; n++; } mattr = s / n; }
+  return {n: words.length, types: freq.size, ttr: words.length ? freq.size / words.length : 0, mattr, freq, top: top(freq, 40, k => !noStop || !STOPW.has(k)), bi: top(bi, 20, ok), tri: top(tri, 15, ok), words};
+}
+ROUTES.style = () => {
+  const sel = val('stSel', 'all'), sel2 = val('stSel2', ''), q = String(val('stK', '')).trim(), noStop = val('stNS', '1') === '1';
+  const docs = stCorpus(sel), big = docs.reduce((a, d) => a + d.x.length, 0) > 1e6, d1 = big ? [] : docs, st = d1.length ? stStats(d1, noStop) : null;
+  const authors = [...new Set(copiesAll().map(c => c.author).filter(Boolean))].slice(0, 40);
+  const opts = cur => `<option value="all"${cur === 'all' ? ' selected' : ''}>${esc(tt('सगळ्या जतन प्रती', 'All kept copies'))}</option><option value="enc"${cur === 'enc' ? ' selected' : ''}>${esc(tt('वहीतले उतारे', 'Notebook excerpts'))}</option>${authors.map(a => `<option value="a:${esc(a)}"${cur === 'a:' + a ? ' selected' : ''}>${esc(tt('लेखक', 'Author'))}: ${esc(a)}</option>`).join('')}${copiesAll().slice(0, 60).map(c => `<option value="k:${esc(c.id)}"${cur === 'k:' + c.id ? ' selected' : ''}>${esc(clip(c.title, 50))}</option>`).join('')}<option value="paste"${cur === 'paste' ? ' selected' : ''}>${esc(tt('मजकूर चिकटवा', 'Paste a text'))}</option>`;
+  const conc = st && q ? d1.flatMap(d => kwic(d.x, q, 30, 45).map(k => [d.t, ...k])).slice(0, 200) : [];
+  const near = st && q ? (() => { const m = new Map(), ql = q.toLowerCase(); st.words.forEach((w, i) => { if (w === ql) for (let j = Math.max(0, i - 4); j <= Math.min(st.words.length - 1, i + 4); j++) if (j !== i && !STOPW.has(st.words[j])) m.set(st.words[j], (m.get(st.words[j]) || 0) + 1); }); return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 20); })() : [];
+  let cmp = '';
+  if (st && sel2){ const s2 = stStats(stCorpus(sel2), noStop), per = (s, w) => s.n ? (s.freq.get(w) || 0) * 1000 / s.n : 0, keys = [...new Set([...st.top.slice(0, 15), ...s2.top.slice(0, 15)].map(x => x[0]))];
+    cmp = `<h2 class="sec">${esc(tt('तुलना (दर १००० शब्दांत)', 'Comparison (per 1,000 words)'))}</h2><p class="note small">${esc(tt('लांबी, प्रकार आणि अपूर्ण उतारे यांचा तुलनेवर परिणाम होतो.', 'Length, genre and incomplete excerpts affect any comparison.'))}</p><table class="sttab"><tr><th></th><th>A</th><th>B</th></tr><tr><td>${esc(tt('शब्द', 'Words'))}</td><td>${fnum(st.n)}</td><td>${fnum(s2.n)}</td></tr><tr><td>MATTR</td><td>${st.mattr.toFixed(3)}</td><td>${s2.mattr.toFixed(3)}</td></tr>${keys.map(k => `<tr><td>${esc(k)}</td><td>${per(st, k).toFixed(1)}</td><td>${per(s2, k).toFixed(1)}</td></tr>`).join('')}</table>`; }
+  S.stLast = {sel, q, st, conc};
+  return [['sub', studyCrumb()], ['sth', `<h1>${esc(tt('भाषाशैली अभ्यास', 'Language & style'))}</h1><p class="note">${esc(tt('जतन प्रती, वहीतले उतारे किंवा चिकटवलेला मजकूर: शब्द संदर्भासह (concordance), शेजारचे शब्द, वारंवारता, वारंवार येणारे शब्दसमूह, शब्दवैविध्य, आणि दोन मजकुरांची तुलना. हे मोजमाप आहे, साहित्यिक मूल्यमापन नव्हे; शब्दांची रूपं मोजली जातात, मूळ शब्द नाही.', 'Kept copies, notebook excerpts or a pasted text: words in context (concordance), nearby words, frequencies, repeated phrases, vocabulary diversity, and a comparison of two texts. These are measurements, not literary judgement; word forms are counted, not dictionary roots.'))}</p>
+    <div class="card"><label class="f"><span>${esc(tt('मजकूर (A)', 'Text (A)'))}</span><select id="stSel">${opts(sel)}</select></label>${sel === 'paste' ? area('stP', tt('इथे मजकूर चिकटवा', 'Paste the text here'), '', 6, 'class="serif"') : ''}
+    <label class="f"><span>${esc(tt('तुलनेसाठी (B, ऐच्छिक)', 'To compare (B, optional)'))}</span><select id="stSel2"><option value="">—</option>${opts(sel2).replace(/<option value="paste"[^>]*>[^<]*<\/option>/, '')}</select></label>
+    ${field('stK', esc(tt('शब्द किंवा शब्दसमूह (संदर्भासह पाहण्यासाठी)', 'A word or phrase (to see in context)')), inp('stK', '', '', 'type="search"'))}
+    <label class="row" style="gap:8px"><input type="checkbox" id="stNS"${noStop ? ' checked' : ''}> <span>${esc(tt('‘आणि, है, the’ सारखे साधे शब्द वगळा', 'Leave out function words like आणि, है, the'))}</span></label></div>`],
+    ['stb', big ? `<p class="note">${esc(tt('निवड दहा लाख अक्षरांपेक्षा मोठी आहे; लेखक किंवा एकच प्रत निवडा.', 'The selection is over a million characters; choose an author or a single copy.'))}</p>` : !st || !st.n ? `<p class="empty">${esc(tt('अभ्यासासाठी मजकूर नाही. आधी लेखांच्या प्रती जतन करा, किंवा मजकूर चिकटवा.', 'No text to study. Keep some copies first, or paste a text.'))}</p>` : `
+    <div class="stgrid"><div><b>${fnum(st.n)}</b><span>${esc(tt('शब्द', 'words'))}</span></div><div><b>${fnum(st.types)}</b><span>${esc(tt('वेगवेगळी रूपं', 'distinct forms'))}</span></div><div><b>${st.ttr.toFixed(3)}</b><span>TTR</span></div><div><b>${st.mattr ? st.mattr.toFixed(3) : '—'}</b><span>MATTR</span></div></div>
+    ${q ? `<h2 class="sec">${esc(tt(`«${q}» संदर्भासह · ${fnum(conc.length)}`, `«${q}» in context · ${conc.length}`))}</h2>${conc.map(([t, a, b, c]) => `<p class="kwic"><small>${esc(clip(t, 30))}</small> <span>${esc(a)}</span><mark>${esc(b)}</mark><span>${esc(c)}</span></p>`).join('') || `<p class="note">${esc(tt('सापडलं नाही.', 'Not found.'))}</p>`}${near.length ? `<p class="note small"><b>${esc(tt('शेजारचे शब्द', 'Nearby words'))}:</b> ${near.map(([w, n]) => `${esc(w)} (${n})`).join(', ')}</p>` : ''}` : ''}
+    <h2 class="sec">${esc(tt('सर्वाधिक येणारे शब्द', 'Most frequent words'))}</h2><p class="stfreq">${st.top.map(([w, n]) => `<span>${esc(w)} <small>${n}</small></span>`).join('')}</p>
+    <h2 class="sec">${esc(tt('वारंवार येणारे शब्दसमूह', 'Repeated phrases'))}</h2><p class="stfreq">${st.tri.concat(st.bi).slice(0, 25).map(([w, n]) => `<span>${esc(w)} <small>${n}</small></span>`).join('') || esc(tt('नाहीत', 'none'))}</p>
+    ${cmp}<div class="row" style="margin-top:12px;flex-wrap:wrap">${btn('stMd', tt('अहवाल (Markdown)', 'Report (Markdown)'), 'ghost')}${q ? btn('stCsv', tt('संदर्भ-ओळी (CSV)', 'Concordance (CSV)'), 'ghost') : ''}</div>`]];
+};
+document.addEventListener('change', e => { const t = e.target; if (!t) return; if (t.id === 'stSel' || t.id === 'stSel2'){ D[t.id] = t.value; paint(); } if (t.id === 'stNS'){ D.stNS = t.checked ? '1' : '0'; paint(); } });
+ACT.stMd = () => { const L = S.stLast; if (!L || !L.st) return; const s = L.st; dlText('style-report.md', `# ${tt('भाषाशैली अहवाल', 'Style report')}\n\n- ${tt('शब्द', 'Words')}: ${s.n}\n- ${tt('वेगवेगळी रूपं', 'Distinct forms')}: ${s.types}\n- TTR: ${s.ttr.toFixed(3)}\n- MATTR: ${s.mattr.toFixed(3)}\n\n## ${tt('वारंवारता', 'Frequencies')}\n${s.top.map(([w, n]) => `- ${w}: ${n}`).join('\n')}\n\n## ${tt('शब्दसमूह', 'Phrases')}\n${s.tri.concat(s.bi).map(([w, n]) => `- ${w}: ${n}`).join('\n')}\n${L.q ? `\n## «${L.q}»\n${L.conc.map(([t, a, b, c]) => `- ${a}**${b}**${c} — ${t}`).join('\n')}\n` : ''}`, 'text/markdown'); };
+ACT.stCsv = () => { const L = S.stLast; if (!L) return; const q = s => '"' + String(s).replace(/"/g, '""') + '"'; dlText('concordance.csv', 'source,before,match,after\n' + L.conc.map(r => r.map(q).join(',')).join('\n'), 'text/csv'); };
+
+/* ---------- 6. एका विषयाचे अनेक आवाज ---------- */
+ROUTES.voices = () => {
+  const L = all('voices').sort((a, b) => String(b.updated || b.created).localeCompare(String(a.updated || a.created)));
+  return [['sub', studyCrumb()], ['voh', `<h1>${esc(tt('एका विषयाचे अनेक आवाज', 'Many voices on one question'))}</h1><p class="note">${esc(tt('एक प्रश्न, आणि त्यावरची वेगवेगळी मतं: प्रत्येकाचं तुमच्या शब्दांतलं आकलन, नेमकं अवतरण आणि स्रोत. ते एकमेकांशी कसे जुळतात हे तुम्ही ठरवता; अ‍ॅप कोणाच्याही तोंडी मत घालत नाही.', 'One question and the different views on it: each in your own words, with the exact quotation and its source. You judge how they relate; the app never puts a view in anyone’s mouth.'))}</p>
+    <div class="row">${inp('voN', tt('उदा. साहित्याची बांधिलकी', 'e.g. commitment in literature'), '', 'style="flex:1"')}${btn('voNew', tt('नवा विषय', 'New question'), 'ink')}</div>`],
+    ['vol', L.map(v => `<a class="lcard" href="#vo-${esc(v.id)}"><b class="serif lct">${esc(v.topic)}</b><p class="note small" style="margin:2px 0">${fnum(v.voices.filter(x => x.who || x.view).length)} ${esc(tt('आवाज', 'voices'))}${v.rel ? ' · ' + esc(VOREL[v.rel] ? tt(...VOREL[v.rel]) : '') : ''}</p></a>`).join('') || `<p class="empty">${esc(tt('अजून एकही विषय नाही.', 'No questions yet.'))}</p>`]];
+};
+const VOREL = {diff: ['वेगवेगळे', 'Different'], comp: ['पूरक', 'Complementary'], opp: ['विरोधी', 'Opposed'], open: ['अजून ठरलं नाही', 'Undecided']};
+ACT.voNew = () => { const t = String(val('voN', '')).trim(); if (!t) return; const x = blank('voices'); Object.assign(x, {topic: t.slice(0, 300), voices: [{}, {}], rel: 'open', basis: ''}); save(x); clr('voN'); location.hash = 'vo-' + x.id; };
+ROUTES.vo = id => {
+  const v = items().get(id); if (!v || v.kind !== 'voices' || v.del) return [['sub', studyCrumb()], ['vx', `<p class="empty"><a href="#voices">←</a></p>`]];
+  const f = (i, k) => 'vo' + k + i + '_' + id, cps = copiesAll();
+  return [['sub', studyCrumb()], ['voh', `<p class="crumb"><a href="#voices">← ${esc(tt('अनेक आवाज', 'Many voices'))}</a></p><h1 class="serif">${esc(v.topic)}</h1>${(v.hist || []).length ? `<p class="note small">${esc(tt(`${fnum(v.hist.length)} जुन्या आवृत्त्या जपलेल्या`, `${v.hist.length} earlier versions kept`))}</p>` : ''}`],
+    ['vob', v.voices.map((x, i) => `<div class="card"><div class="sp"><b>${esc(tt('आवाज', 'Voice'))} ${fnum(i + 1)}</b>${v.voices.length > 2 ? btn('voRm', '×', 'lnk', `data-id="${esc(id)}" data-i="${i}" aria-label="${esc(tt('काढा', 'Remove'))}"`) : ''}</div>
+      ${field(f(i, 'W'), esc(tt('कोण', 'Who')), inp(f(i, 'W'), '', x.who || ''))}${field(f(i, 'V'), esc(tt('त्यांचं म्हणणं, तुमच्या शब्दांत', 'Their view, in your words')), area(f(i, 'V'), '', x.view || '', 3))}
+      ${field(f(i, 'Q'), esc(tt('नेमकं अवतरण', 'Exact quotation')), area(f(i, 'Q'), '', x.quote || '', 2, 'class="serif"'))}${field(f(i, 'C'), esc(tt('स्रोत / दुवा', 'Source / link')), inp(f(i, 'C'), '', x.cite || ''))}
+      <label class="f"><span>${esc(tt('जतन प्रत (ऐच्छिक)', 'Kept copy (optional)'))}</span><select id="${f(i, 'K')}" data-vok><option value="">—</option>${cps.map(c => `<option value="${esc(c.id)}"${(val(f(i, 'K'), x.cid || '') === c.id) ? ' selected' : ''}>${esc(clip(c.title, 60))}</option>`).join('')}</select></label>${x.cid && items().get(x.cid) ? `<a href="#cp-${esc(x.cid)}" class="note small">${esc(tt('प्रत उघडा', 'Open the copy'))} →</a>` : ''}</div>`).join('')
+      + `<div class="row">${v.voices.length < 12 ? btn('voAdd', tt('आणखी एक आवाज', 'Another voice'), 'ghost', `data-id="${esc(id)}"`) : ''}</div>
+      <div class="card"><b>${esc(tt('हे आवाज एकमेकांशी', 'These voices are'))}</b><div class="row" style="flex-wrap:wrap;margin:6px 0">${Object.entries(VOREL).map(([k, l]) => btn('voRel', tt(...l), val('voR_' + id, v.rel) === k ? 'ink' : 'ghost', `data-id="${esc(id)}" data-k="${k}"`)).join('')}</div>
+      ${field('voB_' + id, esc(tt('आधार: कुठे जुळतात, कुठे फाटे फुटतात', 'Basis: where they agree, where they part')), area('voB_' + id, '', v.basis || '', 3))}</div>
+      <div class="row">${btn('voSave', tt('जतन करा', 'Save'), 'ink', `data-id="${esc(id)}"`)}${btn('voJson', 'JSON', 'ghost', `data-id="${esc(id)}"`)}${btn('voDel', S.voDel === id ? tt('नक्की? पुन्हा दाबा', 'Sure? Press again') : tt('विषय काढा', 'Remove'), 'ghost', `data-id="${esc(id)}"`)}</div>`]];
+};
+document.addEventListener('change', e => { const t = e.target; if (t && t.dataset && 'vok' in t.dataset) D[t.id] = t.value; });
+function voCollect(id){ const v = items().get(id), f = (i, k) => 'vo' + k + i + '_' + id; return v.voices.map((x, i) => ({who: String(val(f(i, 'W'), x.who || '')).slice(0, 200), view: String(val(f(i, 'V'), x.view || '')).slice(0, 4000), quote: String(val(f(i, 'Q'), x.quote || '')).slice(0, 4000), cite: String(val(f(i, 'C'), x.cite || '')).slice(0, 600), cid: String(val(f(i, 'K'), x.cid || ''))})); }
+function voClear(id, n){ for (let i = 0; i < n; i++) for (const k of 'WVQCK') clr('vo' + k + i + '_' + id); clr('voR_' + id, 'voB_' + id); }
+ACT.voSave = b => { const id = b.dataset.id, v = items().get(id), vs = voCollect(id); editKeep(id, x => { x.voices = vs; x.rel = val('voR_' + id, x.rel); x.basis = String(val('voB_' + id, x.basis || '')).slice(0, 4000); }); voClear(id, v.voices.length); toast(tt('जतन झालं ✓', 'Saved ✓')); };
+ACT.voAdd = b => { const id = b.dataset.id, vs = voCollect(id); edit(id, x => { x.voices = vs.concat([{}]).slice(0, 12); }); };
+ACT.voRm = b => { const id = b.dataset.id, i = +b.dataset.i, vs = voCollect(id), n = vs.length; editKeep(id, x => { x.voices = vs.filter((_, j) => j !== i); }); voClear(id, n); };
+ACT.voRel = b => { D['voR_' + b.dataset.id] = b.dataset.k; paint(); };
+ACT.voJson = b => { const v = items().get(b.dataset.id); if (v) dlText('voices.json', JSON.stringify({topic: v.topic, voices: v.voices, relation: v.rel, basis: v.basis, history: v.hist || []}, null, 2), 'application/json'); };
+ACT.voDel = b => { const id = b.dataset.id; if (S.voDel !== id){ S.voDel = id; paint(); return; } S.voDel = null; edit(id, x => { x.del = true; }); location.hash = 'voices'; };
+
+/* ---------- 7. बिंबांची वही ---------- */
+const MOST = {seen: ['टिपलं', 'Noted'], study: ['अभ्यासात', 'Studying'], done: ['समजलं', 'Understood']};
+ROUTES.motifs = () => {
+  const L = all('motif').sort((a, b) => String(b.updated || b.created).localeCompare(String(a.updated || a.created))), ed = S.moEd ? items().get(S.moEd) : null, p = String(val('moF', '')).trim();
+  const hits = p.length > 1 ? copiesAll().flatMap(c => kwic(c.text, p, 3, 70).map(k => ({src: c.title, cite: [c.author, c.url].filter(Boolean).join(', '), k}))).concat(all('enc').flatMap(e => kwic(encText(e), p, 2, 70).map(k => ({src: cur(e).where || tt('वहीतली नोंद', 'Notebook entry'), cite: cur(e).where || '', k})))).slice(0, 30) : [];
+  const g = k => 'mo' + k;
+  return [['sub', studyCrumb()], ['moh', `<h1>${esc(tt('बिंबांची वही', 'Notebook of images'))}</h1><p class="note">${esc(tt('वाचनात भेटलेली बिंबं आणि रूपकं: नेमका शब्दसमूह, अवतरण, स्रोत, आणि त्याचा तुम्हाला लागलेला अर्थ. एखादा शब्दसमूह परत परत आला म्हणून तो रूपक ठरत नाही; ते तुमचं वाचन ठरवतं.', 'Images and metaphors met in reading: the exact phrase, quotation, source, and what it means to you. A phrase is not a metaphor just because it repeats; your reading decides.'))}</p>`],
+    ['mof', `<div class="card"><h3 style="margin:0 0 6px">${esc(ed ? tt('बिंब बदला', 'Edit the image') : tt('नवं बिंब', 'New image'))}</h3>
+      ${field(g('N'), esc(tt('नाव', 'Name')), inp(g('N'), tt('उदा. चाकावरचा दिवा', 'e.g. the lamp on the wheel'), ed ? ed.name : ''))}${field(g('P'), esc(tt('नेमका शब्दसमूह', 'Exact phrase')), inp(g('P'), '', ed ? ed.phrase : ''))}
+      ${field(g('Q'), esc(tt('अवतरण', 'Quotation')), area(g('Q'), '', ed ? ed.quote : '', 3, 'class="serif"'))}${field(g('S'), esc(tt('स्रोत', 'Source')), inp(g('S'), '', ed ? ed.src : ''))}
+      ${field(g('T'), esc(tt('खुणा (स्वल्पविरामाने)', 'Tags (comma separated)')), inp(g('T'), '', ed ? (ed.tags || []).join(', ') : ''))}${field(g('I'), esc(tt('तुमचं आकलन', 'Your reading of it')), area(g('I'), '', ed ? ed.interp : '', 3))}
+      <div class="row" style="flex-wrap:wrap;margin:6px 0">${Object.entries(MOST).map(([k, l]) => btn('moSt', tt(...l), val(g('St'), ed ? ed.status : 'seen') === k ? 'ink' : 'ghost', `data-k="${k}"`)).join('')}</div>
+      <div class="row">${btn('moSave', tt('जतन करा', 'Save'), 'ink')}${ed ? btn('moCancel', tt('रद्द', 'Cancel'), 'ghost') : ''}</div></div>
+      <details class="card"${p ? ' open' : ''}><summary><b>${esc(tt('शब्दसमूह शोधा (जतन प्रती व वहीत)', 'Find a phrase (in copies and the notebook)'))}</b></summary>${inp('moF', tt('उदा. मिट्टी का चराग़', 'e.g. a phrase'), '', 'type="search"')}</details>`], ['moh2', `<div>${hits.map((h, i) => `<div class="prop"><p class="note small" style="margin:0">${esc(h.src)}</p>${kwicHTML([h.k])}${btn('moFill', tt('हे फॉर्ममध्ये भरा', 'Fill the form with this'), 'lnk', `data-i="${i}"`)}</div>`).join('') || (p.length > 1 ? `<p class="note">${esc(tt('सापडलं नाही.', 'Not found.'))}</p>` : '')}</div>`],
+    ['mol', L.map(m => `<div class="lcard"><div class="sp"><b class="serif lct">${esc(m.name)}</b>${stamp(tt(...(MOST[m.status] || MOST.seen)))}</div>${m.phrase ? `<p class="serif" style="margin:2px 0">“${esc(m.phrase)}”</p>` : ''}${m.interp ? `<p class="note small" style="margin:2px 0">${esc(clip(m.interp, 200))}</p>` : ''}<p class="note small" style="margin:0">${esc([m.src, (m.tags || []).join(', ')].filter(Boolean).join(' · '))}</p><div class="row">${btn('moEdit', tt('बदला', 'Edit'), 'lnk', `data-id="${esc(m.id)}"`)}${btn('moDel', S.moDel === m.id ? tt('नक्की?', 'Sure?') : tt('काढा', 'Remove'), 'lnk', `data-id="${esc(m.id)}"`)}</div></div>`).join('') || `<p class="empty">${esc(tt('अजून एकही बिंब नाही.', 'No images yet.'))}</p>`
+      + (L.length ? `<div class="row" style="margin-top:8px">${btn('moJson', 'JSON', 'ghost')}</div>` : '')]];
+};
+S.moHits = [];
+ACT.moSt = b => { D.moSt = b.dataset.k; paint(); };
+ACT.moFill = b => { const p = String(val('moF', '')).trim(), hits = copiesAll().flatMap(c => kwic(c.text, p, 3, 70).map(k => ({src: [c.author, c.title].filter(Boolean).join(', '), k}))).concat(all('enc').flatMap(e => kwic(encText(e), p, 2, 70).map(k => ({src: cur(e).where || '', k})))); const h = hits[+b.dataset.i]; if (!h) return; D.moP = p; D.moQ = (h.k[0] + h.k[1] + h.k[2]).trim(); D.moS = h.src; paint(); scrollTo(0, 0); };
+ACT.moSave = () => {
+  const name = String(val('moN', '')).trim(); if (!name) return toast(tt('बिंबाला नाव द्या.', 'Give the image a name.'));
+  const rec = {name: name.slice(0, 200), phrase: String(val('moP', '')).trim().slice(0, 400), quote: String(val('moQ', '')).trim().slice(0, 4000), src: String(val('moS', '')).trim().slice(0, 600), tags: String(val('moT', '')).split(/[,،]/).map(s => s.trim()).filter(Boolean).slice(0, 20), interp: String(val('moI', '')).slice(0, 4000), status: val('moSt', 'seen')};
+  if (S.moEd){ const id = S.moEd; const e = items().get(id); editKeep(id, x => Object.assign(x, rec, {status: val('moSt', e.status)})); S.moEd = null; } else { const x = blank('motif'); Object.assign(x, rec); save(x); }
+  clr('moN', 'moP', 'moQ', 'moS', 'moT', 'moI', 'moSt'); toast(tt('जतन झालं ✓', 'Saved ✓'));
+};
+ACT.moEdit = b => { S.moEd = b.dataset.id; clr('moN', 'moP', 'moQ', 'moS', 'moT', 'moI', 'moSt'); paint(); scrollTo(0, 0); };
+ACT.moCancel = () => { S.moEd = null; clr('moN', 'moP', 'moQ', 'moS', 'moT', 'moI', 'moSt'); paint(); };
+ACT.moDel = b => { const id = b.dataset.id; if (S.moDel !== id){ S.moDel = id; paint(); return; } S.moDel = null; edit(id, x => { x.del = true; }); };
+ACT.moJson = () => dlText('images.json', JSON.stringify(all('motif').map(m => ({name: m.name, phrase: m.phrase, quote: m.quote, source: m.src, tags: m.tags, reading: m.interp, status: m.status, history: m.hist || []})), null, 2), 'application/json');
+
+/* ---------- 8. न वाचलेले संदर्भ: works mentioned in reading → the reading list, after you check them ---------- */
+function refCands(){
+  const out = [], seen = new Set(), rx = /[“"«‘']([^“”"«»‘’'\n]{3,70})[”"»’']/g;
+  const scan = (text, from) => { for (const m of String(text || '').matchAll(rx)){ const t = m[1].trim(); if (t.split(/\s+/).length > 9 || /[.?!।]$/.test(t)) continue; const k = nkey(t); if (seen.has(k)) continue; seen.add(k); out.push({t, from, ctx: String(text).slice(Math.max(0, m.index - 60), m.index + m[0].length + 60)}); if (out.length > 200) return; } };
+  for (const c of copiesAll()) scan(c.text, {kind: 'copy', id: c.id, title: c.title});
+  for (const e of all('enc')) scan(encText(e), {kind: 'enc', id: e.id, title: cur(e).where || ''});
+  const have = new Set(all('read').map(r => nkey(r.title)));
+  return out.filter(x => !have.has(nkey(x.t)));
+}
+ROUTES.refs = () => {
+  const R = all('read').sort((a, b) => String(b.created).localeCompare(String(a.created))), C = S.rfShow ? refCands() : [];
+  const ST = {want: ['वाचायचं', 'To read'], reading: ['वाचतोय', 'Reading'], done: ['वाचलं', 'Read'], paused: ['थांबवलं', 'Paused']};
+  return [['sub', studyCrumb()], ['rfh', `<h1>${esc(tt('न वाचलेले संदर्भ', 'References not yet read'))}</h1><p class="note">${esc(tt('वाचनात उल्लेख आलेली पुस्तकं, कविता, लेख: कुठे भेटले आणि का वाचायचे. हे तुमच्या वाचनयादीतच जातात; पडताळेपर्यंत ‘न तपासलेले’ म्हणून दिसतात. पुस्तकं उतरवली जात नाहीत.', 'Books, poems and essays mentioned in your reading: where you met them and why to read them. They go into your Reading list, marked unchecked until you verify them. No books are downloaded.'))}</p>
+    <div class="card">${field('rfT', esc(tt('शीर्षक', 'Title')), inp('rfT', '', ''))}${field('rfA', esc(tt('लेखक (माहीत असल्यास)', 'Author (if known)')), inp('rfA', '', ''))}${field('rfW', esc(tt('कुठे भेटलं', 'Where you met it')), inp('rfW', '', ''))}${field('rfY', esc(tt('का वाचायचं', 'Why read it')), inp('rfY', '', ''))}${field('rfU', esc(tt('दुवा (ऐच्छिक)', 'Link (optional)')), inp('rfU', 'https://', '', 'inputmode="url"'))}
+    <div class="row">${btn('rfAdd', tt('वाचनयादीत जोडा', 'Add to the Reading list'), 'ink')}${btn('rfFind', S.rfShow ? tt('सुचवण्या लपवा', 'Hide suggestions') : tt('प्रती व वहीतून सुचवा', 'Suggest from copies and notebook'), 'ghost')}</div></div>`],
+    ['rfc', S.rfShow ? `<h2 class="sec">${esc(tt('अवतरणचिन्हांतले शब्दसमूह (न तपासलेले)', 'Phrases in quotation marks (unchecked)'))}</h2><p class="note small">${esc(tt('हे शीर्षक असेलच असं नाही; साधं अवतरणही असू शकतं.', 'These may be ordinary quotations rather than titles.'))}</p>${C.slice(0, 40).map((c, i) => `<div class="prop"><b>${esc(c.t)}</b><p class="note small" style="margin:2px 0">${esc(clip(c.ctx, 160))}</p><p class="note small" style="margin:0">${esc(c.from.title)}</p>${btn('rfTake', tt('यादीत घ्या (न तपासलेलं)', 'Add (unchecked)'), 'lnk', `data-i="${i}"`)}</div>`).join('') || `<p class="note">${esc(tt('काही सापडलं नाही.', 'Nothing found.'))}</p>`}` : ''],
+    ['rfl', `<h2 class="sec">${esc(tt('वाचनयादी', 'Reading list'))}</h2>${R.map(r => `<div class="lcard"><div class="sp"><b class="serif lct">${esc(r.title)}</b>${r.verified === false ? stamp(tt('न तपासलेलं', 'unchecked'), 'warn') : ''}</div><p class="note small" style="margin:2px 0">${esc([r.author, r.whereMet || (r.from && r.from.title), r.why].filter(Boolean).join(' · '))}</p>
+      <div class="row" style="flex-wrap:wrap">${Object.entries(ST).map(([k, l]) => btn('rfSt', tt(...l), (r.status || 'want') === k ? 'ink' : 'ghost', `data-id="${esc(r.id)}" data-k="${k}" style="min-height:30px"`)).join('')}${r.verified === false ? btn('rfVer', tt('पडताळलं ✓', 'Verified ✓'), 'lnk', `data-id="${esc(r.id)}"`) : ''}</div></div>`).join('') || `<p class="empty">${esc(tt('यादी रिकामी आहे.', 'The list is empty.'))}</p>`}<p class="note small"><a href="#reading">${esc(tt('संपूर्ण वाचनयादी', 'Full reading list'))} →</a></p>`]];
+};
+ACT.rfFind = () => { S.rfShow = !S.rfShow; paint(); };
+ACT.rfAdd = () => { const t = String(val('rfT', '')).trim(); if (!t) return toast(tt('शीर्षक लिहा.', 'Write a title.')); const x = blank('read'); Object.assign(x, {title: t.slice(0, 300), author: String(val('rfA', '')).trim().slice(0, 200), why: String(val('rfY', '')).trim().slice(0, 600), whereMet: String(val('rfW', '')).trim().slice(0, 400), url: safeUrl(String(val('rfU', '')).trim()) || '', status: 'want', verified: true, at: nowISO()}); save(x); clr('rfT', 'rfA', 'rfY', 'rfW', 'rfU'); toast(tt('वाचनयादीत गेलं ✓', 'Added to the Reading list ✓')); };
+ACT.rfTake = b => { const c = refCands()[+b.dataset.i]; if (!c) return; const x = blank('read'); Object.assign(x, {title: c.t, author: '', why: '', whereMet: c.from.title, from: {kind: c.from.kind, id: c.from.id}, ctx: c.ctx.slice(0, 300), status: 'want', verified: false, at: nowISO()}); save(x); };
+ACT.rfSt = b => edit(b.dataset.id, x => { x.status = b.dataset.k; });
+ACT.rfVer = b => edit(b.dataset.id, x => { x.verified = true; x.verifiedAt = nowISO(); });
+
+/* ---------- 9. लेखकाच्या शोधात: exact bylines, your aliases, saved searches ---------- */
+ROUTES.authors = () => {
+  const P = postsAll(), q = nkey(val('auQ', '')), byA = new Map();
+  for (const r of P){ if (!r.author) continue; const k = nkey(r.author); const x = byA.get(k) || {n: r.author, c: 0}; x.c++; byA.set(k, x); }
+  const S0 = all('asrch').sort((a, b) => String(b.created).localeCompare(String(a.created))), open = S.auOpen ? items().get(S.auOpen) : null;
+  const list = [...byA.values()].filter(x => !q || nkey(x.n).includes(q)).sort((a, b) => b.c - a.c).slice(0, 60);
+  let res = '';
+  if (open){ const names = [open.name].concat(open.aliases || []).map(nkey); const hits = P.filter(r => names.includes(nkey(r.author))), cp = copiesAll().filter(c => names.includes(nkey(c.author))), pp = all('person').find(p => names.includes(nkey(p.name)));
+    res = `<div class="card"><div class="sp"><h2 style="margin:0">${esc(open.name)}</h2>${btn('auClose', '×', 'lnk')}</div>${pp ? `<p><a href="#pp-${esc(pp.id)}">${esc(tt('व्यक्ती-नोंद', 'Person entry'))} →</a></p>` : ''}
+      ${field('auAl_' + open.id, esc(tt('इतर नावं / लिप्या (स्वल्पविरामाने)', 'Other names / scripts (comma separated)')), inp('auAl_' + open.id, tt('उदा. Ghalib, ग़ालिब, غالب', 'e.g. Ghalib, ग़ालिब'), (open.aliases || []).join(', ')))}
+      ${field('auNo_' + open.id, esc(tt('अभ्यासाची टीप', 'Study note')), area('auNo_' + open.id, '', open.note || '', 3))}<div class="row">${btn('auSave', tt('जतन करा', 'Save'), 'ink', `data-id="${esc(open.id)}"`)}${btn('auCsv', tt('यादी उतरवा (CSV)', 'Download list (CSV)'), 'ghost', `data-id="${esc(open.id)}"`)}${btn('auDel', S.auDel === open.id ? tt('नक्की?', 'Sure?') : tt('शोध काढा', 'Remove search'), 'ghost', `data-id="${esc(open.id)}"`)}</div>
+      <p class="note small">${esc(tt('फक्त नेमकं नोंदलेलं नाव जुळवलं जातं; दोन सारखी नावं एकच व्यक्ती आहेत असं गृहीत धरलं जात नाही.', 'Only exact recorded bylines are matched; two similar names are not assumed to be one person.'))}</p>
+      <h3>${esc(tt(`${fnum(cp.length + hits.length)} सापडले`, `${cp.length + hits.length} found`))}</h3>${cp.map(c => `<a class="lcard" href="#cp-${esc(c.id)}"><b class="serif">${esc(c.title)}</b> ${scopeLbl(c.scope)}</a>`).join('')}${hits.slice(0, 200).map(r => `<a class="lcard" href="#rd-${esc(r.id)}"><b class="serif">${esc(r.title)}</b> ${stamp(tt('फक्त माहिती', 'metadata only'))}<p class="note small" style="margin:0">${esc([srcName(r.source), r.date].filter(Boolean).join(' · '))}</p></a>`).join('')}</div>`; }
+  return [['sub', studyCrumb()], ['auh', `<h1>${esc(tt('लेखकाच्या शोधात', 'In search of an author'))}</h1><p class="note">${esc(tt('तुमच्या संग्रहातले लेखक, नोंदलेल्या नावानुसार. इतर नावं आणि लिप्या तुम्ही जोडा; शोध जतन होतो आणि पुन्हा उघडता येतो.', 'Authors in your collection, by recorded byline. You add other names and scripts; the search is saved and can be reopened.'))}</p>`],
+    ['aur', res], ['aus', S0.length ? `<h2 class="sec">${esc(tt('जतन शोध', 'Saved searches'))}</h2><div class="row" style="flex-wrap:wrap">${S0.map(s => btn('auOpen', s.name, S.auOpen === s.id ? 'ink' : 'ghost', `data-id="${esc(s.id)}"`)).join('')}</div>` : ''],
+    ['aul', `<h2 class="sec">${esc(tt(`लेखक · ${fnum(byA.size)}`, `Authors · ${byA.size}`))}</h2>${inp('auQ', tt('नाव शोधा', 'Find a name'), '', 'type="search" style="max-width:260px"')}`], ['aul2', `<div class="aulist">${list.map(x => btn('auPick', `${x.n} · ${fnum(x.c)}`, 'ghost', `data-n="${esc(x.n)}"`)).join('')}</div>`]];
+};
+ACT.auPick = b => { const n = b.dataset.n, have = all('asrch').find(s => nkey(s.name) === nkey(n)); const x = have || Object.assign(blank('asrch'), {name: n, aliases: [], note: ''}); if (!have) save(x); S.auOpen = x.id; paint(); scrollTo(0, 0); };
+ACT.auOpen = b => { S.auOpen = b.dataset.id; paint(); scrollTo(0, 0); };
+ACT.auClose = () => { S.auOpen = null; paint(); };
+ACT.auSave = b => { const id = b.dataset.id; edit(id, x => { x.aliases = String(val('auAl_' + id, (x.aliases || []).join(', '))).split(/[,،]/).map(s => s.trim()).filter(Boolean).slice(0, 20); x.note = String(val('auNo_' + id, x.note || '')).slice(0, 4000); }); clr('auAl_' + id, 'auNo_' + id); toast(tt('जतन झालं ✓', 'Saved ✓')); };
+ACT.auDel = b => { const id = b.dataset.id; if (S.auDel !== id){ S.auDel = id; paint(); return; } S.auDel = null; S.auOpen = null; edit(id, x => { x.del = true; }); };
+ACT.auCsv = b => { const s = items().get(b.dataset.id); if (!s) return; const names = [s.name].concat(s.aliases || []).map(nkey), q = v => '"' + String(v || '').replace(/"/g, '""') + '"'; const rows = postsAll().filter(r => names.includes(nkey(r.author))).map(r => [r.title, r.author, srcName(r.source), r.date, r.url].map(q).join(',')); dlText('author.csv', 'title,author,source,date,url\n' + rows.join('\n'), 'text/csv'); };
+
+/* ---------- 10. एका शब्दाचा प्रवास ---------- */
+ROUTES.wjour = () => {
+  const L = all('wjour').sort((a, b) => String(b.updated || b.created).localeCompare(String(a.updated || a.created))), op = S.wjOpen ? items().get(S.wjOpen) : null, chk = val('wjC', '0') === '1';
+  return [['sub', studyCrumb()], ['wjh', `<h1>${esc(tt('एका शब्दाचा प्रवास', 'The journey of a word'))}</h1><p class="note">${esc(tt('एका शब्दाची रूपं आणि अर्थ काळानुसार कसे बदलले, याच्या तारखेसह नोंदी: अवतरण, कोश किंवा मजकुराचा संदर्भ. स्रोत तपासलेली नोंद आणि तुमचा अंदाज वेगवेगळे दाखवले जातात. तारीख तुमच्या नोंदीची आहे, शब्दाच्या जन्माची नव्हे.', 'Dated notes on how a word’s forms and meanings changed: quotation and dictionary or text reference. Source-checked notes and your own hypotheses are shown separately. The date is of your note, not of the word’s origin.'))}</p>
+    <div class="row">${inp('wjW', tt('शब्द', 'Word'), '', 'style="flex:1"')}${btn('wjNew', tt('नवा शब्द', 'New word'), 'ink')}</div>`],
+    ['wjo', op ? `<div class="card"><div class="sp"><h2 class="serif" style="margin:0"${langAttr(op.lang)}>${esc(op.w)}</h2><span><a href="https://en.wiktionary.org/w/index.php?search=${encodeURIComponent(op.w)}" target="_blank" rel="noopener">Wiktionary ↗</a> ${btn('wjClose', '×', 'lnk')}</span></div>
+      ${(op.obs || []).filter(o => !o.del).map((o, i) => `<div class="prop"><div class="who">${esc(fdate(o.at))} ${o.checked ? stamp(tt('स्रोत तपासला', 'source-checked'), 'blue') : stamp(tt('अंदाज', 'hypothesis'), 'warn')}</div>${o.forms ? `<p style="margin:2px 0"><b>${esc(tt('रूपं', 'Forms'))}:</b> ${esc(o.forms)}</p>` : ''}${o.meaning ? `<p style="margin:2px 0"><b>${esc(tt('अर्थ', 'Meaning'))}:</b> ${esc(o.meaning)}</p>` : ''}${o.quote ? `<p class="serif" style="margin:2px 0">“${esc(o.quote)}”</p>` : ''}${o.cite ? `<p class="note small" style="margin:0">${esc(o.cite)}</p>` : ''}${btn('wjObsDel', '×', 'lnk', `data-id="${esc(op.id)}" data-i="${i}" aria-label="${esc(tt('काढा', 'Remove'))}"`)}</div>`).join('') || `<p class="note">${esc(tt('अजून नोंद नाही.', 'No notes yet.'))}</p>`}
+      <h3>${esc(tt('नवी नोंद', 'New note'))}</h3>${field('wjF', esc(tt('रूपं', 'Forms')), inp('wjF', tt('उदा. अर्थ / अरथ / अर्थु', 'e.g. variant spellings'), ''))}${field('wjM', esc(tt('अर्थ किंवा बदल', 'Meaning or change')), area('wjM', '', '', 2))}${field('wjQ', esc(tt('अवतरण', 'Quotation')), area('wjQ', '', '', 2, 'class="serif"'))}${field('wjS', esc(tt('संदर्भ (कोश, मजकूर, दुवा)', 'Reference (dictionary, text, link)')), inp('wjS', '', ''))}
+      <label class="row" style="gap:8px"><input type="checkbox" id="wjCk"${chk ? ' checked' : ''}> <span>${esc(tt('मी स्रोत तपासला', 'I checked the source'))}</span></label><div class="row" style="margin-top:6px">${btn('wjAdd', tt('नोंद जोडा', 'Add the note'), 'ink', `data-id="${esc(op.id)}"`)}</div></div>` : ''],
+    ['wjl', L.map(x => btn('wjOpen', `${x.w} · ${fnum((x.obs || []).filter(o => !o.del).length)}`, S.wjOpen === x.id ? 'ink' : 'ghost', `data-id="${esc(x.id)}"`)).join(' ') || `<p class="empty">${esc(tt('अजून एकही शब्द नाही.', 'No words yet.'))}</p>`]];
+};
+document.addEventListener('change', e => { if (e.target && e.target.id === 'wjCk'){ D.wjC = e.target.checked ? '1' : '0'; } });
+ACT.wjNew = () => { const w = String(val('wjW', '')).trim(); if (!w) return; const have = all('wjour').find(x => nkey(x.w) === nkey(w)); const x = have || Object.assign(blank('wjour'), {w: w.slice(0, 80), lang: (detect(w) || {}).lang || 'mr', obs: []}); if (!have) save(x); S.wjOpen = x.id; clr('wjW'); paint(); };
+ACT.wjOpen = b => { S.wjOpen = b.dataset.id; paint(); scrollTo(0, 0); };
+ACT.wjClose = () => { S.wjOpen = null; paint(); };
+ACT.wjAdd = b => {
+  const id = b.dataset.id, o = {at: nowISO(), forms: String(val('wjF', '')).trim().slice(0, 400), meaning: String(val('wjM', '')).trim().slice(0, 2000), quote: String(val('wjQ', '')).trim().slice(0, 2000), cite: String(val('wjS', '')).trim().slice(0, 600), checked: val('wjC', '0') === '1'};
+  if (!o.forms && !o.meaning && !o.quote) return toast(tt('काहीतरी लिहा.', 'Write something.'));
+  if (o.checked && !o.cite) return toast(tt('तपासलेल्या नोंदीला संदर्भ हवा.', 'A checked note needs its reference.'));
+  edit(id, x => { x.obs = (x.obs || []).concat([o]); x.updated = nowISO(); }); clr('wjF', 'wjM', 'wjQ', 'wjS', 'wjC');
+};
+ACT.wjObsDel = b => edit(b.dataset.id, x => { const live = (x.obs || []).filter(o => !o.del); const o = live[+b.dataset.i]; if (o){ o.del = true; o.delAt = nowISO(); } });
+
+/* ---------- the reader: “keep a copy” and “where you stopped” ---------- */
+{ const rdHead0 = rdHead;
+  rdHead = function(r){
+    const h = rdHead0(r), pos = rposGet(r.id), c = S.rdc[r.id];
+    const extra = `<div class="row rdtools" style="margin-top:4px">${c && c.st === 'ok' ? btn('cpOpen', tt('प्रत जतन', 'Keep a copy'), 'ghost', `data-id="${esc(r.id)}"`) : ''}${copiesAll().some(x => x.rid === r.id) ? `<a class="btn ghost" href="#cp-${esc(copiesAll().find(x => x.rid === r.id).id)}">${esc(tt('जतन प्रत', 'Kept copy'))} →</a>` : ''}${pos && !pos.done && pos.r > 0.05 ? btn('rpResume', tt(`जिथे थांबलात (${Math.round(pos.r * 100)}%)`, `Where you stopped (${Math.round(pos.r * 100)}%)`), 'ghost', `data-k="${esc(r.id)}"`) : ''}${pos && !pos.done ? btn('urDone', tt('वाचून झालं', 'Finished'), 'ghost', `data-id="rp_${esc(r.id)}"`) : ''}</div>${cpForm(r)}`;
+    return h + extra;
+  };
+}
+
+/* ---------- the Google Doc: written records go there too ---------- */
+if (typeof GD_SECS !== 'undefined') for (const s of ['अनेक आवाज', 'बिंबांची वही', 'शब्दांचा प्रवास', 'विचारविश्व', 'जतन प्रती']) if (!GD_SECS.some(x => x[0] === s)) GD_SECS.splice(GD_SECS.length - 1, 0, [s, []]);
+function studyDocItem(it){
+  const n = k => Math.max(0, all(it.kind).sort((a, b) => String(a.created).localeCompare(String(b.created))).findIndex(x => x.id === it.id));
+  if (it.kind === 'voices') return {sec: 'अनेक आवाज', n: n(), text: [it.topic].concat(it.voices.filter(v => v.who || v.view || v.quote).map(v => `• ${v.who || '—'}: ${v.view || ''}${v.quote ? ' «' + v.quote + '»' : ''}${v.cite ? ' (' + v.cite + ')' : ''}`)).concat(it.basis ? [(VOREL[it.rel] ? VOREL[it.rel][0] + ': ' : '') + it.basis] : []).join('\n'), src: ''};
+  if (it.kind === 'motif') return {sec: 'बिंबांची वही', n: n(), text: [it.name + (it.phrase ? ' — “' + it.phrase + '”' : ''), it.quote, it.interp].filter(Boolean).join('\n'), src: [it.src, (it.tags || []).join(', ')].filter(Boolean).join(' · ')};
+  if (it.kind === 'wjour') return {sec: 'शब्दांचा प्रवास', n: n(), text: [it.w].concat((it.obs || []).filter(o => !o.del).map(o => `• ${[o.forms, o.meaning, o.quote ? '«' + o.quote + '»' : ''].filter(Boolean).join(' — ')}${o.checked ? '' : ' (अंदाज)'}${o.cite ? ' [' + o.cite + ']' : ''}`)).join('\n'), src: ''};
+  if (it.kind === 'ilink') return {sec: 'विचारविश्व', n: n(), text: `${igLabel(it.a)} → ${igLabel(it.b)}: ${it.why}`, src: [it.ev === 'source' ? 'स्रोत' : it.ev === 'personal' ? 'वैयक्तिक' : 'न तपासलेलं', it.cite].filter(Boolean).join(' · ')};
+  if (it.kind === 'copy') return {sec: 'जतन प्रती', n: n(), text: it.title + '\n' + clip(it.text, 700), src: [it.author, srcName(it.source) || it.site, it.url].filter(Boolean).join(' · ')};
+  return null;
+}
+{ const save2 = save; save = function(it){ const r = save2.apply(this, arguments); try { if (!S.demo && it && ['voices', 'motif', 'wjour', 'ilink', 'copy'].includes(it.kind) && typeof gdOn === 'function' && gdOn()){ const d = !it.del && studyDocItem(it); if (d){ gdPut(GD.app, [Object.assign({id: 'e_' + it.id, replace: true, clip: true}, d)]); gdSoon(GD.app, 600); } } } catch (e) {} return r; }; }
+
+/* ---------- a map of the new tools on the Charter page ---------- */
+const STUDY_TOOLS = [['find', 'अर्थशोध', 'Search everything'], ['copies', 'जतन प्रती', 'Kept copies'], ['unread', 'अपूर्ण वाचन', 'Unfinished reading'], ['refs', 'न वाचलेले संदर्भ', 'References to read'], ['voices', 'अनेक आवाज', 'Many voices'], ['ideas', 'विचारविश्व', 'World of ideas'], ['authors', 'लेखकाच्या शोधात', 'Author search'], ['recall', 'शब्दस्मरण', 'Word recall'], ['motifs', 'बिंबांची वही', 'Images'], ['wjour', 'शब्दांचा प्रवास', 'Word journeys'], ['style', 'भाषाशैली', 'Style study']];
+
+FIELD_HOOK.push(el => {
+  if (['cpQ', 'urQ', 'rcQ', 'igQ', 'igTo', 'auQ', 'ppQ'].includes(el.id)) paint();
+  if (['fdQ', 'moF', 'stK', 'stP'].includes(el.id)){ clearTimeout(S.stT); S.stT = setTimeout(() => { S.fdN = 60; paint(); }, 350); }
+  if (el.id === 'igTo') clr('igToK');
+});
+{ const ch0 = ROUTES.charter; ROUTES.charter = a => { const parts = ch0(a); parts.splice(1, 0, ['stools', `<div class="card"><b>${esc(tt('अभ्यासाची साधनं', 'Study tools'))}</b><div class="row" style="flex-wrap:wrap;margin-top:6px">${STUDY_TOOLS.map(([k, m, e]) => `<a class="btn ghost" href="#${k}">${esc(tt(m, e))}</a>`).join('')}</div></div>`]); return parts; }; }
 
 /* ---- 50-io.js ---- */
 /* ================= export and import ================= */
