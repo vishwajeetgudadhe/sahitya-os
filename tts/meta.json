@@ -1,0 +1,25 @@
+{
+ "v": 2,
+ "src": "AI4Bharat Indic-TTS (MIT) via EchoBharat ONNX; ConvInteger/MatMulInteger rewritten for onnxruntime-web",
+ "langs": {
+  "hi": {
+   "fp": "hi/fastpitch-hi.onnx",
+   "hg": "hi/hifigan-hi.onnx",
+   "tok": "hi/fastpitch-hi.tokens.json",
+   "mb": 85
+  },
+  "mr": {
+   "fp": "mr/fastpitch-mr.onnx",
+   "hg": "mr/hifigan-mr.onnx",
+   "tok": "mr/fastpitch-mr.tokens.json",
+   "mb": 85
+  },
+  "en": {
+   "fp": "en/fastpitch-en.onnx",
+   "hg": "en/hifigan-en.onnx",
+   "tok": "en/fastpitch-en.tokens.json",
+   "mb": 85
+  }
+ },
+ "made": "2026-12-13"
+}
