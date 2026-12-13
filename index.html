@@ -5805,43 +5805,66 @@ function ttsQueue(){
   TTS.blocks.forEach((el, bi) => { if (bi < TTS.i) return; ttsSplit(el.textContent).forEach(s => TTS.q.push({b: bi, s, wav: null, p: null})); });
   /* the first piece is cut short (a few words), so the first sound comes quickly */
   const f = TTS.q[0]; if (f && f.s.length > 50){ let k = f.s.indexOf(' ', 35); if (k < 0 || k > 70) k = 50; TTS.q.splice(0, 1, {b: f.b, s: f.s.slice(0, k).trim(), wav: null, p: null}, {b: f.b, s: f.s.slice(k).trim(), wav: null, p: null}); }
-  TTS.si = 0;
+  TTS.si = 0; TTS.started = false; TTS.pumping = null; TTS.waitFn = null;
 }
 function ttsMake(k){
   const it = TTS.q[k]; if (!it || it.p) return it && it.p;
   const g = TTS.gen, ids = ttsIds(ttsClean(it.s, TTS.lang), TTS.lang);
-  if (!ids.length){ it.p = Promise.resolve(null); return it.p; }
+  if (!ids.length){ it.p = Promise.resolve(null); it.done = true; it.dur = 0; return it.p; }
   const t0 = performance.now();
   it.p = ai4bCall({t: 'say', lang: TTS.lang, ids}).then(m => {
     const sec = (performance.now() - t0) / 1000, dur = m && m.pcm ? m.pcm.length / 22050 : 0; AI4B.tm = AI4B.tm || []; AI4B.tm.push([sec, dur, it.s.length]); if (AI4B.tm.length > 20) AI4B.tm.shift();
-    if (m && m.pcm && m.pcm.length) AI4B.okOnce = true; else throw new Error('empty audio'); if (g !== TTS.gen) return null; it.wav = ttsWav(m.pcm, 22050); return it.wav; });
+    if (m && m.pcm && m.pcm.length) AI4B.okOnce = true; else throw new Error('empty audio'); if (g !== TTS.gen) return null; it.wav = ttsWav(m.pcm, 22050); it.dur = dur; return it.wav; });
+  it.p.then(() => { it.done = true; if (TTS.waitFn) TTS.waitFn(); }, () => { it.done = true; it.err = true; if (TTS.waitFn) TTS.waitFn(); });
   return it.p;
 }
+/* keeps making the rest of the article in order while one piece plays */
+async function ttsPump(){
+  const g = TTS.gen; if (TTS.pumping === g) return; TTS.pumping = g;
+  for (let k = TTS.si; k < TTS.q.length; k++){
+    if (g !== TTS.gen || !TTS.on) break;
+    try { await ttsMake(k); } catch (e) { break; }
+    /* keep at most about 15 minutes of made audio ahead in memory */
+    let ahead = 0; for (let j = TTS.si; j <= k; j++) ahead += TTS.q[j].dur || 0; if (ahead > 900) await new Promise(r => setTimeout(r, 4000));
+  }
+  if (TTS.pumping === g) TTS.pumping = null;
+}
+const ttsAhead = k => { let s = 0; for (let j = k; j < TTS.q.length && TTS.q[j].done; j++) s += TTS.q[j].dur || 0; return s; };
+const ttsAllDone = k => { for (let j = k; j < TTS.q.length; j++) if (!TTS.q[j].done) return false; return true; };
+const ttsReadyN = () => TTS.q.filter(x => x.done).length;
 function ttsAudio(){
   if (TTS.audio) return TTS.audio;
   const a = TTS.audio = new Audio(); a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true;
   a.onended = () => { if (TTS.on && !TTS.paused && TTS.eng === 'ai4b'){ TTS.si++; ttsPlayNext(); } };
   return a;
 }
-setInterval(() => { if (!TTS.on || !TTS.busy){ TTS.busySince = 0; TTS.waitLong = false; return; } TTS.busySince = TTS.busySince || Date.now(); const s = Math.round((Date.now() - TTS.busySince) / 1000); const w = $('#ttsWait'); if (w) w.textContent = fnum(s) + ' s' + (AI4B.stage && AI4B.stage !== 'speaking' ? ' · ' + AI4B.stage : ''); if (s >= 60 && !TTS.waitLong){ TTS.waitLong = true; ttsBar(); } }, 1000);
+setInterval(() => { if (!TTS.on || !TTS.busy){ TTS.busySince = 0; TTS.waitLong = false; return; } TTS.busySince = TTS.busySince || Date.now(); const s = Math.round((Date.now() - TTS.busySince) / 1000); const w = $('#ttsWait'); if (w) w.textContent = fnum(s) + ' s' + (TTS.q.length && TTS.started ? ' · ' + tt(`पुढचे ${fnum(Math.round(ttsAhead(TTS.si)))}/${fnum(Math.round(TTS.bufNeed || 0))} सेकंद तयार`, `${Math.round(ttsAhead(TTS.si))}/${Math.round(TTS.bufNeed || 0)} s ready ahead`) : '') + (AI4B.stage && AI4B.stage !== 'speaking' ? ' · ' + AI4B.stage : ''); if (s >= 60 && !TTS.waitLong){ TTS.waitLong = true; ttsBar(); } }, 1000);
 ACT.ttsSlow = () => { const tm = (AI4B.tm || []).map(([a, d, n]) => `${a.toFixed(1)}s → ${d.toFixed(1)}s audio (${n} chars)`).join('; ') || 'no sentence finished'; ttsFail(new Error('too slow: still preparing after ' + Math.round((Date.now() - (TTS.busySince || Date.now())) / 1000) + ' s; timings: ' + tm)); };
 async function ttsPlayNext(){
   if (!TTS.on || TTS.paused) return;
   const it = TTS.q[TTS.si];
   if (!it){ ttsStop(); toast(tt('लेख वाचून झाला.', 'Finished reading.')); return; }
   if (it.b !== TTS.i){ TTS.i = it.b; ttsMark(); }
-  const g = TTS.gen; TTS.busy = !it.wav; ttsBar();
+  const g = TTS.gen;
+  ttsMake(TTS.si); ttsPump();
+  if (!it.done){
+    /* the phone makes speech more slowly than it plays it: rather than stopping after every piece, gather a stretch first */
+    const first = !TTS.started, need = first ? 0 : Math.min(25, 8 * TTS.rate + 10);
+    TTS.busy = true; TTS.bufNeed = need; ttsBar();
+    await new Promise(res => { TTS.waitFn = () => { if (g !== TTS.gen || !TTS.on){ TTS.waitFn = null; return res(); } if (TTS.q[TTS.si] && TTS.q[TTS.si].done && (ttsAhead(TTS.si) >= need || ttsAllDone(TTS.si))){ TTS.waitFn = null; res(); } }; TTS.waitFn(); });
+    if (g !== TTS.gen || !TTS.on || TTS.paused) return;
+  }
+  TTS.started = true;
   let wav;
   try { wav = await ttsMake(TTS.si); }
   catch (e) {
     if (!AI4B.main && !AI4B.okOnce){   /* the worker loaded but couldn't speak: try once on the page */
       AI4B.err1 = String(e && e.message || e); try { AI4B.w && AI4B.w.terminate(); } catch (x) {} AI4B.w = null; AI4B.main = true; AI4B.ready = {};
-      try { AI4B.stage = 'restarting on the page'; await ai4bLoad(TTS.lang); TTS.q.forEach(x => { x.p = null; x.wav = null; }); return ttsPlayNext(); } catch (e2) { return ttsFail(e2); }
+      try { AI4B.stage = 'restarting on the page'; await ai4bLoad(TTS.lang); TTS.q.forEach(x => { x.p = null; x.wav = null; x.done = false; x.err = false; }); TTS.pumping = null; return ttsPlayNext(); } catch (e2) { return ttsFail(e2); }
     }
     return ttsFail(e);
   }
   if (g !== TTS.gen || !TTS.on || TTS.paused) return;
-  ttsMake(TTS.si + 1); ttsMake(TTS.si + 2);
   if (!wav){ TTS.si++; return ttsPlayNext(); }
   const a = ttsAudio(); if (TTS.url) URL.revokeObjectURL(TTS.url);
   TTS.url = URL.createObjectURL(wav); a.src = TTS.url; a.playbackRate = TTS.rate; a.defaultPlaybackRate = TTS.rate;
