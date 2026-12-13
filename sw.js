@@ -1,5 +1,5 @@
 /* Sahitya OS: keeps the app usable without a connection. build.py fills in the version and the file list. */
-const V = 'so-edbe4e51b191';
+const V = 'so-7449134b5cbf';
 const SHELL = ["./", "index.html", "manifest.webmanifest", "fonts.css", "radar.json", "shelf.json", "fonts/mukta-devanagari-400-normal.woff2", "fonts/mukta-devanagari-500-normal.woff2", "fonts/mukta-devanagari-600-normal.woff2", "fonts/mukta-devanagari-700-normal.woff2", "fonts/mukta-latin-400-normal.woff2", "fonts/mukta-latin-500-normal.woff2", "fonts/mukta-latin-600-normal.woff2", "fonts/mukta-latin-700-normal.woff2", "fonts/mukta-latin-ext-400-normal.woff2", "fonts/mukta-latin-ext-500-normal.woff2", "fonts/mukta-latin-ext-600-normal.woff2", "fonts/mukta-latin-ext-700-normal.woff2", "fonts/tiro-devanagari-marathi-devanagari-400-normal.woff2", "fonts/tiro-devanagari-marathi-latin-400-normal.woff2", "fonts/tiro-devanagari-marathi-latin-ext-400-normal.woff2", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png"];
 self.addEventListener('install', e => {
   /* each file on its own, so one missing file cannot stop the app from installing */
@@ -16,6 +16,8 @@ self.addEventListener('fetch', e => {
   if (q.method !== 'GET') return;
   const u = new URL(q.url);
   if (u.origin !== self.location.origin) return;
+  /* reading voices are large; the app keeps them in its own store, so the worker leaves them alone */
+  if (u.pathname.includes('/tts/')) return;
   /* the speech engine (onnxruntime) is large and changes rarely: kept in its own cache, across app updates */
   if (u.pathname.includes('/ort/')){
     e.respondWith(caches.open('keep-ort-1.20.1').then(c => c.match(q, {ignoreSearch: true}).then(hit => hit || fetch(q).then(r => { if (r && r.ok) c.put(q, r.clone()); return r; }))));

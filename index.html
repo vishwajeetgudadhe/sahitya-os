@@ -5669,10 +5669,10 @@ ACT.hkSave = () => {
    Speed works like Audible: 0.5× to 3.5×, presets, and fine steps of 0.05×, without changing the pitch. */
 const TTS = {on: false, paused: false, i: 0, blocks: [], rate: Math.min(3.5, Math.max(0.5, +lsGet('so.ttsrate') || 1)), lang: 'hi', id: '', eng: 'device', q: [], gen: 0, si: 0, audio: null, url: '', busy: false, sheet: false};
 const AI4B = {
-  base: 'https://huggingface.co/RaunakSaha/echobharat-models/resolve/main/',
+  base: new URL('tts/', location.href).href,   /* converted on GitHub by tts_convert.py (workflow “Prepare reading voices”) */
   langs: {mr: 'मराठी', hi: 'हिंदी', en: 'English'},
   size: {mr: 85, hi: 85, en: 85},
-  cache: 'keep-ai4b-tts-1', w: null, ready: {}, wait: {}, n: 0, tok: {}, dl: null
+  cache: 'keep-ai4b-tts-2', meta: undefined, w: null, ready: {}, wait: {}, n: 0, tok: {}, dl: null
 };
 const ttsRateTxt = r => (Math.round(r * 100) / 100).toFixed(r * 100 % 10 ? 2 : 1) + '×';
 const ttsVoice = L => { if (!('speechSynthesis' in window)) return null; const vs = speechSynthesis.getVoices(), want = L === 'mr' ? ['mr-IN', 'hi-IN'] : L === 'en' ? ['en-IN', 'en-GB', 'en-US'] : ['hi-IN', 'ur-IN', 'ur-PK'];
@@ -5746,7 +5746,10 @@ async function ai4bMain(m){
   const o2 = await x.hg.run(feed(x.hg, o1[x.fp.outputNames[0]]));
   return {t: 'pcm', pcm: new Float32Array(o2[x.hg.outputNames[0]].data)};
 }
-const ai4bFiles = L => [`${L}/fastpitch-${L}.int8.onnx`, `${L}/hifigan-${L}.int8.onnx`, `${L}/fastpitch-${L}.tokens.json`];
+const ai4bFiles = L => [`${L}/fastpitch-${L}.onnx`, `${L}/hifigan-${L}.onnx`, `${L}/fastpitch-${L}.tokens.json`];
+async function ai4bMeta(){ if (AI4B.meta === undefined){ try { const r = await fetch(AI4B.base + 'meta.json', {cache: 'no-cache'}); AI4B.meta = r.ok ? await r.json() : null; } catch (e) { AI4B.meta = AI4B.meta || null; } if (AI4B.meta && AI4B.meta.langs) for (const [L, x] of Object.entries(AI4B.meta.langs)) if (x.mb) AI4B.size[L] = x.mb; } return AI4B.meta; }
+/* the first, unconverted download could not run; free that space */
+try { caches.delete('keep-ai4b-tts-1'); } catch (e) {}
 async function ai4bHave(L){ try { const c = await caches.open(AI4B.cache); for (const f of ai4bFiles(L)) if (!await c.match(AI4B.base + f)) return false; return true; } catch (e) { return false; } }
 /* one-time download with progress, kept in its own cache (app updates don't remove it) */
 async function ai4bDownload(L){
@@ -5932,7 +5935,11 @@ async function ttsStart(r){
   const L = TTS.lang;
   if (TTS.eng === 'ai4b'){
     try {
-      if (!await ai4bHave(L)){ TTS.on = false; ttsAsk(L, r); return; }
+      if (!await ai4bHave(L)){
+        const m = await ai4bMeta();
+        if (!m || !m.langs || !m.langs[L]){ toast(tt('AI4Bharat आवाज अजून तयार केलेले नाहीत (GitHub → Actions → “Prepare reading voices” एकदा चालवा). तोपर्यंत फोनचा आवाज.', 'The AI4Bharat voices are not prepared yet (GitHub → Actions → “Prepare reading voices”, run once). Using the phone voice meanwhile.')); TTS.eng = 'device'; ttsMedia(); ttsSay(); return; }
+        TTS.on = false; ttsAsk(L, r); return;
+      }
       TTS.busy = true; ttsBar(); await ai4bLoad(L);
     } catch (e) { return ttsFail(e); }
   }
