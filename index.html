@@ -5803,13 +5803,17 @@ function ttsWav(pcm, sr){
 function ttsQueue(){
   TTS.q = []; TTS.gen++;
   TTS.blocks.forEach((el, bi) => { if (bi < TTS.i) return; ttsSplit(el.textContent).forEach(s => TTS.q.push({b: bi, s, wav: null, p: null})); });
+  /* the first piece is cut short (a few words), so the first sound comes quickly */
+  const f = TTS.q[0]; if (f && f.s.length > 50){ let k = f.s.indexOf(' ', 35); if (k < 0 || k > 70) k = 50; TTS.q.splice(0, 1, {b: f.b, s: f.s.slice(0, k).trim(), wav: null, p: null}, {b: f.b, s: f.s.slice(k).trim(), wav: null, p: null}); }
   TTS.si = 0;
 }
 function ttsMake(k){
   const it = TTS.q[k]; if (!it || it.p) return it && it.p;
   const g = TTS.gen, ids = ttsIds(ttsClean(it.s, TTS.lang), TTS.lang);
   if (!ids.length){ it.p = Promise.resolve(null); return it.p; }
+  const t0 = performance.now();
   it.p = ai4bCall({t: 'say', lang: TTS.lang, ids}).then(m => {
+    const sec = (performance.now() - t0) / 1000, dur = m && m.pcm ? m.pcm.length / 22050 : 0; AI4B.tm = AI4B.tm || []; AI4B.tm.push([sec, dur, it.s.length]); if (AI4B.tm.length > 20) AI4B.tm.shift();
     if (m && m.pcm && m.pcm.length) AI4B.okOnce = true; else throw new Error('empty audio'); if (g !== TTS.gen) return null; it.wav = ttsWav(m.pcm, 22050); return it.wav; });
   return it.p;
 }
@@ -5819,6 +5823,8 @@ function ttsAudio(){
   a.onended = () => { if (TTS.on && !TTS.paused && TTS.eng === 'ai4b'){ TTS.si++; ttsPlayNext(); } };
   return a;
 }
+setInterval(() => { if (!TTS.on || !TTS.busy){ TTS.busySince = 0; TTS.waitLong = false; return; } TTS.busySince = TTS.busySince || Date.now(); const s = Math.round((Date.now() - TTS.busySince) / 1000); const w = $('#ttsWait'); if (w) w.textContent = fnum(s) + ' s' + (AI4B.stage && AI4B.stage !== 'speaking' ? ' · ' + AI4B.stage : ''); if (s >= 60 && !TTS.waitLong){ TTS.waitLong = true; ttsBar(); } }, 1000);
+ACT.ttsSlow = () => { const tm = (AI4B.tm || []).map(([a, d, n]) => `${a.toFixed(1)}s → ${d.toFixed(1)}s audio (${n} chars)`).join('; ') || 'no sentence finished'; ttsFail(new Error('too slow: still preparing after ' + Math.round((Date.now() - (TTS.busySince || Date.now())) / 1000) + ' s; timings: ' + tm)); };
 async function ttsPlayNext(){
   if (!TTS.on || TTS.paused) return;
   const it = TTS.q[TTS.si];
@@ -5845,7 +5851,7 @@ async function ttsPlayNext(){
 }
 function ttsFail(e){
   console.warn('AI4Bharat voice failed', e);
-  const det = ['AI4Bharat voice', 'lang: ' + TTS.lang, 'stage: ' + (AI4B.stage || '?'), 'error: ' + String(e && e.message || e).slice(0, 400), AI4B.err1 ? 'worker error: ' + AI4B.err1.slice(0, 300) : '', 'memory: ' + (navigator.deviceMemory || '?') + ' GB', 'wasm: ' + (typeof WebAssembly), 'browser: ' + navigator.userAgent].filter(Boolean).join('\n');
+  const det = ['AI4Bharat voice', 'lang: ' + TTS.lang, 'stage: ' + (AI4B.stage || '?'), 'error: ' + String(e && e.message || e).slice(0, 400), AI4B.err1 ? 'worker error: ' + AI4B.err1.slice(0, 300) : '', AI4B.main ? 'ran on: page' : 'ran on: worker', 'memory: ' + (navigator.deviceMemory || '?') + ' GB', 'wasm: ' + (typeof WebAssembly), 'browser: ' + navigator.userAgent].filter(Boolean).join('\n');
   AI4B.last = det; lsSet('so.tts.err', det);
   toast(tt('AI4Bharat आवाज चालला नाही; फोनच्या आवाजात वाचतो.', 'The AI4Bharat voice did not run; using the phone’s voice.'), {label: tt('कारण कॉपी करा', 'Copy the reason'), fn: () => { try { navigator.clipboard.writeText(det); toast(tt('कॉपी झालं; मला पाठवा.', 'Copied; send it to me.')); } catch (x) { prompt('', det); } }});
   TTS.eng = 'device'; AI4B.ready = {}; TTS.busy = false; ttsSay();
@@ -5887,7 +5893,7 @@ function ttsBar(){
   if (AI4B.dl && !TTS.on){ b.innerHTML = `<p class="note small" id="ttsdl" style="margin:6px"></p>`; ttsBarDl(); return; }
   const who = TTS.eng === 'ai4b' ? 'AI4Bharat' : tt('फोनचा आवाज', 'Phone voice');
   b.innerHTML = `<div class="row">${btn('ttsMove', '⏮', 'ghost', 'data-d="-1" aria-label="' + esc(tt('मागचा परिच्छेद', 'Previous paragraph')) + '"')}${btn('ttsPause', TTS.paused ? '▶' : '⏸', 'ink', 'aria-label="' + esc(TTS.paused ? tt('पुढे', 'Resume') : tt('थांबा', 'Pause')) + '"')}${btn('ttsMove', '⏭', 'ghost', 'data-d="1" aria-label="' + esc(tt('पुढचा परिच्छेद', 'Next paragraph')) + '"')}${btn('ttsSpeed', ttsRateTxt(TTS.rate), 'ghost ttsspd', 'aria-label="' + esc(tt('वाचनाचा वेग', 'Narration speed')) + '"')}${btn('ttsStop', '⏹', 'ghost', 'aria-label="' + esc(tt('बंद', 'Stop')) + '"')}</div>
-  <p class="note small" style="margin:2px 6px 0">${TTS.busy ? esc(tt('आवाज तयार करतोय…', 'Preparing the voice…')) + ' · ' : ''}${esc(tt(`परिच्छेद ${fnum(TTS.i + 1)}/${fnum(TTS.blocks.length)}`, `Paragraph ${TTS.i + 1}/${TTS.blocks.length}`))} · ${btn('ttsEng', who + ' ⇄', 'lnk', 'style="min-height:24px;padding:0 4px" aria-label="' + esc(tt('आवाज बदला', 'Change voice')) + '"')}</p>
+  <p class="note small" style="margin:2px 6px 0">${TTS.busy ? esc(tt('आवाज तयार करतोय…', 'Preparing the voice…')) + ` <span id="ttsWait"></span> · ` : ''}${TTS.busy && TTS.waitLong ? btn('ttsSlow', tt('फार वेळ लागतोय: फोनचा आवाज + कारण', 'Taking too long: phone voice + reason'), 'lnk', 'style="min-height:24px;padding:0 4px"') + ' · ' : ''}${esc(tt(`परिच्छेद ${fnum(TTS.i + 1)}/${fnum(TTS.blocks.length)}`, `Paragraph ${TTS.i + 1}/${TTS.blocks.length}`))} · ${btn('ttsEng', who + ' ⇄', 'lnk', 'style="min-height:24px;padding:0 4px" aria-label="' + esc(tt('आवाज बदला', 'Change voice')) + '"')}</p>
   ${TTS.sheet ? ttsSheet() : ''}`;
 }
 const TTS_PRE = [0.7, 1, 1.2, 1.5, 1.7, 2];
@@ -5947,13 +5953,16 @@ async function ttsStart(r){
 }
 function ttsAsk(L, r){ TTS.askL = L; TTS.askR = r; ttsBar(); }
 ACT.ttsDl = async () => {
+  ttsUnlock();
   const L = TTS.askL, r = TTS.askR; TTS.askL = null; ttsBar();
   try { await ai4bDownload(L); toast(tt('आवाज आला ✓', 'Voice ready ✓')); TTS.on = true; TTS.eng = 'ai4b'; await ttsStart(r); }
   catch (e) { AI4B.dl = null; ttsBar(); toast(tt('उतरवता आलं नाही (नेट?). आत्ता फोनच्या आवाजात वाचतो.', 'Could not download (connection?). Using the phone’s voice for now.')); TTS.on = true; TTS.eng = 'device'; ttsMedia(); ttsSay(); }
 };
 ACT.ttsDev = () => { TTS.askL = null; TTS.on = true; TTS.eng = 'device'; ttsMedia(); ttsSay(); };
 ACT.ttsAskX = () => { TTS.askL = null; ttsBar(); };
+function ttsUnlock(){ try { const a = ttsAudio(); if (!a.__unl){ a.__unl = 1; a.src = URL.createObjectURL(ttsWav(new Float32Array(2205), 22050)); a.play().then(() => a.pause()).catch(() => {}); } } catch (e) {} }
 ACT.ttsGo = b => {
+  ttsUnlock();
   const r = rdItem(b.dataset.id); TTS.blocks = ttsBlocks();
   if (!TTS.blocks.length) return toast(tt('आधी लेख उघडू द्या.', 'Let the post load first.'));
   if (TTS.on) ttsStop();
