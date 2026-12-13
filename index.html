@@ -441,6 +441,7 @@ mark{background:color-mix(in srgb,#ffd54a 55%,transparent);color:inherit;border-
 html.ws-open .wrap{padding-bottom:calc(62vh + 40px)}
 .selbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:44;background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:6px;box-shadow:0 6px 22px rgb(0 0 0/.2);-webkit-user-select:none;user-select:none}
 .selbar .row{flex-wrap:nowrap;gap:4px}
+.ttssheet{border-top:1px solid var(--line,#ddd);margin-top:8px;padding:10px 8px 4px}.ttsbig{display:flex;align-items:center;justify-content:center;gap:18px;margin:6px 0}.ttsbig span{font-size:30px;font-weight:600;min-width:4.2em;text-align:center;font-variant-numeric:tabular-nums}.ttsbig button{min-width:48px;min-height:48px;font-size:24px;border-radius:50%}#ttsRange{width:100%;accent-color:currentColor}.ttspre{flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}.ttspre button{min-width:58px}
 .rdtext .tts-now{background:color-mix(in srgb,var(--blue) 10%,transparent);border-radius:6px;box-shadow:0 0 0 6px color-mix(in srgb,var(--blue) 10%,transparent)}
 .ttsbar .btn,.ttsbar button{min-width:44px;font-size:18px}
 .phcard.big{border-color:var(--t-philosophy);box-shadow:inset 4px 0 0 var(--t-philosophy)}
@@ -5284,7 +5285,7 @@ function rdHead(r){
   <div class="row rdtools">${u ? `<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">${esc(tt('मूळ पान', 'Original page'))} ↗</a>` : ''}
   ${r.tmp ? btn('rdKeepInbox', tt('आवकेत ठेवा', 'Put in the inbox'), '', `data-id="${esc(r.id)}"`) : `${k === 'kept' && r.keptAs && get(r.keptAs) ? `<a class="btn ghost" href="#enc-${esc(r.keptAs)}">${esc(tt('वहीतली नोंद', 'The entry'))} →</a>` : btn('tog', tt('वहीत घ्या', 'Keep, with a reason'), '', `data-k="rk:${esc(r.id)}"`)}${k !== 'later' && k !== 'kept' ? btn('radarSt', tt('नंतर', 'Later'), 'ghost', `data-id="${esc(r.id)}" data-s="later"`) : ''}${k !== 'dismissed' && k !== 'kept' ? btn('radarSt', tt('सोडा', 'Let go'), 'ghost', `data-id="${esc(r.id)}" data-s="dismissed"`) : ''}`}
   <span class="row" style="gap:2px">${btn('rdFs', 'अ−', 'ghost', `data-d="-1" aria-label="${esc(tt('अक्षर लहान', 'Smaller text'))}"`)}${btn('rdFs', 'अ+', 'ghost', `data-d="1" aria-label="${esc(tt('अक्षर मोठं', 'Larger text'))}"`)}</span>
-  ${'speechSynthesis' in window ? btn('ttsGo', tt('🔊 ऐका', '🔊 Listen'), 'ghost', `data-id="${esc(r.id)}"`) : ''}
+  ${btn('ttsGo', tt('🔊 ऐका', '🔊 Listen'), 'ghost', `data-id="${esc(r.id)}"`)}
   ${btn('rdTap', tapOn() ? tt('टॅपवर अर्थ: चालू', 'Meaning on tap: on') : tt('टॅपवर अर्थ: बंद', 'Meaning on tap: off'), 'ghost', `aria-pressed="${tapOn()}"`)}</div>
   ${OPEN['rk:' + r.id] && !r.tmp ? rkForm(r) : ''}`;
 }
@@ -5651,47 +5652,278 @@ ACT.hkSave = () => {
   openToast(tt('उतारा वहीत लिहिला, स्रोतासह.', 'Passage written down, with its source.'), 'enc-' + e.id);
 };
 
-/* ================= listen: the phone reads the post aloud, paragraph by paragraph =================
-   Uses the phone's own voices (free, works offline once installed). Hindi and Urdu use a Hindi voice,
-   Marathi a Marathi one if the phone has it (otherwise Hindi, which reads Devanagari well). */
-const TTS = {on: false, paused: false, i: 0, blocks: [], rate: +lsGet('so.ttsrate') || 1, lang: 'hi', id: ''};
-const ttsVoice = L => { const vs = speechSynthesis.getVoices(), want = L === 'mr' ? ['mr-IN', 'hi-IN'] : L === 'en' ? ['en-IN', 'en-GB', 'en-US'] : ['hi-IN', 'ur-IN', 'ur-PK'];
-  for (const w of want){ const v = vs.find(x => x.lang.replace('_', '-').toLowerCase() === w.toLowerCase()) || vs.find(x => x.lang.toLowerCase().startsWith(w.slice(0, 2))); if (v) return v; } return null; };
+/* ================= listen: AI4Bharat Indic-TTS reads the post aloud, sentence by sentence =================
+   Voices: AI4Bharat Indic-TTS (FastPitch + HiFi-GAN, MIT), in the ONNX form published by EchoBharat on Hugging Face,
+   run on the phone itself with onnxruntime-web (in ort/, MIT). Each language is downloaded once (Marathi about 85 MB)
+   and kept in the phone's storage, so later it works offline. The next sentence is prepared while one plays.
+   Text the models don't cover (Urdu script, other languages), or a phone that can't run them, uses the phone's own voice.
+   Speed works like Audible: 0.5× to 3.5×, presets, and fine steps of 0.05×, without changing the pitch. */
+const TTS = {on: false, paused: false, i: 0, blocks: [], rate: Math.min(3.5, Math.max(0.5, +lsGet('so.ttsrate') || 1)), lang: 'hi', id: '', eng: 'device', q: [], gen: 0, si: 0, audio: null, url: '', busy: false, sheet: false};
+const AI4B = {
+  base: 'https://huggingface.co/RaunakSaha/echobharat-models/resolve/main/',
+  langs: {mr: 'मराठी', hi: 'हिंदी', en: 'English'},
+  size: {mr: 85, hi: 85, en: 85},
+  cache: 'keep-ai4b-tts-1', w: null, ready: {}, wait: {}, n: 0, tok: {}, dl: null
+};
+const ttsRateTxt = r => (Math.round(r * 100) / 100).toFixed(r * 100 % 10 ? 2 : 1) + '×';
+const ttsVoice = L => { if (!('speechSynthesis' in window)) return null; const vs = speechSynthesis.getVoices(), want = L === 'mr' ? ['mr-IN', 'hi-IN'] : L === 'en' ? ['en-IN', 'en-GB', 'en-US'] : ['hi-IN', 'ur-IN', 'ur-PK'];
+  for (const w of want){ const v = vs.find(x => x.lang.replace('_', '-') === w) || vs.find(x => x.lang.toLowerCase().startsWith(w.slice(0, 2))); if (v) return v; } return null; };
 function ttsBlocks(){ const a = $('.rdtext'); return a ? [...a.querySelectorAll('p,h2,h3,h4,li,blockquote,figcaption,pre')].filter(el => !el.querySelector('p,li') && el.textContent.trim().length > 1) : []; }
 function ttsMark(){ document.querySelectorAll('.rdtext .tts-now').forEach(x => x.classList.remove('tts-now')); const el = TTS.blocks[TTS.i]; if (el && TTS.on){ el.classList.add('tts-now'); el.scrollIntoView({block: 'center', behavior: 'smooth'}); } }
-function ttsSay(){
-  speechSynthesis.cancel();
-  if (!TTS.on) return;
+
+/* ---- text → the model's symbols (as AI4Bharat trained them: multilingual_cleaners, characters only, no blanks) ---- */
+const DIGW = {mr: ['शून्य', 'एक', 'दोन', 'तीन', 'चार', 'पाच', 'सहा', 'सात', 'आठ', 'नऊ'], hi: ['शून्य', 'एक', 'दो', 'तीन', 'चार', 'पाँच', 'छह', 'सात', 'आठ', 'नौ'], en: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']};
+function ttsClean(s, L){
+  s = String(s).toLowerCase().replace(/[०-९]/g, d => String(d.charCodeAt(0) - 0x966));
+  s = s.replace(/\d/g, d => ' ' + DIGW[L][+d] + ' ');
+  s = s.replace(/;/g, ',').replace(/:/g, ',').replace(/[-–—]/g, ' ').replace(/[<>()[\]"“”«»]+/g, '').replace(/&/g, L === 'en' ? ' and ' : ' व ');
+  return s.replace(/\s+/g, ' ').trim();
+}
+function ttsIds(s, L){
+  const T = AI4B.tok[L]; if (!T) return [];
+  const ids = []; let i = 0;
+  while (i < s.length){
+    let hit = 0, id = -1;
+    for (let n = Math.min(T.max, s.length - i); n >= 1; n--){ const k = T.map.get(s.substr(i, n)); if (k !== undefined){ hit = n; id = k; break; } }
+    if (hit){ ids.push(id); i += hit; } else i++;          /* a symbol the voice doesn't know: skipped, as the trainer does */
+  }
+  return ids;
+}
+/* sentences: on । ॥ . ? ! and line breaks; long ones at commas; about 220 characters at most */
+function ttsSplit(t){
+  const out = [];
+  for (const s0 of String(t).split(/(?<=[।॥.?!])\s+|\n+/)){
+    let s = s0.trim(); if (!s) continue;
+    while (s.length > 220){ let k = s.lastIndexOf(',', 220); if (k < 60) k = s.lastIndexOf(' ', 220); if (k < 60) k = 220; out.push(s.slice(0, k + 1).trim()); s = s.slice(k + 1).trim(); }
+    if (s) out.push(s);
+  }
+  return out;
+}
+
+/* ---- the engine: onnxruntime in a worker, so the page stays smooth ---- */
+function ai4bWorker(){
+  if (AI4B.w) return AI4B.w;
+  const ortURL = new URL('ort/ort.wasm.min.js', location.href).href, base = new URL('ort/', location.href).href;
+  const src = `importScripts(${JSON.stringify(ortURL)}); ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = ${JSON.stringify(base)};
+const S = {};
+const feed = (sess, main) => { const f = {}; sess.inputNames.forEach((n, k) => {
+  if (k === 0) f[n] = main;
+  else if (/pace|speed|length/i.test(n)) f[n] = new ort.Tensor('float32', new Float32Array([1]), [1]);
+  else f[n] = new ort.Tensor('int64', new BigInt64Array([0n]), [1]); }); return f; };
+onmessage = async e => { const m = e.data;
+  try {
+    if (m.t === 'load'){ S[m.lang] = {fp: await ort.InferenceSession.create(m.fp, {executionProviders: ['wasm']}), hg: await ort.InferenceSession.create(m.hg, {executionProviders: ['wasm']})}; postMessage({t: 'ok', id: m.id}); return; }
+    if (m.t === 'say'){ const s = S[m.lang]; const ids = BigInt64Array.from(m.ids, x => BigInt(x));
+      const o1 = await s.fp.run(feed(s.fp, new ort.Tensor('int64', ids, [1, ids.length])));
+      const o2 = await s.hg.run(feed(s.hg, o1[s.fp.outputNames[0]]));
+      const a = o2[s.hg.outputNames[0]].data; const pcm = new Float32Array(a); postMessage({t: 'pcm', id: m.id, pcm}, [pcm.buffer]); }
+  } catch (err) { postMessage({t: 'err', id: m.id, e: String(err && err.message || err)}); }
+};`;
+  AI4B.w = new Worker(URL.createObjectURL(new Blob([src], {type: 'text/javascript'})));
+  AI4B.w.onmessage = e => { const m = e.data, p = AI4B.wait[m.id]; if (!p) return; delete AI4B.wait[m.id]; m.t === 'err' ? p[1](new Error(m.e)) : p[0](m); };
+  AI4B.w.onerror = e => { for (const k in AI4B.wait){ AI4B.wait[k][1](new Error(e.message || 'worker')); delete AI4B.wait[k]; } };
+  return AI4B.w;
+}
+const ai4bCall = (m, tr) => new Promise((ok, no) => { const id = ++AI4B.n; AI4B.wait[id] = [ok, no]; ai4bWorker().postMessage(Object.assign(m, {id}), tr || []); });
+const ai4bFiles = L => [`${L}/fastpitch-${L}.int8.onnx`, `${L}/hifigan-${L}.int8.onnx`, `${L}/fastpitch-${L}.tokens.json`];
+async function ai4bHave(L){ try { const c = await caches.open(AI4B.cache); for (const f of ai4bFiles(L)) if (!await c.match(AI4B.base + f)) return false; return true; } catch (e) { return false; } }
+/* one-time download with progress, kept in its own cache (app updates don't remove it) */
+async function ai4bDownload(L){
+  const c = await caches.open(AI4B.cache), files = ai4bFiles(L); let got = 0, total = 0;
+  AI4B.dl = {L, pct: 0}; ttsBar();
+  for (const f of files){
+    if (await c.match(AI4B.base + f)) continue;
+    const r = await fetch(AI4B.base + f); if (!r.ok) throw new Error('download ' + r.status);
+    const len = +r.headers.get('content-length') || 0; total += len;
+    const rd = r.body.getReader(), parts = [];
+    for (;;){ const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; AI4B.dl.pct = Math.min(99, Math.round(got / ((total || AI4B.size[L] * 1e6)) * 100)); ttsBarDl(); }
+    await c.put(AI4B.base + f, new Response(new Blob(parts), {headers: {'content-type': f.endsWith('.json') ? 'application/json' : 'application/octet-stream'}}));
+  }
+  AI4B.dl = null; lsSet('so.tts.' + L, '1');
+}
+async function ai4bLoad(L){
+  if (AI4B.ready[L]) return AI4B.ready[L];
+  return (AI4B.ready[L] = (async () => {
+    const c = await caches.open(AI4B.cache), [fp, hg, tk] = ai4bFiles(L);
+    const tj = await (await c.match(AI4B.base + tk)).json(), map = new Map(); let max = 1;
+    (Array.isArray(tj) ? tj : Object.keys(tj).sort((a, b) => tj[a] - tj[b])).forEach((s, k) => { if (typeof s === 'string' && s && !s.startsWith('<') && !map.has(s)){ map.set(s, k); max = Math.max(max, s.length); } });
+    AI4B.tok[L] = {map, max};
+    const a = await (await c.match(AI4B.base + fp)).arrayBuffer(), b = await (await c.match(AI4B.base + hg)).arrayBuffer();
+    await ai4bCall({t: 'load', lang: L, fp: new Uint8Array(a), hg: new Uint8Array(b)}, [a, b]);
+    return true;
+  })().catch(e => { AI4B.ready[L] = null; throw e; }));
+}
+function ttsWav(pcm, sr){
+  const pad = Math.round(sr * 0.12), n = pcm.length + pad, b = new ArrayBuffer(44 + n * 2), v = new DataView(b);
+  const W = (o, s) => [...s].forEach((c, k) => v.setUint8(o + k, c.charCodeAt(0)));
+  let peak = 0; for (let i = 0; i < pcm.length; i++) peak = Math.max(peak, Math.abs(pcm[i])); const g = peak > 0.99 ? 0.99 / peak : 1;
+  W(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); W(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); W(36, 'data'); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < pcm.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i] * g)) * 32767, true);
+  return new Blob([b], {type: 'audio/wav'});
+}
+
+/* ---- playing: a queue of sentences across paragraphs; the next two are made while one plays ---- */
+function ttsQueue(){
+  TTS.q = []; TTS.gen++;
+  TTS.blocks.forEach((el, bi) => { if (bi < TTS.i) return; ttsSplit(el.textContent).forEach(s => TTS.q.push({b: bi, s, wav: null, p: null})); });
+  TTS.si = 0;
+}
+function ttsMake(k){
+  const it = TTS.q[k]; if (!it || it.p) return it && it.p;
+  const g = TTS.gen, ids = ttsIds(ttsClean(it.s, TTS.lang), TTS.lang);
+  if (!ids.length){ it.p = Promise.resolve(null); return it.p; }
+  it.p = ai4bCall({t: 'say', lang: TTS.lang, ids}).then(m => { if (g !== TTS.gen) return null; it.wav = ttsWav(m.pcm, 22050); return it.wav; });
+  return it.p;
+}
+function ttsAudio(){
+  if (TTS.audio) return TTS.audio;
+  const a = TTS.audio = new Audio(); a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true;
+  a.onended = () => { if (TTS.on && !TTS.paused && TTS.eng === 'ai4b'){ TTS.si++; ttsPlayNext(); } };
+  return a;
+}
+async function ttsPlayNext(){
+  if (!TTS.on || TTS.paused) return;
+  const it = TTS.q[TTS.si];
+  if (!it){ ttsStop(); toast(tt('लेख वाचून झाला.', 'Finished reading.')); return; }
+  if (it.b !== TTS.i){ TTS.i = it.b; ttsMark(); }
+  const g = TTS.gen; TTS.busy = !it.wav; ttsBar();
+  let wav;
+  try { wav = await ttsMake(TTS.si); } catch (e) { return ttsFail(e); }
+  if (g !== TTS.gen || !TTS.on || TTS.paused) return;
+  ttsMake(TTS.si + 1); ttsMake(TTS.si + 2);
+  if (!wav){ TTS.si++; return ttsPlayNext(); }
+  const a = ttsAudio(); if (TTS.url) URL.revokeObjectURL(TTS.url);
+  TTS.url = URL.createObjectURL(wav); a.src = TTS.url; a.playbackRate = TTS.rate; a.defaultPlaybackRate = TTS.rate;
+  TTS.busy = false; ttsBar();
+  try { await a.play(); } catch (e) { TTS.paused = true; ttsBar(); }
+  if (TTS.q[TTS.si - 1]) TTS.q[TTS.si - 1].wav = null;
+}
+function ttsFail(e){
+  console.warn('AI4Bharat voice failed', e);
+  toast(tt('AI4Bharat आवाज या फोनवर चालला नाही; फोनच्या आवाजात वाचतो.', 'The AI4Bharat voice did not run on this phone; using the phone’s voice.'));
+  TTS.eng = 'device'; lsSet('so.tts.eng', 'device'); TTS.busy = false; ttsSay();
+}
+/* the phone's own voice, paragraph by paragraph (fallback) */
+function ttsSayDevice(){
+  try { speechSynthesis.cancel(); } catch (e) {}
   const el = TTS.blocks[TTS.i]; if (!el){ ttsStop(); toast(tt('लेख वाचून झाला.', 'Finished reading.')); return; }
-  /* long paragraphs go in sentence-sized pieces: some phones stop a long utterance midway */
-  const txt = el.textContent.replace(/\s+/g, ' ').trim(), parts = txt.match(/[^।.!?॥]+[।.!?॥]*\s*/g) || [txt];
-  const chunks = []; let cur = ''; for (const x of parts){ if ((cur + x).length > 220 && cur){ chunks.push(cur); cur = ''; } cur += x; } if (cur.trim()) chunks.push(cur);
+  const text = el.textContent.replace(/\s+/g, ' ').trim(), chunks = ttsSplit(text);
   const v = ttsVoice(TTS.lang), my = TTS.i;
-  chunks.forEach((c, k) => { const u = new SpeechSynthesisUtterance(c); if (v){ u.voice = v; u.lang = v.lang; } else u.lang = TTS.lang === 'mr' ? 'mr-IN' : TTS.lang === 'en' ? 'en-IN' : 'hi-IN'; u.rate = TTS.rate;
-    if (k === chunks.length - 1) u.onend = () => { if (TTS.on && !TTS.paused && TTS.i === my){ TTS.i++; ttsMark(); ttsSay(); } };
+  chunks.forEach((c, k) => { const u = new SpeechSynthesisUtterance(c); if (v){ u.voice = v; u.lang = v.lang; } else u.lang = TTS.lang === 'mr' ? 'mr-IN' : TTS.lang === 'en' ? 'en-IN' : 'hi-IN'; u.rate = Math.min(3.5, TTS.rate);
+    if (k === chunks.length - 1) u.onend = () => { if (TTS.on && !TTS.paused && TTS.i === my && TTS.eng === 'device'){ TTS.i++; ttsMark(); ttsSayDevice(); } };
     speechSynthesis.speak(u); });
   ttsMark(); ttsBar();
 }
-function ttsBar(){
-  let b = $('#ttsbar'); if (!TTS.on){ if (b) b.remove(); return; }
-  if (!b){ b = document.createElement('div'); b.id = 'ttsbar'; b.className = 'selbar ttsbar'; document.body.appendChild(b); }
-  b.innerHTML = `<div class="row">${btn('ttsMove', '⏮', 'ghost', 'data-d="-1" aria-label="' + esc(tt('मागचा परिच्छेद', 'Previous paragraph')) + '"')}${btn('ttsPause', TTS.paused ? '▶' : '⏸', 'ink', 'aria-label="' + esc(TTS.paused ? tt('पुढे', 'Resume') : tt('थांबा', 'Pause')) + '"')}${btn('ttsMove', '⏭', 'ghost', 'data-d="1" aria-label="' + esc(tt('पुढचा परिच्छेद', 'Next paragraph')) + '"')}${btn('ttsRate', TTS.rate.toFixed(2).replace(/0$/, '') + '×', 'ghost', 'aria-label="' + esc(tt('वेग', 'Speed')) + '"')}${btn('ttsStop', '⏹', 'ghost', 'aria-label="' + esc(tt('बंद', 'Stop')) + '"')}</div><p class="note small" style="margin:2px 6px 0">${esc(tt(`परिच्छेद ${fnum(TTS.i + 1)}/${fnum(TTS.blocks.length)} · एखाद्या परिच्छेदावर दोनदा टॅप केलं की तिथून`, `Paragraph ${TTS.i + 1}/${TTS.blocks.length} · double-tap a paragraph to read from there`))}</p>`;
+function ttsSay(){
+  if (!TTS.on) return;
+  if (TTS.eng === 'ai4b'){ try { speechSynthesis.cancel(); } catch (e) {} ttsQueue(); ttsMark(); ttsPlayNext(); }
+  else if ('speechSynthesis' in window) ttsSayDevice();
+  else { ttsStop(); toast(tt('या ब्राउझरमध्ये वाचून दाखवणं चालत नाही.', 'Reading aloud does not work in this browser.')); }
 }
-function ttsStop(){ TTS.on = false; TTS.paused = false; try { speechSynthesis.cancel(); } catch (e) {} ttsMark(); ttsBar(); }
+function ttsMedia(){
+  if (!('mediaSession' in navigator)) return;
+  try {
+    const r = rdItem(TTS.id); navigator.mediaSession.metadata = new MediaMetadata({title: (r && r.title) || 'साहित्य OS', artist: 'AI4Bharat Indic-TTS'});
+    navigator.mediaSession.setActionHandler('play', () => ACT.ttsPause());
+    navigator.mediaSession.setActionHandler('pause', () => ACT.ttsPause());
+    navigator.mediaSession.setActionHandler('previoustrack', () => ACT.ttsMove({dataset: {d: '-1'}}));
+    navigator.mediaSession.setActionHandler('nexttrack', () => ACT.ttsMove({dataset: {d: '1'}}));
+  } catch (e) {}
+}
+
+/* ---- the bar and the Audible-style speed sheet ---- */
+function ttsBarDl(){ const p = $('#ttsdl'); if (p && AI4B.dl) p.textContent = tt(`${AI4B.langs[AI4B.dl.L]} आवाज उतरवतोय… ${AI4B.dl.pct}%`, `Downloading the ${AI4B.langs[AI4B.dl.L]} voice… ${AI4B.dl.pct}%`); }
+function ttsBar(){
+  let b = $('#ttsbar'); if (!TTS.on && !AI4B.dl && !TTS.askL){ if (b) b.remove(); return; }
+  if (!b){ b = document.createElement('div'); b.id = 'ttsbar'; b.className = 'selbar ttsbar'; document.body.appendChild(b); }
+  if (TTS.askL && !AI4B.dl){ const L = TTS.askL; b.innerHTML = `<p class="note small" style="margin:6px">${esc(tt(`AI4Bharat चा ${AI4B.langs[L]} आवाज एकदाच उतरवावा लागेल (सुमारे ${AI4B.size[L]} MB, Wi-Fi वर बरं). नंतर तो फोनवरच राहतो आणि नेटशिवायही चालतो.`, `The AI4Bharat ${AI4B.langs[L]} voice must be downloaded once (about ${AI4B.size[L]} MB, best on Wi-Fi). It then stays on the phone and works offline.`))}</p><div class="row">${btn('ttsDl', tt('उतरवा', 'Download'), 'ink')}${btn('ttsDev', tt('आत्ता फोनचा आवाज', 'Phone voice for now'), 'ghost')}${btn('ttsAskX', '×', 'ghost', 'aria-label="' + esc(tt('बंद', 'Close')) + '"')}</div>`; return; }
+  if (AI4B.dl && !TTS.on){ b.innerHTML = `<p class="note small" id="ttsdl" style="margin:6px"></p>`; ttsBarDl(); return; }
+  const who = TTS.eng === 'ai4b' ? 'AI4Bharat' : tt('फोनचा आवाज', 'Phone voice');
+  b.innerHTML = `<div class="row">${btn('ttsMove', '⏮', 'ghost', 'data-d="-1" aria-label="' + esc(tt('मागचा परिच्छेद', 'Previous paragraph')) + '"')}${btn('ttsPause', TTS.paused ? '▶' : '⏸', 'ink', 'aria-label="' + esc(TTS.paused ? tt('पुढे', 'Resume') : tt('थांबा', 'Pause')) + '"')}${btn('ttsMove', '⏭', 'ghost', 'data-d="1" aria-label="' + esc(tt('पुढचा परिच्छेद', 'Next paragraph')) + '"')}${btn('ttsSpeed', ttsRateTxt(TTS.rate), 'ghost ttsspd', 'aria-label="' + esc(tt('वाचनाचा वेग', 'Narration speed')) + '"')}${btn('ttsStop', '⏹', 'ghost', 'aria-label="' + esc(tt('बंद', 'Stop')) + '"')}</div>
+  <p class="note small" style="margin:2px 6px 0">${TTS.busy ? esc(tt('आवाज तयार करतोय…', 'Preparing the voice…')) + ' · ' : ''}${esc(tt(`परिच्छेद ${fnum(TTS.i + 1)}/${fnum(TTS.blocks.length)}`, `Paragraph ${TTS.i + 1}/${TTS.blocks.length}`))} · ${btn('ttsEng', who + ' ⇄', 'lnk', 'style="min-height:24px;padding:0 4px" aria-label="' + esc(tt('आवाज बदला', 'Change voice')) + '"')}</p>
+  ${TTS.sheet ? ttsSheet() : ''}`;
+}
+const TTS_PRE = [0.7, 1, 1.2, 1.5, 1.7, 2];
+function ttsSheet(){
+  const r = TTS.rate;
+  return `<div class="ttssheet" role="dialog" aria-label="${esc(tt('वाचनाचा वेग', 'Narration speed'))}">
+    <div class="sp"><b>${esc(tt('वाचनाचा वेग', 'Narration speed'))}</b>${btn('ttsSheet', tt('झालं', 'Done'), 'lnk')}</div>
+    <div class="ttsbig">${btn('ttsStep', '−', 'ghost', 'data-d="-0.05" aria-label="' + esc(tt('०.०५ ने कमी', 'Slower by 0.05')) + '"')}<span id="ttsRateNow">${ttsRateTxt(r)}</span>${btn('ttsStep', '+', 'ghost', 'data-d="0.05" aria-label="' + esc(tt('०.०५ ने जास्त', 'Faster by 0.05')) + '"')}</div>
+    <input type="range" id="ttsRange" min="0.5" max="3.5" step="0.05" value="${r}" aria-label="${esc(tt('वेग', 'Speed'))}">
+    <div class="sp note small"><span>0.5×</span><span>3.5×</span></div>
+    <div class="row ttspre">${TTS_PRE.map(p => btn('ttsSet', ttsRateTxt(p), Math.abs(p - r) < 0.001 ? 'ink' : 'ghost', `data-r="${p}"`)).join('')}</div>
+  </div>`;
+}
+function ttsSetRate(r){
+  TTS.rate = Math.min(3.5, Math.max(0.5, Math.round(r * 20) / 20)); lsSet('so.ttsrate', String(TTS.rate));
+  if (TTS.eng === 'ai4b' && TTS.audio){ TTS.audio.playbackRate = TTS.rate; TTS.audio.defaultPlaybackRate = TTS.rate; }
+  else if (TTS.eng === 'device' && TTS.on && !TTS.paused){ clearTimeout(TTS.rt); TTS.rt = setTimeout(ttsSayDevice, 250); }
+  const n = $('#ttsRateNow'); if (n) n.textContent = ttsRateTxt(TTS.rate);
+  const g = $('#ttsRange'); if (g && +g.value !== TTS.rate) g.value = TTS.rate;
+  document.querySelectorAll('#ttsbar .ttsspd').forEach(x => { x.textContent = ttsRateTxt(TTS.rate); });
+  document.querySelectorAll('#ttsbar [data-a=ttsSet]').forEach(x => { x.className = x.className.replace(/\b(ink|ghost)\b/, Math.abs(+x.dataset.r - TTS.rate) < 0.001 ? 'ink' : 'ghost'); });
+}
+document.addEventListener('input', e => { if (e.target && e.target.id === 'ttsRange') ttsSetRate(+e.target.value); });
+function ttsStop(){
+  TTS.on = false; TTS.paused = false; TTS.busy = false; TTS.sheet = false; TTS.askL = null; TTS.gen++;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  if (TTS.audio){ TTS.audio.pause(); TTS.audio.removeAttribute('src'); }
+  if (TTS.url){ URL.revokeObjectURL(TTS.url); TTS.url = ''; }
+  ttsMark(); ttsBar();
+}
+/* AI4Bharat voices exist for Marathi, Hindi and English; Urdu script and other languages use the phone */
+const ttsLangOf = r => { const L = (r && r.lang || 'hi').split('-')[0]; return L === 'ur' ? 'ur' : L; };
+async function ttsStart(r){
+  const L = TTS.lang;
+  if (TTS.eng === 'ai4b'){
+    try {
+      if (!await ai4bHave(L)){ TTS.on = false; ttsAsk(L, r); return; }
+      TTS.busy = true; ttsBar(); await ai4bLoad(L);
+    } catch (e) { return ttsFail(e); }
+  }
+  ttsMedia(); ttsSay();
+}
+function ttsAsk(L, r){ TTS.askL = L; TTS.askR = r; ttsBar(); }
+ACT.ttsDl = async () => {
+  const L = TTS.askL, r = TTS.askR; TTS.askL = null; ttsBar();
+  try { await ai4bDownload(L); toast(tt('आवाज आला ✓', 'Voice ready ✓')); TTS.on = true; TTS.eng = 'ai4b'; await ttsStart(r); }
+  catch (e) { AI4B.dl = null; ttsBar(); toast(tt('उतरवता आलं नाही (नेट?). आत्ता फोनच्या आवाजात वाचतो.', 'Could not download (connection?). Using the phone’s voice for now.')); TTS.on = true; TTS.eng = 'device'; ttsMedia(); ttsSay(); }
+};
+ACT.ttsDev = () => { TTS.askL = null; TTS.on = true; TTS.eng = 'device'; ttsMedia(); ttsSay(); };
+ACT.ttsAskX = () => { TTS.askL = null; ttsBar(); };
 ACT.ttsGo = b => {
   const r = rdItem(b.dataset.id); TTS.blocks = ttsBlocks();
   if (!TTS.blocks.length) return toast(tt('आधी लेख उघडू द्या.', 'Let the post load first.'));
-  /* start from the first paragraph on screen */
+  if (TTS.on) ttsStop();
   const top = TTS.blocks.findIndex(el => el.getBoundingClientRect().bottom > 80);
-  Object.assign(TTS, {on: true, paused: false, i: Math.max(0, top), lang: (r && r.lang || 'hi').split('-')[0], id: r ? r.id : ''});
-  if (!ttsVoice(TTS.lang) && speechSynthesis.getVoices().length) toast(TTS.lang === 'mr' ? tt('फोनमध्ये मराठी आवाज नाही; हिंदी आवाजात वाचतो. (सेटिंग्जमध्ये मराठी आवाज घालता येतो.)', 'No Marathi voice on the phone; reading with a Hindi one.') : tt('फोनमध्ये हिंदी आवाज सापडला नाही; सेटिंग्ज → ॲक्सेसिबिलिटी → स्पोकन कंटेंट → व्हॉइसेसमध्ये हिंदी घाला.', 'No Hindi voice found; add one in Settings → Accessibility → Spoken Content → Voices.'));
-  try { ttsSay(); } catch (e) { TTS.on = false; ttsBar(); toast(tt('या फोनवर/ब्राउझरमध्ये वाचून दाखवणं चालत नाही.', 'Reading aloud does not work in this browser.')); }
+  const L = ttsLangOf(r);
+  Object.assign(TTS, {on: true, paused: false, i: Math.max(0, top), lang: L, id: r ? r.id : '', eng: AI4B.langs[L] && lsGet('so.tts.eng') !== 'device' && typeof Worker !== 'undefined' && 'caches' in window ? 'ai4b' : 'device'});
+  ttsStart(r);
 };
-ACT.ttsPause = () => { if (!TTS.on) return; if (TTS.paused){ TTS.paused = false; ttsSay(); } else { TTS.paused = true; speechSynthesis.cancel(); ttsBar(); } };
-ACT.ttsMove = b => { if (!TTS.on) return; TTS.i = Math.min(TTS.blocks.length - 1, Math.max(0, TTS.i + (+b.dataset.d || 0))); TTS.paused = false; ttsSay(); };
-ACT.ttsRate = () => { const R = [0.8, 0.9, 1, 1.15, 1.3], k = R.indexOf(TTS.rate); TTS.rate = R[(k + 1) % R.length]; lsSet('so.ttsrate', String(TTS.rate)); if (TTS.on && !TTS.paused) ttsSay(); else ttsBar(); };
+ACT.ttsPause = () => {
+  if (!TTS.on) return;
+  if (TTS.paused){ TTS.paused = false; if (TTS.eng === 'ai4b' && TTS.audio && TTS.audio.src && !TTS.audio.ended){ TTS.audio.play().catch(() => {}); ttsBar(); } else ttsSay(); }
+  else { TTS.paused = true; if (TTS.eng === 'ai4b'){ if (TTS.audio) TTS.audio.pause(); } else speechSynthesis.cancel(); ttsBar(); }
+};
+ACT.ttsMove = b => {
+  if (!TTS.on) return; TTS.i = Math.min(TTS.blocks.length - 1, Math.max(0, TTS.i + (+b.dataset.d || 0))); TTS.paused = false;
+  if (TTS.audio) TTS.audio.pause(); ttsSay();
+};
+ACT.ttsSpeed = () => { TTS.sheet = !TTS.sheet; ttsBar(); };
+ACT.ttsSheet = () => { TTS.sheet = false; ttsBar(); };
+ACT.ttsStep = b => ttsSetRate(TTS.rate + (+b.dataset.d || 0));
+ACT.ttsSet = b => ttsSetRate(+b.dataset.r);
+ACT.ttsEng = () => {
+  if (!TTS.on) return;
+  const to = TTS.eng === 'ai4b' ? 'device' : 'ai4b';
+  if (to === 'ai4b' && !AI4B.langs[TTS.lang]) return toast(tt('या भाषेसाठी AI4Bharat आवाज नाही.', 'No AI4Bharat voice for this language.'));
+  lsSet('so.tts.eng', to); const r = rdItem(TTS.id);
+  if (TTS.audio) TTS.audio.pause(); try { speechSynthesis.cancel(); } catch (e) {}
+  TTS.gen++; TTS.eng = to; ttsStart(r);
+};
 ACT.ttsStop = () => ttsStop();
-document.addEventListener('dblclick', e => { if (!TTS.on) return; const el = e.target.closest && e.target.closest('.rdtext p,.rdtext li,.rdtext h2,.rdtext h3,.rdtext h4,.rdtext blockquote'); const k = el ? TTS.blocks.indexOf(el) : -1; if (k >= 0){ TTS.i = k; TTS.paused = false; ttsSay(); } });
+document.addEventListener('dblclick', e => { if (!TTS.on) return; const el = e.target.closest && e.target.closest('.rdtext p,.rdtext li,.rdtext h2,.rdtext h3,.rdtext h4,.rdtext blockquote'); const k = el ? TTS.blocks.indexOf(el) : -1; if (k >= 0){ TTS.i = k; TTS.paused = false; if (TTS.audio) TTS.audio.pause(); ttsSay(); } });
 window.addEventListener('hashchange', () => { if (TTS.on && !location.hash.startsWith('#rd-' + TTS.id)) ttsStop(); });
 if ('speechSynthesis' in window){ try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch (e) {} }
 
