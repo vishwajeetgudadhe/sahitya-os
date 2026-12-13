@@ -5873,7 +5873,18 @@ function ttsStop(){
   ttsMark(); ttsBar();
 }
 /* AI4Bharat voices exist for Marathi, Hindi and English; Urdu script and other languages use the phone */
-const ttsLangOf = r => { const L = (r && r.lang || 'hi').split('-')[0]; return L === 'ur' ? 'ur' : L; };
+/* the language is read from the article's own text, not the site's label (many “Urdu” or untagged posts are in Devanagari) */
+function ttsLangOf(r){
+  const t = TTS.blocks.map(el => el.textContent).join(' ').slice(0, 6000);
+  const dev = (t.match(/[\u0900-\u097F]/g) || []).length, ara = (t.match(/[\u0600-\u06FF]/g) || []).length, lat = (t.match(/[A-Za-z]/g) || []).length;
+  if (ara > dev && ara > lat) return 'ur';
+  if (lat > dev * 2) return 'en';
+  if (!dev) return ((r && r.lang) || 'hi').split('-')[0];
+  const w = ' ' + t.replace(/[^\u0900-\u097F]+/g, ' ') + ' ', n = re => (w.match(re) || []).length;
+  const mr = n(/ (आहे|आहेत|आणि|नाही|होते|होता|होती|म्हणून|त्यांनी|आपण|हे|या|झाले|असे) /g) + n(/(च्या|ळ)/g) * 0.3;
+  const hi = n(/ (है|हैं|और|नहीं|था|थी|थे|में|के|की|को|से|ने|यह|वह|भी) /g);
+  return mr > hi ? 'mr' : 'hi';
+}
 async function ttsStart(r){
   const L = TTS.lang;
   if (TTS.eng === 'ai4b'){
