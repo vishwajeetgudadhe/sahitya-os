@@ -5724,13 +5724,25 @@ onmessage = async e => { const m = e.data;
   AI4B.w.onerror = e => { for (const k in AI4B.wait){ AI4B.wait[k][1](new Error(e.message || 'worker')); delete AI4B.wait[k]; } };
   return AI4B.w;
 }
-const ai4bCall = (m, tr) => new Promise((ok, no) => { const id = ++AI4B.n; AI4B.wait[id] = [ok, no]; ai4bWorker().postMessage(Object.assign(m, {id}), tr || []); });
+const ai4bCall = (m, tr) => AI4B.main ? ai4bMain(m) : new Promise((ok, no) => { const id = ++AI4B.n; AI4B.wait[id] = [ok, no]; ai4bWorker().postMessage(Object.assign(m, {id}), tr || []); });
+/* second way: onnxruntime on the page itself, for phones that won't run it in a worker */
+async function ai4bMain(m){
+  if (!window.ort) await new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'ort/ort.wasm.min.js'; sc.onload = ok; sc.onerror = () => no(new Error('ort script')); document.head.appendChild(sc); });
+  const ort = window.ort; ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = new URL('ort/', location.href).href;
+  const feed = (sess, main) => { const f = {}; sess.inputNames.forEach((n, k) => { if (k === 0) f[n] = main; else if (/pace|speed|length/i.test(n)) f[n] = new ort.Tensor('float32', new Float32Array([1]), [1]); else f[n] = new ort.Tensor('int64', new BigInt64Array([0n]), [1]); }); return f; };
+  AI4B.ms = AI4B.ms || {};
+  if (m.t === 'load'){ AI4B.ms[m.lang] = {fp: await ort.InferenceSession.create(m.fp, {executionProviders: ['wasm']}), hg: await ort.InferenceSession.create(m.hg, {executionProviders: ['wasm']})}; return {t: 'ok'}; }
+  const x = AI4B.ms[m.lang], ids = BigInt64Array.from(m.ids, v => BigInt(v));
+  const o1 = await x.fp.run(feed(x.fp, new ort.Tensor('int64', ids, [1, ids.length])));
+  const o2 = await x.hg.run(feed(x.hg, o1[x.fp.outputNames[0]]));
+  return {t: 'pcm', pcm: new Float32Array(o2[x.hg.outputNames[0]].data)};
+}
 const ai4bFiles = L => [`${L}/fastpitch-${L}.int8.onnx`, `${L}/hifigan-${L}.int8.onnx`, `${L}/fastpitch-${L}.tokens.json`];
 async function ai4bHave(L){ try { const c = await caches.open(AI4B.cache); for (const f of ai4bFiles(L)) if (!await c.match(AI4B.base + f)) return false; return true; } catch (e) { return false; } }
 /* one-time download with progress, kept in its own cache (app updates don't remove it) */
 async function ai4bDownload(L){
   const c = await caches.open(AI4B.cache), files = ai4bFiles(L); let got = 0, total = 0;
-  AI4B.dl = {L, pct: 0}; ttsBar();
+  AI4B.dl = {L, pct: 0}; AI4B.stage = 'downloading'; ttsBar();
   for (const f of files){
     if (await c.match(AI4B.base + f)) continue;
     const r = await fetch(AI4B.base + f); if (!r.ok) throw new Error('download ' + r.status);
@@ -5745,11 +5757,23 @@ async function ai4bLoad(L){
   if (AI4B.ready[L]) return AI4B.ready[L];
   return (AI4B.ready[L] = (async () => {
     const c = await caches.open(AI4B.cache), [fp, hg, tk] = ai4bFiles(L);
+    AI4B.stage = 'reading the symbol table';
     const tj = await (await c.match(AI4B.base + tk)).json(), map = new Map(); let max = 1;
     (Array.isArray(tj) ? tj : Object.keys(tj).sort((a, b) => tj[a] - tj[b])).forEach((s, k) => { if (typeof s === 'string' && s && !s.startsWith('<') && !map.has(s)){ map.set(s, k); max = Math.max(max, s.length); } });
+    if (map.size < 20) throw new Error('symbol table looks wrong (' + map.size + ')');
     AI4B.tok[L] = {map, max};
-    const a = await (await c.match(AI4B.base + fp)).arrayBuffer(), b = await (await c.match(AI4B.base + hg)).arrayBuffer();
-    await ai4bCall({t: 'load', lang: L, fp: new Uint8Array(a), hg: new Uint8Array(b)}, [a, b]);
+    AI4B.stage = 'reading the saved voice';
+    const get = async () => [await (await c.match(AI4B.base + fp)).arrayBuffer(), await (await c.match(AI4B.base + hg)).arrayBuffer()];
+    let [a, b] = await get();
+    AI4B.stage = 'starting the voice' + (AI4B.main ? ' (page)' : ' (worker)');
+    try { await ai4bCall({t: 'load', lang: L, fp: new Uint8Array(a), hg: new Uint8Array(b)}, [a, b]); }
+    catch (e) {
+      if (AI4B.main) throw e;
+      AI4B.err1 = String(e && e.message || e); try { AI4B.w && AI4B.w.terminate(); } catch (x) {} AI4B.w = null; AI4B.main = true;
+      [a, b] = await get(); AI4B.stage = 'starting the voice (page)';
+      await ai4bCall({t: 'load', lang: L, fp: new Uint8Array(a), hg: new Uint8Array(b)});
+    }
+    AI4B.stage = 'speaking';
     return true;
   })().catch(e => { AI4B.ready[L] = null; throw e; }));
 }
@@ -5773,7 +5797,8 @@ function ttsMake(k){
   const it = TTS.q[k]; if (!it || it.p) return it && it.p;
   const g = TTS.gen, ids = ttsIds(ttsClean(it.s, TTS.lang), TTS.lang);
   if (!ids.length){ it.p = Promise.resolve(null); return it.p; }
-  it.p = ai4bCall({t: 'say', lang: TTS.lang, ids}).then(m => { if (g !== TTS.gen) return null; it.wav = ttsWav(m.pcm, 22050); return it.wav; });
+  it.p = ai4bCall({t: 'say', lang: TTS.lang, ids}).then(m => {
+    if (m && m.pcm && m.pcm.length) AI4B.okOnce = true; else throw new Error('empty audio'); if (g !== TTS.gen) return null; it.wav = ttsWav(m.pcm, 22050); return it.wav; });
   return it.p;
 }
 function ttsAudio(){
@@ -5789,7 +5814,14 @@ async function ttsPlayNext(){
   if (it.b !== TTS.i){ TTS.i = it.b; ttsMark(); }
   const g = TTS.gen; TTS.busy = !it.wav; ttsBar();
   let wav;
-  try { wav = await ttsMake(TTS.si); } catch (e) { return ttsFail(e); }
+  try { wav = await ttsMake(TTS.si); }
+  catch (e) {
+    if (!AI4B.main && !AI4B.okOnce){   /* the worker loaded but couldn't speak: try once on the page */
+      AI4B.err1 = String(e && e.message || e); try { AI4B.w && AI4B.w.terminate(); } catch (x) {} AI4B.w = null; AI4B.main = true; AI4B.ready = {};
+      try { AI4B.stage = 'restarting on the page'; await ai4bLoad(TTS.lang); TTS.q.forEach(x => { x.p = null; x.wav = null; }); return ttsPlayNext(); } catch (e2) { return ttsFail(e2); }
+    }
+    return ttsFail(e);
+  }
   if (g !== TTS.gen || !TTS.on || TTS.paused) return;
   ttsMake(TTS.si + 1); ttsMake(TTS.si + 2);
   if (!wav){ TTS.si++; return ttsPlayNext(); }
@@ -5801,8 +5833,10 @@ async function ttsPlayNext(){
 }
 function ttsFail(e){
   console.warn('AI4Bharat voice failed', e);
-  toast(tt('AI4Bharat आवाज या फोनवर चालला नाही; फोनच्या आवाजात वाचतो.', 'The AI4Bharat voice did not run on this phone; using the phone’s voice.'));
-  TTS.eng = 'device'; lsSet('so.tts.eng', 'device'); TTS.busy = false; ttsSay();
+  const det = ['AI4Bharat voice', 'lang: ' + TTS.lang, 'stage: ' + (AI4B.stage || '?'), 'error: ' + String(e && e.message || e).slice(0, 400), AI4B.err1 ? 'worker error: ' + AI4B.err1.slice(0, 300) : '', 'memory: ' + (navigator.deviceMemory || '?') + ' GB', 'wasm: ' + (typeof WebAssembly), 'browser: ' + navigator.userAgent].filter(Boolean).join('\n');
+  AI4B.last = det; lsSet('so.tts.err', det);
+  toast(tt('AI4Bharat आवाज चालला नाही; फोनच्या आवाजात वाचतो.', 'The AI4Bharat voice did not run; using the phone’s voice.'), {label: tt('कारण कॉपी करा', 'Copy the reason'), fn: () => { try { navigator.clipboard.writeText(det); toast(tt('कॉपी झालं; मला पाठवा.', 'Copied; send it to me.')); } catch (x) { prompt('', det); } }});
+  TTS.eng = 'device'; AI4B.ready = {}; TTS.busy = false; ttsSay();
 }
 /* the phone's own voice, paragraph by paragraph (fallback) */
 function ttsSayDevice(){
