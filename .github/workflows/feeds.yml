@@ -14,7 +14,7 @@ jobs:
       - run: |
           git config user.name "feeds"
           git config user.email "feeds@users.noreply.github.com"
-          git add radar.json
+          git add radar.json picks.json
           git diff --cached --quiet && exit 0
           git commit -m "New posts from feeds"
           for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 10; done
