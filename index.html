@@ -442,6 +442,7 @@ html.ws-open .wrap{padding-bottom:calc(62vh + 40px)}
 .selbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:44;background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:6px;box-shadow:0 6px 22px rgb(0 0 0/.2);-webkit-user-select:none;user-select:none}
 .selbar .row{flex-wrap:nowrap;gap:4px}
 .ttssheet{border-top:1px solid var(--line,#ddd);margin-top:8px;padding:10px 8px 4px}.ttsbig{display:flex;align-items:center;justify-content:center;gap:18px;margin:6px 0}.ttsbig span{font-size:30px;font-weight:600;min-width:4.2em;text-align:center;font-variant-numeric:tabular-nums}.ttsbig button{min-width:48px;min-height:48px;font-size:24px;border-radius:50%}#ttsRange{width:100%;accent-color:currentColor}.ttspre{flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}.ttspre button{min-width:58px}
+.dyimgs{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;margin:8px 0}.dyimgs img{height:300px;width:auto;border-radius:8px;scroll-snap-align:start;flex:0 0 auto;background:var(--line,#eee)}
 .kwic{margin:2px 0;font-size:14px;line-height:1.45}.kwic mark{background:color-mix(in srgb,#f0b35a 40%,transparent);padding:0 2px;border-radius:3px}.kwic span{color:var(--muted,#666)}.kwic small{color:var(--muted,#888)}
 .cpprev{max-height:260px;overflow:auto;white-space:pre-wrap;font-size:15px;line-height:1.5;border:1px solid var(--line,#ddd);border-radius:10px;padding:8px 10px;background:var(--paper,#fff)}
 .urbar{height:5px;border-radius:3px;background:var(--line,#e5e5e5);overflow:hidden;margin:6px 0 2px}.urbar span{display:block;height:100%;background:currentColor;opacity:.55}
@@ -982,13 +983,13 @@ function route(){
   try { h = decodeURIComponent((location.hash || '').slice(1)); } catch (e) {}
   const m = /^(enc|ent|dos|tr|trail|video|work|vet|ctrail|rd|pp|cp|vo)-([A-Za-z0-9_-]+)$/.exec(h);
   if (m) return {name: m[1], arg: m[2], key: h};
-  const n = ['home', 'archive', 'return', 'discover', 'tube', 'social', 'reading', 'graph', 'trails', 'atlas', 'entities', 'workshop', 'ghazal', 'craft', 'lab', 'words', 'voice', 'dossiers', 'charter', 'data', 'close', 'arts', 'shelf', 'lives', 'mags', 'essays', 'know', 'phil', 'people', 'find', 'copies', 'cpnew', 'unread', 'recall', 'ideas', 'style', 'voices', 'motifs', 'refs', 'authors', 'wjour'].includes(h) ? h : 'discover';
+  const n = ['home', 'archive', 'return', 'discover', 'tube', 'social', 'reading', 'graph', 'trails', 'atlas', 'entities', 'workshop', 'ghazal', 'craft', 'lab', 'words', 'voice', 'dossiers', 'charter', 'data', 'close', 'arts', 'shelf', 'lives', 'mags', 'essays', 'know', 'phil', 'people', 'daily', 'find', 'copies', 'cpnew', 'unread', 'recall', 'ideas', 'style', 'voices', 'motifs', 'refs', 'authors', 'wjour'].includes(h) ? h : 'discover';
   return {name: n === 'data' ? 'charter' : n, arg: n === 'data' ? 'data' : null, key: n};
 }
 /* six rooms, by what you came to do */
 const NAV = [['discover', 'आवक', 'Inbox'], ['close', 'वाचन', 'Read'], ['tube', 'ऐका-पाहा', 'Watch & listen'], ['atlas', 'लेखक', 'Writers'], ['workshop', 'लेखन', 'Write'], ['charter', 'वही', 'Notebook']];
 const SUB = {
-  discover: [['discover', 'स्रोत आणि आवक', 'Sources & inbox'], ['find', 'अर्थशोध', 'Search everything'], ['social', 'समकालीन रडार', 'Contemporary radar']],
+  discover: [['discover', 'स्रोत आणि आवक', 'Sources & inbox'], ['find', 'अर्थशोध', 'Search everything'], ['daily', 'रोजचे दुवे', 'Daily links'], ['social', 'समकालीन रडार', 'Contemporary radar']],
   close: [['close', 'आठवड्याचा कवी', 'Poet of the week'], ['copies', 'जतन प्रती', 'Kept copies'], ['unread', 'अपूर्ण वाचन', 'Unfinished'], ['refs', 'न वाचलेले संदर्भ', 'References to read'], ['voices', 'अनेक आवाज', 'Many voices'], ['shelf', 'माझं कपाट', 'My shelf'], ['reading', 'वाचनयादी', 'Reading list'], ['essays', 'काव्यशास्त्र व समीक्षा', 'Poetics & criticism'], ['know', 'इतिहास व विज्ञान', 'History & science'], ['dossiers', 'मतांतरे', 'Debates']],
   tube: [['tube', 'यूट्यूब विद्यापीठ', 'YouTube University'], ['arts', 'चित्र आणि संगीत', 'Painting & music']],
   atlas: [['people', 'व्यक्ती', 'People'], ['ideas', 'विचारविश्व', 'World of ideas'], ['authors', 'लेखकाच्या शोधात', 'Author search'], ['atlas', 'साहित्य-नकाशा', 'Literary atlas'], ['phil', 'तत्त्वज्ञ', 'Philosophers'], ['lives', 'चरित्रं', 'Lives'], ['trails', 'वाचनमार्ग', 'Reading trails'], ['graph', 'नात्यांचं जाळं', 'Web of links'], ['entities', 'सगळे घटक', 'All entries']],
@@ -3926,7 +3927,7 @@ ACT.craftGo = b => { OPEN['cr:' + b.dataset.k] = true; location.hash = 'craft'; 
 ACT.wordAdd = () => {
   const w = val('wdW').trim(); if (!w) return toast(tt('शब्द लिहा.', 'Write the word.'));
   const ex = all('word').find(x => x.w === w); if (ex) return toast(tt('हा शब्द आधीच आहे.', 'This word is already there.'));
-  const x = blank('word'); Object.assign(x, {w: w.slice(0, 80), lang: val('wdL', detect(w).lang || 'mr'), mean: val('wdM').trim().slice(0, 500), ctx: val('wdC').trim().slice(0, 1000), src: val('wdS').trim().slice(0, 300), box: 1, due: ymd(Date.now() + DAY)});
+  const x = blank('word'); Object.assign(x, {w: w.slice(0, 80), lang: val('wdL', detect(w).lang || 'mr'), lc: true, mean: val('wdM').trim().slice(0, 500), ctx: val('wdC').trim().slice(0, 1000), src: val('wdS').trim().slice(0, 300), box: 1, due: ymd(Date.now() + DAY)});
   save(x); clr('wdW', 'wdM', 'wdC', 'wdS'); S.wfind = null;
   toast(tt('शब्द जपला; उद्या परत भेटेल.', 'Word kept; it returns tomorrow.'));
 };
@@ -5536,7 +5537,7 @@ function wsPaint(){
   ${mach}
   <p class="wlinks">${wsLinks(st.w, L).join(' · ')}</p>
   </div>
-  <div class="wsfoot">${saved ? `<p class="note" style="margin:0">${esc(tt('शब्दसंपदेत आहे.', 'In your vocabulary.'))} <a href="#words" data-a="wsGo">${esc(tt('उघडा', 'Open'))} →</a></p>` : `<div class="row" style="flex-wrap:nowrap"><input id="wsM" value="${esc(st.mean !== undefined ? st.mean : bestGloss(st))}" placeholder="${esc(tt('तुमच्या शब्दांत अर्थ', 'Meaning, in your words'))}" aria-label="${esc(tt('अर्थ', 'Meaning'))}">${btn('wsSave', tt('शब्दसंपदेत ठेवा', 'Keep the word'), 'ink')}</div>${info.label ? `<p class="note small" style="margin:4px 0 0">${esc(tt('वाक्य आणि स्रोतासह: ', 'With the sentence and source: '))}${esc(clip(info.label, 90))}</p>` : ''}`}</div></div>`;
+  <div class="wsfoot">${saved ? `<p class="note" style="margin:0">${esc(tt('शब्दसंपदेत आहे.', 'In your vocabulary.'))} <a href="#words" data-a="wsGo">${esc(tt('उघडा', 'Open'))} →</a></p>` : `<div class="row" style="flex-wrap:nowrap"><input id="wsM" value="${esc(st.mean !== undefined ? st.mean : bestGloss(st))}" placeholder="${esc(tt('तुमच्या शब्दांत अर्थ', 'Meaning, in your words'))}" aria-label="${esc(tt('अर्थ', 'Meaning'))}">${/[\u0900-\u097F]/.test(st.w) && st.L !== 'mr' ? '' : btn('wsSave', tt('शब्दसंपदेत ठेवा', 'Keep the word'), 'ink')}</div>${/[\u0900-\u097F]/.test(st.w) && st.L !== 'mr' ? `<div class="row" style="margin-top:6px">${btn('wsSave', tt('हिंदी शब्द म्हणून ठेवा', 'Keep as Hindi'), 'ink', 'data-l="hi"')}${btn('wsSave', tt('उर्दू शब्द म्हणून ठेवा', 'Keep as Urdu'), 'ink', 'data-l="ur"')}</div>` : ''}${info.label ? `<p class="note small" style="margin:4px 0 0">${esc(tt('वाक्य आणि स्रोतासह: ', 'With the sentence and source: '))}${esc(clip(info.label, 90))}</p>` : ''}`}</div></div>`;
 }
 document.addEventListener('input', e => { if (e.target && e.target.id === 'wsM' && S.ws) S.ws.mean = e.target.value; });
 ACT.wsClose = () => wsClose();
@@ -5559,13 +5560,13 @@ Reply with only JSON: {"lemma": "its dictionary form", "mr": "the meaning in Mar
   finally { S.busy.delete('wsAI'); if (S.ws === st) wsPaint(); }
 };
 function aiErrQuiet(e){ try { if (typeof aiErr === 'function'){ aiErr(e); return true; } } catch (x) {} return false; }
-ACT.wsSave = () => {
-  const st = S.ws; if (!st) return;
+ACT.wsSave = b => {
+  const st = S.ws; if (!st) return; const chosen = b && b.dataset && b.dataset.l;
   if (S.demo) return toast(tt('नमुना वहीत जतन होत नाही.', 'Nothing is saved in the sample notebook.'));
   const ex = all('word').find(x => x.w === st.w); if (ex){ st.saved = ex; wsPaint(); return; }
   const info = srcInfo(st.src), mean = String(($('#wsM') || {}).value || '').trim();
   const x = blank('word');
-  Object.assign(x, {w: st.w.slice(0, 80), lang: st.L === 'en' ? 'en' : st.L, mean: mean.slice(0, 500), ctx: st.ctx.slice(0, 1000), src: info.label.slice(0, 300), url: info.url, box: 1, due: ymd(Date.now() + DAY)});
+  Object.assign(x, {w: st.w.slice(0, 80), lang: chosen || (/[\u0600-\u06FF]/.test(st.w) ? 'ur' : st.L === 'en' ? 'en' : st.L), lc: !!chosen, mean: mean.slice(0, 500), ctx: st.ctx.slice(0, 1000), src: info.label.slice(0, 300), url: info.url, box: 1, due: ymd(Date.now() + DAY)});
   if (st.ai && st.ai.lemma && st.ai.lemma !== st.w) x.note = tt('मूळ रूप: ', 'base form: ') + st.ai.lemma;
   save(x); st.saved = x; wsPaint();
   toast(tt('शब्द जपला, वाक्यासह; उद्या परत भेटेल.', 'Word kept with its sentence; it returns tomorrow.'));
@@ -6076,7 +6077,10 @@ const gdSec = cat => (GD_SECS.find(x => x[1].includes(cat)) || GD_SECS[5])[0];
 /* how an item reads in the Doc */
 const gdDate = s => { try { return new Date(s).toLocaleString('mr-IN', {dateStyle: 'medium', timeStyle: 'short'}); } catch (e) { return String(s || ''); } };
 /* all saved words as one flowing line, oldest first, new ones at the end */
-function gdWords(){ const ws = all('word').filter(w => !w.del).sort((a, b) => String(a.at || '').localeCompare(String(b.at || ''))); return {id: 'so_words', replace: true, sec: 'शब्दसंपदा', title: 'शब्दसंपदा · ' + ws.length, flow: ws.map(w => ({w: w.w, m: w.mean ? clip(w.mean, 60) : ''})), color: '#1f4e79', clean: 'e_w_', keep: []}; }
+/* the list a word belongs to: Urdu script → Urdu, Latin → English, Marathi as saved; Devanagari Hindi/Urdu only once you have chosen */
+function wordLang(w){ const t = String(w.w || ''); if (/[\u0600-\u06FF]/.test(t)) return 'ur'; if (/^[A-Za-z]/.test(t)) return 'en'; if (w.lang === 'mr') return 'mr'; if (w.lc && (w.lang === 'hi' || w.lang === 'ur')) return w.lang; if (/[\u0900-\u097F]/.test(t)) return '?'; return w.lang || '?'; }
+const wordAsk = w => wordLang(w) === '?';
+function gdWords(){ const ws = all('word').filter(w => !w.del).sort((a, b) => String(a.at || '').localeCompare(String(b.at || ''))); return {id: 'so_words', replace: true, sec: 'शब्दसंपदा', title: 'शब्दसंपदा · ' + ws.length, flow: ws.map(w => ({w: w.w, m: w.mean ? clip(w.mean, 60) : '', l: wordLang(w)})), color: '#1f4e79', clean: 'e_w_', keep: []}; }
 /* compact: a heading and one or two short paragraphs; no links */
 function gdItem(it){
   if (!it || it.del) return null;
@@ -6754,6 +6758,52 @@ FIELD_HOOK.push(el => {
   if (el.id === 'igTo') clr('igToK');
 });
 { const ch0 = ROUTES.charter; ROUTES.charter = a => { const parts = ch0(a); parts.splice(1, 0, ['stools', `<div class="card"><b>${esc(tt('अभ्यासाची साधनं', 'Study tools'))}</b><div class="row" style="flex-wrap:wrap;margin-top:6px">${STUDY_TOOLS.map(([k, m, e]) => `<a class="btn ghost" href="#${k}">${esc(tt(m, e))}</a>`).join('')}</div></div>`]); return parts; }; }
+
+{ const w0 = ROUTES.words; ROUTES.words = a => { const parts = w0(a), q = all('word').filter(w => !w.del && wordAsk(w));
+  if (q.length) parts.splice(2, 0, ['wlq', `<div class="card"><b>${esc(tt(`हिंदी की उर्दू? · ${fnum(q.length)}`, `Hindi or Urdu? · ${q.length}`))}</b><p class="note small" style="margin:2px 0 6px">${esc(tt('देवनागरीत लिहिलेला शब्द हिंदी आहे की उर्दू, ते तुम्ही ठरवा; Google Doc मध्ये ते वेगवेगळ्या यादीत जातात. ठरेपर्यंत ते ‘हिंदी की उर्दू?’ यादीत राहतात.', 'You decide whether a word written in Devanagari is Hindi or Urdu; they go to separate lists in the Google Doc. Until then they wait in a “Hindi or Urdu?” list.'))}</p>${q.slice(0, 40).map(w => `<div class="row" style="align-items:center;gap:6px;margin:3px 0"><b class="serif" style="min-width:6em">${esc(w.w)}</b><span class="note small" style="flex:1">${esc(clip(w.mean || '', 40))}</span>${btn('wlSet', 'हिंदी', 'ghost', `data-id="${esc(w.id)}" data-l="hi" style="min-height:32px"`)}${btn('wlSet', 'उर्दू', 'ghost', `data-id="${esc(w.id)}" data-l="ur" style="min-height:32px"`)}</div>`).join('')}</div>`]);
+  return parts; }; }
+ACT.wlSet = b => edit(b.dataset.id, x => { x.lang = b.dataset.l; x.lc = true; });
+
+/* ---- 49d-daily.js ---- */
+/* ================= रोजचे दुवे: daily links (Vishwakosh, Nitch, Poetry Foundation, Metrograph) — links only, never stored ================= */
+const SRC_NEW = [
+  ['pahleebar', 'पहली बार', 'Pahlee Baar', 'https://pahleebar.blogspot.com/', 'hi'], ['ekregh', 'एक रेघ', 'Ek Regh', 'https://ekregh.blogspot.com/', 'mr'],
+  ['aabohawa', 'आबोहवा', 'Aabohawa', 'https://theaabohawa.blogspot.com/', 'hi'], ['kaushiki', 'कौशिकी', 'Kaushiki', 'https://kaushikinew.blogspot.com/', 'hi'],
+  ['kinkarlok', 'किंकरलोक', 'Kinkarlok', 'https://kinkarlok.blogspot.com/', 'hi'], ['meraranng', 'मेरा रंग', 'Mera Rang', 'https://meraranng.com/', 'hi'],
+  ['indrdhanush', 'इंद्रधनुष', 'Indradhanush', 'https://indrdhanush.in/', 'hi'], ['anunad', 'अनुनाद', 'Anunad', 'https://anunad.com/', 'hi'],
+  ['hakara', 'हाकारा', 'Hakara', 'https://hakara.in/', 'mr'], ['nayidhara', 'नई धारा', 'Nayi Dhara', 'https://nayidhara.in/', 'hi'],
+  ['parisreview', 'द पॅरिस रिव्ह्यू', 'The Paris Review', 'https://www.theparisreview.org/', 'en'], ['bombaylitmag', 'बॉम्बे लिटररी मॅगझिन', 'Bombay Literary Magazine', 'https://bombaylitmag.com/', 'en'],
+  ['kavitakosh', 'कविता कोश', 'Kavita Kosh', 'https://kavitakosh.org/', 'hi'], ['gadyakosh', 'गद्य कोश', 'Gadya Kosh', 'https://gadyakosh.org/', 'hi'], ['hindisamay', 'हिंदी समय', 'Hindi Samay', 'https://hindisamay.com/', 'hi']
+].map(([id, name, en, url, lang]) => ({id, name, en, url, lang, kind: 'webmag', what: ['', '']}));
+{ const sl0 = srcList; srcList = function(){ const out = sl0(); for (const s of SRC_NEW) if (!out.some(x => x.id === s.id)) out.push(s); return out; }; }
+for (const h of ['meraranng.com', 'indrdhanush.in', 'anunad.com', 'hakara.in', 'nayidhara.in', 'bombaylitmag.com', 'metrograph.com', 'www.theparisreview.org']) WP_HOSTS.add(h);
+
+const PK = {data: null, at: 0, busy: false};
+function picksLoad(force){
+  if (PK.busy || (!force && PK.data && Date.now() - PK.at < 3600e3)) return;
+  PK.busy = true;
+  fetch('picks.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { PK.data = j || {}; PK.at = Date.now(); }).catch(() => { PK.data = PK.data || {}; }).finally(() => { PK.busy = false; if (route().name === 'daily') paint(); });
+}
+const pkA = (u, t, cls) => safeUrl(u) ? `<a class="${cls || 'lcard'}" href="${esc(u)}" target="_blank" rel="noopener">${t} ↗</a>` : '';
+ROUTES.daily = () => {
+  picksLoad();
+  const P = PK.data;
+  if (!P) return [['sub', subnav('discover', 'daily')], ['dyh', `<h1>${esc(tt('रोजचे दुवे', 'Daily links'))}</h1><p class="note">${esc(tt('आणत आहे…', 'Loading…'))}</p>`]];
+  const vk = P.vishwakosh, ni = P.nitch || {}, nt = ni.today, po = P.poetry, me = P.metrograph;
+  const names = Object.entries(ni.notes || {}).map(([id, n]) => ({id, n})).sort((a, b) => a.n.localeCompare(b.n)), q = nkey(val('dyQ', ''));
+  const have = new Set(all('person').map(p => nkey(p.name)));
+  return [['sub', subnav('discover', 'daily')],
+    ['dyh', `<h1>${esc(tt('रोजचे दुवे', 'Daily links'))}</h1><p class="note">${esc(tt('रोज बदलणारे काही दुवे: फक्त वाचण्यासाठी, कुठेही साठवले जात नाहीत. एखादं आवडलं तर ‘प्रत जतन’ किंवा वही वापरा.', 'A few links that change every day: for reading only, nothing is stored. If one stays with you, use Keep a copy or the notebook.'))}</p>`],
+    ['dyvk', `<h2 class="sec">${esc(tt('मराठी विश्वकोश · आजच्या ५ नोंदी', 'Marathi Vishwakosh · 5 entries today'))}</h2>${vk && vk.links && vk.links.length ? vk.links.map(l => pkA(l.url, `<b class="serif lct">${esc(l.title)}</b>`)).join('') : `<p class="note">${esc(tt('आजचे दुवे अजून आले नाहीत (GitHub वरचं ‘Check feeds’ चाललं की येतील).', 'Today’s links have not arrived yet (they come when ‘Check feeds’ runs on GitHub).'))}</p>`}`],
+    ['dyni', `<h2 class="sec">${esc(tt('Nitch · आजची व्यक्ती', 'Nitch · person of the day'))}</h2>${nt ? `<div class="card"><div class="sp"><b class="serif" style="font-size:20px">${esc(nt.name)}</b>${have.has(nkey(nt.name)) ? stamp(tt('व्यक्तींत आहे', 'in People')) : btn('dyPerson', tt('व्यक्तींत जोडा', 'Add to People'), 'ghost', `data-n="${esc(nt.name)}"`)}</div>
+      <div class="dyimgs">${(nt.imgs || []).filter(safeUrl).map((u, k) => `<img src="${esc(u)}" alt="${esc(nt.name)} ${k + 1}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`).join('')}</div>${pkA(nt.url, esc(tt('Nitch वर पाहा', 'See on Nitch')), 'note small')}</div>` : `<p class="note">${esc(tt('अजून आलं नाही.', 'Not here yet.'))}</p>`}
+      ${names.length ? `<details class="card"><summary><b>${esc(tt(`Nitch वरची नावं · ${fnum(names.length)}`, `Names on Nitch · ${names.length}`))}</b></summary>${inp('dyQ', tt('नाव शोधा', 'Find a name'), '', 'type="search" style="max-width:260px"')}</details>` : ''}`],
+    ['dynl', names.length && q ? `<div class="aulist">${names.filter(x => nkey(x.n).includes(q)).slice(0, 80).map(x => `<span class="row" style="gap:2px;align-items:center">${pkA('https://www.nitch.com/notes/' + x.id, esc(x.n), 'btn ghost')}${have.has(nkey(x.n)) ? '' : btn('dyPerson', '+', 'lnk', `data-n="${esc(x.n)}" aria-label="${esc(tt('व्यक्तींत जोडा', 'Add to People'))}"`)}</span>`).join('')}</div>` : ''],
+    ['dyen', `<h2 class="sec">English</h2><p class="note small">${esc(tt('Poetry Foundation · आजची कविता', 'Poetry Foundation · poem of the day'))}</p>${po && po.url ? pkA(po.url, `<b class="serif lct">${esc(po.title)}</b>${po.poet ? `<p class="note small" style="margin:2px 0">${esc(po.poet)}</p>` : ''}`) : `<p class="note">${esc(tt('अजून आली नाही.', 'Not here yet.'))}</p>`}
+      <p class="note small" style="margin-top:12px">${esc(tt('Metrograph Journal · या महिन्याचा लेख', 'Metrograph Journal · this month'))}</p>${me && me.url ? pkA(me.url, `<b class="serif lct">${esc(me.title)}</b>`) : `<p class="note">${esc(tt('अजून आला नाही.', 'Not here yet.'))}</p>`}`]];
+};
+ACT.dyPerson = b => ppAdd(b.dataset.n, 'Nitch');
+FIELD_HOOK.push(el => { if (el.id === 'dyQ') paint(); });
 
 /* ---- 50-io.js ---- */
 /* ================= export and import ================= */
