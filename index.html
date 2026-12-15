@@ -386,6 +386,11 @@ mark{background:color-mix(in srgb,#ffd54a 55%,transparent);color:inherit;border-
 .vbody{padding:8px 10px 6px;display:flex;flex-direction:column;gap:3px;flex:1}
 .vt{font:500 16px/1.35 var(--sans);color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .vbody .ract{margin-top:auto}
+.vt{-webkit-line-clamp:unset;display:block}
+.trows{margin:6px 0 18px}.trow{margin:0 0 16px}.trowh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 6px}.trowh b{font:500 17px/1.3 var(--sans)}.trowh .rk{font-size:12px;color:var(--muted)}
+.trowx{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scrollbar-width:thin}.trowx .vcard{flex:0 0 78%;max-width:300px;scroll-snap-align:start;flex-direction:column!important}
+.trowx .vthumb{width:100%!important;aspect-ratio:16/9!important;min-height:0!important}.trowx .vt{font-size:15px}
+.tdayh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:4px 0 10px}.tdayh h2{margin:0}
 .subgrp>summary b+.note{margin-left:8px}
 @media (max-width:640px){.vgrid{grid-template-columns:minmax(0,1fr);gap:10px}.vcard{flex-direction:row}.vthumb{width:132px;flex:none;aspect-ratio:auto;min-height:74px}.vthumb img{height:100%}.vbody{padding:6px 10px}.vt{font-size:15px;-webkit-line-clamp:2}.vbody .ract .btn,.vbody .ract button{min-height:34px;padding:0 8px;font-size:14px}
 .chips.rowx{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-2px;margin-right:-2px;padding:0 2px 2px}.chips.rowx::-webkit-scrollbar{display:none}.chips.rowx .cat{flex:none}}
@@ -478,7 +483,7 @@ html.ws-open .wrap{padding-bottom:calc(62vh + 40px)}
 .psgh{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}.psgk{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#7a5a24;font-weight:600}
 .psg .lgb{position:static;background:#1f4e79;color:#fff;padding:2px 7px;border-radius:6px;font-size:11px}
 .psgq{margin:0;padding:0 0 0 2px;font:400 19px/1.62 var(--serif);color:#2a2116;max-height:15em;overflow:auto;-webkit-mask-image:linear-gradient(180deg,#000 85%,transparent);mask-image:linear-gradient(180deg,#000 85%,transparent)}.psgq p{margin:0 0 .7em}.psgq p:first-child::first-letter{font-size:2.6em;float:left;line-height:.9;padding:4px 6px 0 0;color:#7a5a24}
-.psgc{margin:6px 0 10px;font-size:14px;color:#6b5a40}.psgb{flex-wrap:wrap;gap:8px}
+.psgtip{margin:4px 0 0;color:#7a5a24}.psgc{margin:6px 0 10px;font-size:14px;color:#6b5a40}.psgb{flex-wrap:wrap;gap:8px}
 .psgprev{margin-top:10px;border-top:1px dashed #e0cfae;padding-top:8px}.psgprev summary{cursor:pointer;font-size:14px;color:#7a5a24}
 .psgl{display:block;padding:8px 0;border-bottom:1px solid #eee1c7;color:inherit;text-decoration:none;font-size:14px}.psgl span{display:block;color:#6b5a40;font:400 14.5px/1.45 var(--serif);margin-top:2px}
 .thead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:0 0 6px}.thead h2{margin:0}
@@ -509,6 +514,7 @@ html.ws-open .wrap{padding-bottom:calc(62vh + 40px)}
 .cin{padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right))}
 .wrap{padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right));padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 #toast{bottom:calc(18px + env(safe-area-inset-bottom))}
+@media (max-width:640px){.vcard{flex-direction:column}.vthumb{width:100%;aspect-ratio:16/9;min-height:0}.vt{-webkit-line-clamp:unset;display:block;font-size:15.5px}}
 </style>
 <header class="cover">
  <div class="cin">
@@ -2480,6 +2486,37 @@ ygOf = r => { if (!/^yt-/.test(r.source || '')) return 'other'; const a = YCH[r.
     const low = all.filter(r => YLOW.has(r.author)), main = all.filter(r => !YLOW.has(r.author));
     S.yfm2 = main.concat(low); S.yfv2 = S.ver; return S.yfm2;
   };
+}
+/* ---- today's videos: every day a fresh set per category, more from the categories ranked higher.
+   Ranks 1–5 get 10 each, 6–10 get 8, 11–15 get 6, 16–20 get 4. Recent first, at most two per channel,
+   the clip channels only when nothing else is left; the same set all day, a new one tomorrow. ---- */
+const YDAYN = i => i < 5 ? 10 : i < 10 ? 8 : i < 15 ? 6 : 4;
+function ytDaily(){
+  const day = ymd(new Date()), key = day + ':' + (S.ydRoll || 0) + ':' + ytFeed().length;
+  if (S.yd && S.ydk === key) return S.yd;
+  const rnd = seeded('yd:' + day + ':' + (S.ydRoll || 0)), cut = ymd(new Date(Date.now() - 120 * 864e5));
+  const pool = ytFeed().filter(r => ['new', 'archive'].includes(r.status || 'new'));
+  const out = YCAT.map((c, i) => {
+    const mine = pool.filter(r => ygOf(r) === c[0]);
+    const score = r => (r.date >= cut ? 2 : 0) + rnd() * 1.6 + (YLOW.has(r.author) ? -5 : 0);
+    const ranked = mine.map(r => [score(r), r]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+    const per = {}, pick = [];
+    for (const r of ranked){ if (pick.length >= YDAYN(i)) break; if ((per[r.author] || 0) >= 2) continue; per[r.author] = (per[r.author] || 0) + 1; pick.push(r); }
+    for (const r of ranked){ if (pick.length >= YDAYN(i)) break; if (!pick.includes(r)) pick.push(r); }
+    return [c, i, pick];
+  }).filter(x => x[2].length);
+  S.yd = out; S.ydk = key; return out;
+}
+function ytDailyHTML(){
+  if (!ytFeed().length || String(val('yfQ', '')).trim()) return '';
+  const rows = ytDaily(), n = rows.reduce((a, x) => a + x[2].length, 0);
+  return `<section class="trows"><div class="tdayh"><div><h2>${esc(tt('आजचे व्हिडिओ', 'Today’s videos'))}</h2><p class="note small" style="margin:2px 0 0">${esc(tt(`${fnum(n)} व्हिडिओ, तुमच्या क्रमानुसार: वरच्या गटांतून जास्त. बाजूला सरकवा.`, `${n} videos in your order, more from the top categories. Swipe sideways.`))}</p></div>${btn('ydRoll', tt('↻ दुसरे', '↻ Others'), 'ghost')}</div>
+  ${rows.map(([c, i, pick]) => `<div class="trow"><div class="trowh"><b>${esc(tt(c[1], c[2]))}</b><span class="rk">${fnum(i + 1)} · ${fnum(pick.length)}</span></div><div class="trowx">${pick.map(r => yfCard(r, '')).join('')}</div></div>`).join('')}
+  <h2 style="margin:22px 0 6px">${esc(tt('सगळे व्हिडिओ', 'All videos'))}</h2></section>`;
+}
+{
+  const rt0 = ROUTES.tube;
+  ROUTES.tube = (...a) => { const out = rt0(...a), i = out.findIndex(x => x[0] === 'tfeed'); if (i >= 0) out.splice(i, 0, ['tday', ytDailyHTML()]); return out; };
 }
 
 /* ---- 35-atlas.js ---- */
@@ -5422,7 +5459,7 @@ function pasteSet(id, t){
   lsSet(PASTE_K, js);
 }
 const pasteHtml = t => String(t).replace(/\r/g, '').split(/\n\s*\n+/).map(b => b.trim()).filter(Boolean).map(b => '<p>' + b.split('\n').map(esc).join('<br>') + '</p>').join('');
-const rdItem = id => radarMap().get(id) || S.rdx[id] || null;
+const rdItem = id => { const r = radarMap().get(id), x = S.rdx[id]; return r ? (x && x.html && !r.html ? Object.assign({}, r, {html: x.html}) : r) : (x || null); };   /* the daily poem's own text wins even when the same link is also in the inbox */
 async function getJSON(u, ms){
   const c = new AbortController(), t = setTimeout(() => c.abort(), ms || 15000);
   try {
@@ -7301,7 +7338,7 @@ const pkA = (u, t, cls) => safeUrl(u) ? `<a class="${cls || 'lcard'}" href="${es
 function dyRead(x, src, lang, extra){
   const u = safeUrl(x.url); if (!u) return '';
   const id = 'z' + hashId(u), inbox = radarMap().get(id);
-  if (!inbox && !S.rdx[id]) S.rdx[id] = Object.assign({id, url: u, title: x.title || u, author: x.poet || '', source: src, skind: 'other', lang, date: x.date || '', desc: '', people: [], status: 'new', tmp: 1}, x.html ? {html: x.html} : {});
+  if ((!inbox || x.html) && !S.rdx[id]) S.rdx[id] = Object.assign({id, url: u, title: x.title || u, author: x.poet || '', source: src, skind: 'other', lang, date: x.date || '', desc: '', people: [], status: 'new', tmp: 1}, x.html ? {html: x.html} : {});
   return `<a class="lcard" href="#rd-${esc(inbox ? inbox.id : id)}"><b class="serif lct">${esc(x.title || u)}</b>${extra || ''}</a>`;
 }
 /* if GitHub could not reach the Vishwakosh, the phone fetches a day's pool itself */
@@ -7388,9 +7425,10 @@ function psgCard(){
   const prev = [1, 2, 3, 4, 5, 6].map(k => { const d = new Date(Date.now() - k * 864e5), q = PSG.data.list[psgIndex(ymd(d), k)]; return {q, id: psgItem(q)}; });
   return `<section class="psg" aria-label="${esc(tt('आजचा उतारा', 'Passage of the day'))}">
     <div class="psgh"><span class="psgk">${esc(tt('आजचा उतारा', 'Passage of the day'))}</span><span class="lgb">EN</span></div>
-    <blockquote class="psgq" lang="en">${psgHTML(p)}</blockquote>
+    <blockquote class="psgq" lang="en" data-tap="psg" data-src="${esc(id)}">${psgHTML(p)}</blockquote>
     <p class="psgc">— ${psgCite(p)}</p>
-    <div class="row psgb"><a class="btn" href="#rd-${esc(id)}">${esc(tt('वाचा · शब्द पाहा', 'Read · look up words'))}</a>${btn('psgRoll', tt('↻ दुसरा', '↻ Another'), 'ghost')}<a class="btn ghost" href="${esc(safeUrl(p.u))}" target="_blank" rel="noopener">${esc(tt('पूर्ण प्रकरण', 'Whole chapter'))} ↗</a></div>
+    <p class="note small psgtip">${esc(tt('कोणत्याही शब्दावर टॅप करा: अर्थ उघडतो, शब्द जतन करता येतो.', 'Tap any word for its meaning; you can save it.'))}</p>
+    <div class="row psgb">${btn('psgKeep', tt('उतारा वहीत ठेवा', 'Keep the passage'), 'ink', `data-id="${esc(id)}"`)}<a class="btn ghost" href="#rd-${esc(id)}">${esc(tt('वाचकात उघडा', 'Open in reader'))}</a>${btn('psgRoll', tt('↻ दुसरा', '↻ Another'), 'ghost')}<a class="btn ghost" href="${esc(safeUrl(p.u))}" target="_blank" rel="noopener">${esc(tt('पूर्ण प्रकरण', 'Whole chapter'))} ↗</a></div>
     <details class="psgprev"><summary>${esc(tt('मागच्या दिवसांचे उतारे', 'Earlier days'))}</summary>${prev.map(({q, id}) => `<a class="psgl" href="#rd-${esc(id)}"><b>${esc(q.a)}</b> · <i>${esc(q.t)}</i><span>${esc(clip(q.p.replace(/\s+/g, ' '), 110))}</span></a>`).join('')}</details>
   </section>`;
 }
@@ -7399,6 +7437,8 @@ ACT.psgRoll = () => { const day = ymd(new Date()), r = psgGet('so.psgRoll', {});
   const tp0 = todayPage;
   todayPage = function(){ return tp0().replace('<section class="tpage">', '<section class="tpage">' + psgCard()); };
 }
+ACT.psgKeep = b => { const r = S.rdx[b.dataset.id]; if (!r) return; const p = PSG.data.list.find(x => psgItem(x) === r.id); S.sel = {text: p ? p.p.replace(/\n+/g, '\n') : '', lang: 'en', src: r.id, reader: true}; ACT.selKeep(); };
+ACT.ydRoll = () => { S.ydRoll = (S.ydRoll || 0) + 1; paint(); };
 
 /* ---- 50-io.js ---- */
 /* ================= export and import ================= */
