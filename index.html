@@ -5186,6 +5186,98 @@ function pwaBoot(){
 }
 if (PWA){ const base = ROUTES.charter; ROUTES.charter = () => { const r = base(); r.push(['dev', pwaHTML()]); return r; }; }
 
+/* ---- 47b-phonefeed.js ---- */
+/* ================= new posts, fetched by the phone itself =================
+   Some sites now refuse GitHub's computers (“Network is unreachable”, 403), but they still answer an ordinary phone.
+   So, every few hours while the app is open, the phone asks each WordPress site, Blogspot blog and Kavita Kosh for its
+   newest posts and puts the ones it has not seen into the inbox. Nothing already in the inbox is touched. */
+const PF_K = 'so.pf', PF_EVERY = 3 * 3600e3;
+const PF = {busy: false, last: null};
+function pfState(){ try { return JSON.parse(lsGet(PF_K) || '{}') || {}; } catch (e) { return {}; } }
+function pfSave(st){ lsSet(PF_K, JSON.stringify(st)); }
+const pfText = s => unent(String(s || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+async function pfWP(src){
+  const o = new URL(src.url).origin;
+  const j = await getJSON(o + '/wp-json/wp/v2/posts?per_page=20&_fields=link,title,date,excerpt', 15000);
+  return (Array.isArray(j) ? j : []).filter(p => p && safeUrl(p.link)).map(p => ({url: p.link, title: pfText(p.title && p.title.rendered), date: String(p.date || '').slice(0, 10), desc: pfText(p.excerpt && p.excerpt.rendered).slice(0, 400), author: ''}));
+}
+async function pfBlogger(src){
+  const o = new URL(src.url).origin, u = o + '/feeds/posts/default?alt=json&max-results=25';
+  let j; try { j = await getJSON(u, 15000); } catch (e) { if (e.code === 'offline') throw e; j = await jsonp(u.replace('alt=json', 'alt=json-in-script')); }
+  return ((j && j.feed && j.feed.entry) || []).map(e => ({url: ((e.link || []).find(l => l.rel === 'alternate') || {}).href || '', title: (e.title || {}).$t || '', date: String((e.published || {}).$t || '').slice(0, 10), desc: pfText((e.summary || e.content || {}).$t).slice(0, 400), author: ''})).map(x => Object.assign(x, {url: String(x.url).replace(/^http:/, 'https:')})).filter(x => safeUrl(x.url));
+}
+/* Kavita Kosh: newly made poem pages, and a few poems of the next few poets in its poets' category */
+async function pfWiki(src, base, st){
+  const api = base + 'api.php?format=json&formatversion=2&origin=*&';
+  const out = [], toUrl = t => base + encodeURIComponent(t.replace(/ /g, '_')).replace(/%2F/g, '/').replace(/%3A/g, ':').replace(/%2C/g, ',').replace(/\*/g, '%2A');   /* written exactly as GitHub's run writes it, so a poem is never in twice */
+  const poem = (t, date) => { const [title, poet] = t.split(' / '); return {url: toUrl(t), title: (title || t).trim(), author: (poet || '').trim(), date: date || '', desc: ''}; };
+  try {
+    const j = await getJSON(api + 'action=query&list=recentchanges&rctype=new&rcnamespace=0&rclimit=60&rcprop=title|timestamp', 15000);
+    for (const x of (j.query && j.query.recentchanges) || []) if (x.title.includes(' / ')) out.push(poem(x.title, String(x.timestamp || '').slice(0, 10)));
+  } catch (e) { if (e.code === 'offline') throw e; }
+  const w = st.wiki = st.wiki || {}, k = w[src.id] = w[src.id] || {};
+  try {
+    const j = await getJSON(api + 'action=query&list=categorymembers&cmtitle=' + encodeURIComponent('श्रेणी:रचनाकार') + '&cmlimit=4&cmnamespace=0' + (k.cont ? '&cmcontinue=' + encodeURIComponent(k.cont) : ''), 15000);
+    k.cont = (j.continue && j.continue.cmcontinue) || '';
+    for (const p of (j.query && j.query.categorymembers) || []){
+      k.last = p.title;
+      try {
+        const lj = await getJSON(api + 'action=parse&prop=links&page=' + encodeURIComponent(p.title), 15000);
+        const ts = ((lj.parse && lj.parse.links) || []).map(l => l.title).filter(t => t && t.endsWith(' / ' + p.title));
+        let n = 0; for (const t of ts){ const r = poem(t); if (radarMap().has('z' + hashId(r.url))) continue; out.push(r); if (++n >= 3) break; }
+      } catch (e) {}
+    }
+  } catch (e) { if (e.code === 'offline') throw e; }
+  return out;
+}
+async function phoneFeeds(force){
+  if (PF.busy || S.mode !== 'local' || S.demo || navigator.onLine === false) return;
+  const st = pfState(); if (!force && st.at && Date.now() - Date.parse(st.at) < PF_EVERY) return;
+  PF.busy = true; if (force) paint();
+  /* the same sites GitHub reads for the inbox (not the reference sites like the Vishwakosh, nor Bombay Lit Mag's 15-day turn), and sites you added */
+  const PF_IDS = new Set('rekhta samalochan sadaneera awrhindi nayapath vagartha naandipath sammukh sadhana pahleebar ekregh aabohawa kaushiki kinkarlok meraranng indrdhanush anunad hakara nayidhara parisreview kavitakosh gadyakosh'.split(' '));
+  const srcs = srcList().filter(x => !x.off && safeUrl(x.url) && (PF_IDS.has(x.id) || x.by === 'you'));
+  const map = radarMap(), got = [], ok = [], bad = [];
+  const jobs = srcs.map(src => async () => {
+    let posts = null;
+    try {
+      if (src.id === 'kavitakosh' || src.id === 'gadyakosh')
+        posts = await pfWiki(src, src.id === 'gadyakosh' ? 'https://gadyakosh.org/gk/' : 'https://kavitakosh.org/kk/', st);
+      else if (isBlogger(src.url)) posts = await pfBlogger(src);
+      else if (rdHost(src.url)) posts = await pfWP(src);
+      else return;
+    } catch (e) { bad.push(src.id); return; }
+    ok.push(src.id);
+    for (const p of posts || []){
+      if (!p.title || !safeUrl(p.url)) continue;
+      const id = 'z' + hashId(p.url);
+      if (map.has(id) || map.has('z' + hashId(p.url.replace(/^https:/, 'http:'))) || got.some(x => x.id === id)) continue;
+      got.push({id, url: p.url, title: p.title.slice(0, 300), author: (p.author || '').slice(0, 200), source: src.id, skind: src.id === 'kavitakosh' ? 'poem' : 'other', lang: src.lang || 'hi', date: p.date || '', desc: p.desc || '', people: [], found: nowISO(), by: 'phone'});
+    }
+  });
+  /* four sites at a time */
+  const run = async () => { while (jobs.length){ const f = jobs.shift(); await f(); } };
+  await Promise.all([run(), run(), run(), run()]);
+  if (got.length) saveMeta(m => { m.radarArc = Object.assign({}, m.radarArc); for (const r of got) if (!m.radarArc[r.id]) m.radarArc[r.id] = r; });
+  st.at = nowISO(); st.n = got.length; st.ok = ok.length; st.bad = bad; pfSave(st);
+  PF.busy = false; S.ver++; paint();
+  if (got.length) toast(tt(`फोनवरून ${fnum(got.length)} नवे लेख आवकेत आले.`, `${got.length} new posts came into the inbox from the phone.`));
+  else if (force) toast(tt('नवे लेख नाहीत.', 'No new posts.'));
+}
+ACT.pfNow = () => phoneFeeds(true);
+ready.then(() => setTimeout(() => phoneFeeds(false), 8000));
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(() => phoneFeeds(false), 3000); });
+/* one line at the top of the inbox */
+{
+  const d0 = ROUTES.discover;
+  ROUTES.discover = (...a) => {
+    const out = d0(...a), st = pfState();
+    const line = `<p class="note small" style="margin:-4px 0 12px">${PF.busy ? esc(tt('फोनवरून नवे लेख पाहतोय…', 'Looking for new posts from the phone…')) : st.at ? esc(tt(`फोनवरून शेवटचं पाहिलं: ${fdate(new Date(st.at))}${st.n ? ` · ${fnum(st.n)} नवे` : ''}${(st.bad || []).length ? ` · ${fnum(st.bad.length)} स्थळं उत्तरली नाहीत` : ''}`, `Last looked from the phone: ${fdate(new Date(st.at))}${st.n ? ` · ${st.n} new` : ''}${(st.bad || []).length ? ` · ${st.bad.length} sites did not answer` : ''}`)) : esc(tt('काही संकेतस्थळं GitHub ला अडवतात; फोन स्वतः तपासतो.', 'Some sites block GitHub; the phone checks them itself.'))} ${PF.busy ? '' : btn('pfNow', tt('आत्ता तपासा', 'Check now'), 'lnk')}</p>`;
+    const i = out.findIndex(x => x[0] === 'dh'); if (i >= 0) out.splice(i + 1, 0, ['pfl', line]);
+    return out;
+  };
+}
+
 /* ---- 48-reader.js ---- */
 /* ================= the reader: posts open inside the app, and any word answers a tap =================
    Posts come from the sources' own WordPress sites (their REST API allows reading from other pages).
@@ -7049,12 +7141,26 @@ function dyRead(x, src, lang, extra){
   if (!inbox && !S.rdx[id]) S.rdx[id] = Object.assign({id, url: u, title: x.title || u, author: x.poet || '', source: src, skind: 'other', lang, date: x.date || '', desc: '', people: [], status: 'new', tmp: 1}, x.html ? {html: x.html} : {});
   return `<a class="lcard" href="#rd-${esc(inbox ? inbox.id : id)}"><b class="serif lct">${esc(x.title || u)}</b>${extra || ''}</a>`;
 }
+/* if GitHub could not reach the Vishwakosh, the phone fetches a day's pool itself */
+const VKP = {busy: false};
+async function vkPhone(day){
+  if (VKP.busy) return; VKP.busy = true;
+  try {
+    const o = 'https://marathivishwakosh.org/wp-json/wp/v2/posts?per_page=5&_fields=link,title', r = await fetch(o, {credentials: 'omit', referrerPolicy: 'no-referrer'});
+    const tot = +r.headers.get('X-WP-TotalPages') || 1, pool = [], rnd = seeded('vk:' + day);
+    const pages = [...new Set(Array.from({length: 6}, () => 1 + Math.floor(rnd() * tot)))];
+    for (const pg of pages){ try { const j = await getJSON(o + '&page=' + pg, 15000); for (const x of j || []) if (safeUrl(x.link)) pool.push({url: x.link, title: pfText(x.title && x.title.rendered)}); } catch (e) {} }
+    if (pool.length) { lsSet('so.vk', JSON.stringify({day, pool})); paint(); }
+  } catch (e) {}
+  VKP.busy = false;
+}
 ROUTES.daily = () => {
   picksLoad();
   const P = PK.data;
   if (!P) return [['sub', subnav('discover', 'daily')], ['dyh', `<h1>${esc(tt('रोजचे दुवे', 'Daily links'))}</h1><p class="note">${esc(tt('आणत आहे…', 'Loading…'))}</p>`]];
   const day = ymd(Date.now()), rnd = seeded('daily:' + day);
-  const vk = P.vishwakosh || {}, vpool = (vk.pool || vk.links || []).filter(x => safeUrl(x.url));
+  const vk = P.vishwakosh || {}; let vpool = (vk.pool || vk.links || []).filter(x => safeUrl(x.url) && !/maharashtra\.gov\.in|marathi\.gov\.in/.test(x.url));
+  if (!vpool.length){ let lp = null; try { lp = JSON.parse(lsGet('so.vk') || 'null'); } catch (e) {} if (lp && lp.day === day) vpool = lp.pool || []; else setTimeout(() => vkPhone(day), 0); }
   const vtoday = []; { const a = vpool.slice(); while (a.length && vtoday.length < 5) vtoday.push(a.splice(Math.floor(rnd() * a.length), 1)[0]); }
   const ni = P.nitch || {}, ids = Object.keys(ni.notes || {}).sort();
   const nid = ids.length ? ids[Math.floor(seeded('nitch:' + day)() * ids.length)] : '';

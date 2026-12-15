@@ -27,6 +27,9 @@ EVERY = {'bombaylitmag': 15}   # sites read only every N days
 SITES += [('bombaylitmag', 'en', ['https://bombaylitmag.com/feed/?post_type=contribution', 'https://bombaylitmag.com/feed/'])]
 CAP = {'parisreview': 30}   # pages to walk back (about 10 posts each)
 BIG = {'kavitakosh', 'gadyakosh', 'hindisamay'}   # huge archives: never walk back through every page
+import socket
+_gai = socket.getaddrinfo
+socket.getaddrinfo = lambda *a, **k: [x for x in _gai(*a, **k) if x[0] == socket.AF_INET] or _gai(*a, **k)
 def fid(url):  # same id the app makes from a link
     x = 0x811c9dc5
     for ch in url: x = ((x ^ ord(ch)) * 0x01000193) & 0xffffffff
@@ -60,14 +63,15 @@ def parse(raw):
     return out
 PAGES = [  # sites without a feed: read the listing page itself (source id, language, page, link pattern)
  ('hindwi', 'hi', 'https://www.hindwi.org/bela', r'(?:https://www\.hindwi\.org)?/bela/[A-Za-z0-9%-]+'),
- ('hindisamay', 'hi', 'https://hindisamay.com/content.aspx?id=3', r'(?:https://(?:www\.)?hindisamay\.com)?/content/[0-9]+/[0-9]+/[^"\'\s<>]+'),
+ ('hindisamay', 'hi', 'https://hindisamay.com/content.aspx?id=3', r'(?:(?:https:)?//(?:www\.)?hindisamay\.com)?/(?:content/[0-9]+/[0-9]+/[^"\'\s<>]+|contentdetail\.aspx\?id=[0-9]+[^"\'\s<>]*)'),
  ('bombaylitmag', 'en', 'https://bombaylitmag.com/', r'https://bombaylitmag\.com/contribution/[A-Za-z0-9%_-]+/?'),
 ]
 def page_posts(u, pat):
     h = fetch(u).decode('utf-8', 'replace'); out = {}
     base = re.match(r'https://[^/]+', u).group(0)
     for m in re.finditer(r'<a[^>]+href=["\'](' + pat + r')["\'][^>]*>(.*?)</a>', h, re.S):
-        k = m.group(1) if m.group(1).startswith('https://') else base + m.group(1)
+        k = m.group(1) if m.group(1).startswith('https://') else 'https:' + m.group(1) if m.group(1).startswith('//') else base + m.group(1)
+        k = html.unescape(k)
         t = text(m.group(2))
         if len(t) > 3 and not out.get(k): out[k] = t
     if not out: print(u, 'page sample:', len(h), 'chars;', re.findall(r'href=["\'][^"\']{8,90}', h)[:8])
