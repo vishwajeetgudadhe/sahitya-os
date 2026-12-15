@@ -22,11 +22,19 @@ SITES = [  # (source id, language, feed addresses to try in order)
  ('hakara', 'mr', ['https://hakara.in/feed/', 'https://hakara.in/?feed=rss2']),
  ('nayidhara', 'hi', ['https://nayidhara.in/feed/', 'https://nayidhara.in/?feed=rss2']),
  ('parisreview', 'en', ['https://www.theparisreview.org/blog/feed/', 'https://www.theparisreview.org/feed/']),
+ ('lithub', 'en', ['https://lithub.com/feed/']),
+ ('nyrb', 'en', ['https://www.nybooks.com/feed/', 'https://www.nybooks.com/daily/feed/']),
+ ('granta', 'en', ['https://granta.com/feed/']),
+ ('wwb', 'en', ['https://wordswithoutborders.org/feed/', 'https://wordswithoutborders.org/rss', 'https://wordswithoutborders.org/feed.xml']),
+ ('guardianbooks', 'en', ['https://www.theguardian.com/books/rss']),
+ ('lrb', 'en', ['https://www.lrb.co.uk/blog/feed', 'https://www.lrb.co.uk/feeds/rss', 'https://www.lrb.co.uk/blog/rss']),
+ ('poetrymag', 'en', ['https://www.poetryfoundation.org/rss/poetrymagazine', 'https://www.poetryfoundation.org/poetrymagazine/rss']),
+ ('asymptote', 'en', ['https://www.asymptotejournal.com/blog/feed/', 'https://www.asymptotejournal.com/feed/']),
 ]
 EVERY = {'bombaylitmag': 15}   # sites read only every N days
 SITES += [('bombaylitmag', 'en', ['https://bombaylitmag.com/feed/?post_type=contribution', 'https://bombaylitmag.com/feed/'])]
 CAP = {'parisreview': 30}   # pages to walk back (about 10 posts each)
-BIG = {'kavitakosh', 'gadyakosh', 'hindisamay'}   # huge archives: never walk back through every page
+BIG = {'kavitakosh', 'gadyakosh', 'hindisamay', 'lithub', 'nyrb', 'granta', 'wwb', 'guardianbooks', 'lrb', 'poetrymag', 'asymptote'}   # huge archives: never walk back through every page
 import socket
 _gai = socket.getaddrinfo
 socket.getaddrinfo = lambda *a, **k: [x for x in _gai(*a, **k) if x[0] == socket.AF_INET] or _gai(*a, **k)
