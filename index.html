@@ -2105,9 +2105,14 @@ function inboxHTML(){
     ${shown.slice(0, n).map(r => radarItem(r, q)).join('')}${shown.length > n ? `<div style="margin-top:8px">${btn('rxMore', tt('आणखी दाखवा', 'Show more'), 'ghost')}</div>` : ''}
     <div class="card deep" style="margin-top:12px"><p style="margin:0 0 6px">${esc(tt('लेखांच्या आतल्या मजकुरात शोधायचं? स्रोतांच्या संकेतस्थळांवरच शोध चालवतो (इंटरनेट हवं).', 'Search inside the posts themselves? This runs the search on the sources’ own sites (needs the internet).'))}</p>${btn('rxDeep', S.busy.has('rxDeep') ? tt('शोधतोय…', 'Searching…') : tt('संपूर्ण मजकुरात शोधा', 'Search the full text'), '', S.busy.has('rxDeep') ? 'disabled' : '')}${deepHTML(q)}</div>`;
   } else {
-    const inF = posts.filter(r => (r.status || 'new') === f), kx = val('rxKd', 'all');
+    /* three shelves by language: Hindi-Urdu, Marathi, English; nothing is moved or lost, only shown apart */
+    const lgOf = r => { const l = String(r.lang || '').split('-')[0]; return l === 'en' ? 'en' : l === 'mr' ? 'mr' : 'hi'; };
+    const inS = posts.filter(r => (r.status || 'new') === f), lc = {hi: 0, mr: 0, en: 0}; for (const r of inS) lc[lgOf(r)]++;
+    let lg = val('rxLg', 'hi'); if (!lc[lg]) lg = ['hi', 'mr', 'en'].find(k => lc[k]) || 'hi';
+    const lchips = `<div class="chips rowx" role="group" aria-label="${esc(tt('भाषा', 'Language'))}" style="margin-bottom:8px">${[['hi', 'हिंदी-उर्दू', 'Hindi-Urdu'], ['mr', 'मराठी', 'Marathi'], ['en', 'English', 'English']].filter(x => lc[x[0]]).map(([k, m, e]) => `<button type="button" class="cat" data-a="rxLg" data-k="${k}" aria-pressed="${lg === k}"><b>${esc(tt(m, e))}</b> ${fnum(lc[k])}</button>`).join('')}</div>`;
+    const inF = inS.filter(r => lgOf(r) === lg), kx = val('rxKd', 'all');
     const kc = {}; for (const r of inF){ const k = kindOf(r); kc[k] = (kc[k] || 0) + 1; }
-    const kchips = Object.keys(kc).length > 1 ? `<div class="chips rowx" role="group" aria-label="${esc(tt('प्रकार', 'Kind'))}" style="margin-bottom:8px">${[['all', tt('सगळे प्रकार', 'Every kind'), inF.length]].concat(POSTK.filter(k => kc[k[0]]).map(k => [k[0], tt(k[1], k[2]), kc[k[0]]])).map(([k, l, n]) => `<button type="button" class="cat" data-a="rxKd" data-k="${esc(k)}" aria-pressed="${kx === k || (k === 'all' && !kc[kx])}">${esc(l)} ${fnum(n)}</button>`).join('')}</div>` : '';
+    const kchips = lchips + (Object.keys(kc).length > 1 ? `<div class="chips rowx" role="group" aria-label="${esc(tt('प्रकार', 'Kind'))}" style="margin-bottom:8px">${[['all', tt('सगळे प्रकार', 'Every kind'), inF.length]].concat(POSTK.filter(k => kc[k[0]]).map(k => [k[0], tt(k[1], k[2]), kc[k[0]]])).map(([k, l, n]) => `<button type="button" class="cat" data-a="rxKd" data-k="${esc(k)}" aria-pressed="${kx === k || (k === 'all' && !kc[kx])}">${esc(l)} ${fnum(n)}</button>`).join('')}</div>` : '');
     const inK = inF.filter(r => kx === 'all' || !kc[kx] || kindOf(r) === kx), sx = val('rxS', 'all');
     const scount = {}; for (const r of inK) scount[r.source || ''] = (scount[r.source || ''] || 0) + 1;
     const skeys = Object.keys(scount).sort((a, b) => scount[b] - scount[a]);
@@ -3614,6 +3619,7 @@ ACT.radarAdd = async () => {
   if (!url || !title) return toast(tt('https ने सुरू होणारा दुवा आणि शीर्षक, दोन्ही हवं.', 'A link starting with https and a title are both needed.'));
   const id = 'z' + hashId(url);
   const r = {id, url, title: title.slice(0, 300), author: val('rxA').trim().slice(0, 200), source: val('rxS2') || '', skind: val('rxK', 'poem'), lang: detect(title).lang, date: ymd(Date.now()), found: nowISO(), desc: '', people: [], status: 'new', by: 'you'};
+  { const l = String(r.lang || '').split('-')[0]; D.rxLg = l === 'en' ? 'en' : l === 'mr' ? 'mr' : 'hi'; }   /* show the shelf the new link went to */
   if (S.demo){ radarMap().set(id, r); S.ver++; }
   else if (S.mode === 'cloud' && S.canAdmin && S.db){ try { await S.db.collection('radar').doc(id).set(r); } catch (e) { return toast(tt('आवकेत ठेवता आलं नाही.', 'Could not put it in the inbox.')); } }
   else if (S.mode === 'local') saveMeta(m => { m.radarMine = Object.assign({}, m.radarMine, {[id]: r}); });
@@ -3810,6 +3816,7 @@ ACT.rxDeep = async () => {
   S.deep = {q, hits, fail}; S.busy.delete('rxDeep'); paint();
 };
 ACT.rxQF = b => { D.rxQF = b.dataset.k; S.rxN = 60; paint(); };
+ACT.rxLg = b => { D.rxLg = b.dataset.k; D.rxKd = 'all'; D.rxS = 'all'; S.rxN = 100; paint(); };
 ACT.rxKd = b => { D.rxKd = b.dataset.k; S.rxN = 100; paint(); };
 ACT.rxO = () => { D.rxO = val('rxO', 'new') === 'old' ? 'new' : 'old'; paint(); };
 ACT.yfF = b => { D.yfF = b.dataset.k; paint(); };
