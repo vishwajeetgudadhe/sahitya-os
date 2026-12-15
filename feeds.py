@@ -30,11 +30,15 @@ SITES = [  # (source id, language, feed addresses to try in order)
  ('lrb', 'en', ['https://www.lrb.co.uk/blog/feed', 'https://www.lrb.co.uk/feeds/rss', 'https://www.lrb.co.uk/blog/rss']),
  ('poetrymag', 'en', ['https://www.poetryfoundation.org/rss/poetrymagazine', 'https://www.poetryfoundation.org/poetrymagazine/rss']),
  ('asymptote', 'en', ['https://www.asymptotejournal.com/blog/feed/', 'https://www.asymptotejournal.com/feed/']),
+ ('marginalian', 'en', ['https://www.themarginalian.org/feed/', 'https://www.themarginalian.org/feed', 'https://www.brainpickings.org/feed/']),
+ ('aeon', 'en', ['https://aeon.co/feed.rss', 'https://aeon.co/feed']),
+ ('psyche', 'en', ['https://psyche.co/feed.rss', 'https://psyche.co/feed']),
+ ('pdreview', 'en', ['https://publicdomainreview.org/rss.xml', 'https://publicdomainreview.org/feed/']),
 ]
 EVERY = {'bombaylitmag': 15}   # sites read only every N days
 SITES += [('bombaylitmag', 'en', ['https://bombaylitmag.com/feed/?post_type=contribution', 'https://bombaylitmag.com/feed/'])]
 CAP = {'parisreview': 30}   # pages to walk back (about 10 posts each)
-BIG = {'kavitakosh', 'gadyakosh', 'hindisamay', 'lithub', 'nyrb', 'granta', 'wwb', 'guardianbooks', 'lrb', 'poetrymag', 'asymptote'}   # huge archives: never walk back through every page
+BIG = {'kavitakosh', 'gadyakosh', 'hindisamay', 'lithub', 'nyrb', 'granta', 'wwb', 'guardianbooks', 'lrb', 'poetrymag', 'asymptote', 'marginalian', 'aeon', 'psyche', 'pdreview'}   # huge archives: never walk back through every page
 import socket
 _gai = socket.getaddrinfo
 socket.getaddrinfo = lambda *a, **k: [x for x in _gai(*a, **k) if x[0] == socket.AF_INET] or _gai(*a, **k)
