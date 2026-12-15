@@ -454,6 +454,39 @@ html.ws-open .wrap{padding-bottom:calc(62vh + 40px)}
 .rcw{font-size:34px;margin:6px 0}.rcm{font-size:18px;margin:8px 0}
 .rdtext .tts-now{background:color-mix(in srgb,var(--blue) 10%,transparent);border-radius:6px;box-shadow:0 0 0 6px color-mix(in srgb,var(--blue) 10%,transparent)}
 .ttsbar .btn,.ttsbar button{min-width:44px;font-size:18px}
+/* ---- Discover: sections ---- */
+.dhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 4px}.dhead h1{margin:0}
+.dtabs{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -4px 12px;padding:8px 4px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.dtabs::-webkit-scrollbar{display:none}
+.dtab{flex:1 0 auto;flex-direction:column;gap:3px;min-height:56px;padding:6px 12px;border:0;border-radius:14px;font:600 15px/1.1 var(--sans);color:var(--ink2);background:transparent}
+.dtab small{font:600 12px/1 var(--sans);padding:3px 7px;border-radius:99px;background:var(--wash);color:var(--ink2)}
+.dtab[aria-selected=true]{background:var(--ink);color:var(--bg)}.dtab[aria-selected=true] small{background:color-mix(in srgb,var(--bg) 22%,transparent);color:var(--bg)}
+.dtab.lg-en[aria-selected=true]{background:#1f4e79}.dtab.lg-mr[aria-selected=true]{background:#8a3b12}.dtab.lg-hi[aria-selected=true]{background:#5b2a6e}
+.v-discover .rxq{margin:0 0 12px}
+.seg{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:3px;margin:0 0 10px;border-radius:12px;background:var(--wash)}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 0 auto;min-height:42px;border:0;border-radius:10px;padding:0 12px;gap:6px;color:var(--ink2);background:transparent}
+.seg button small{font-size:12px;opacity:.8}.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.12)}
+.filt{margin:0 0 10px;border:1px solid var(--rule);border-radius:12px;padding:0 12px}
+.filt>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font:500 14px/1.3 var(--sans)}
+.filt>summary::-webkit-details-marker{display:none}.filt>summary span{color:var(--ink2)}.filt>summary b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.filt>summary::after{content:'▾';color:var(--ink2)}.filt[open]>summary::after{content:'▴'}.filt[open]{padding-bottom:6px}
+.lshelf .item.radar,.tcard .item.radar{border:1px solid var(--rule);border-radius:14px;padding:12px 14px;margin:8px 0;background:var(--bg);border-bottom-width:1px}
+.lshelf.lg-en .item.radar{border-left:4px solid #1f4e79}.lshelf.lg-mr .item.radar{border-left:4px solid #8a3b12}.lshelf.lg-hi .item.radar{border-left:4px solid #5b2a6e}
+.lshelf .subgrp{border:0;margin-top:14px}.lshelf .subgrp>summary{font-size:16px}
+.thead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:0 0 6px}.thead h2{margin:0}
+.tprog{font:500 14px/1 var(--sans);color:var(--ink2);text-align:right;min-width:72px}.tprog b{font-size:24px;color:var(--ink)}
+.tprog span{display:block;height:5px;border-radius:9px;background:var(--wash);margin-top:6px;overflow:hidden}.tprog i{display:block;height:100%;background:#2f8f4e}
+.tcards{display:grid;gap:4px}
+.tcard{position:relative}.tcard .item.radar{padding-left:50px}
+.lgb{position:absolute;left:12px;top:14px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:700 12px/1 var(--sans);color:#fff;z-index:1}
+.lg-en .lgb{background:#1f4e79}.lg-mr .lgb{background:#8a3b12}.lg-hi .lgb{background:#5b2a6e}
+.dsec{margin:22px 0 8px;font-size:17px}
+.dtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dtile{position:relative;display:flex;flex-direction:column;gap:4px;min-height:84px;padding:12px 14px;border-radius:14px;text-decoration:none;color:#fff;background:var(--ink)}
+.dtile b{font:700 17px/1.2 var(--sans)}.dtile span{font:500 13px/1.3 var(--sans);opacity:.85}.dtile i{position:absolute;right:12px;bottom:10px;font:700 22px/1 var(--sans);font-style:normal}
+.dtile.lg-en{background:#1f4e79}.dtile.lg-mr{background:#8a3b12}.dtile.lg-hi{background:#5b2a6e}.dtile.dl{background:#2f6b4f}
+@media (min-width:760px){.dtiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .ttsprep{position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top));z-index:45;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 24px);background:var(--bg);border:1px solid var(--rule);border-radius:999px;padding:4px 6px 4px 14px;font-size:13px;box-shadow:0 4px 16px rgb(0 0 0/.15)}
 .ttsprep button{min-height:32px;min-width:32px}
 .ttsprepline{margin:-4px 0 10px}
@@ -2064,6 +2097,12 @@ function todayPick(map, day, roll){
     if (!out.includes(r.id)) out.push(r.id);
     keys.splice(i, 1);
   }
+  /* at least one in English, every day */
+  const isEn = r => r && String(r.lang || '').startsWith('en');
+  if (!out.some(id => isEn(map.get(id)))){
+    const en = all0.filter(r => isEn(r) && !r.readAt && ['new', 'archive'].includes(r.status || 'new')).sort((a, b) => a.id < b.id ? -1 : 1);
+    if (en.length){ const pick = en[Math.floor(rnd() * en.length)].id; if (out.length >= 5) out[out.length - 1] = pick; else out.push(pick); }
+  }
   return out;
 }
 const TODAY_K = 'so.today';
@@ -2092,8 +2131,10 @@ function inboxHTML(){
   const map = radarMap(), f = val('rxF', 'new'), q = String(val('rxQ', '')).trim();
   const posts = [...map.values()].filter(r => !isVidR(r));
   const counts = {}; for (const r of posts) counts[r.status || 'new'] = (counts[r.status || 'new'] || 0) + 1;
+  const lgOf0 = r => { const l = String(r.lang || '').split('-')[0]; return l === 'en' ? 'en' : l === 'mr' ? 'mr' : 'hi'; }, tabLg = ['hi', 'mr', 'en'].includes(val('dTab', '')) ? val('dTab', '') : '';
+  const langCount = k => tabLg ? posts.filter(r => (r.status || 'new') === k && lgOf0(r) === tabLg).length : (counts[k] || 0);
   const sname = id => { const x = srcList().find(y => y.id === id); return x ? tt(x.name, x.en || x.name) : (id || tt('तुम्ही जोडलेले', 'Added by you')); };
-  const head = `<div class="sp"><h2>${esc(tt('आवक', 'Inbox'))}</h2><span class="note small">${esc(tt('लेख, कविता, कथा; व्हिडिओ ‘ऐका-पाहा’मध्ये', 'posts, poems, stories; videos are under Watch & listen'))}</span></div>`;
+  const head = q ? '' : `<div class="sp" hidden><h2>${esc(tt('आवक', 'Inbox'))}</h2><span class="note small">${esc(tt('लेख, कविता, कथा; व्हिडिओ ‘ऐका-पाहा’मध्ये', 'posts, poems, stories; videos are under Watch & listen'))}</span></div>`;
   let body;
   if (!S.demo && S.mode !== 'cloud' && S.mode !== 'local') body = `<p class="empty">${esc(tt('आवक तुमच्या खात्यात असते; हे दृश्य खात्याशी जोडलेलं नाही.', 'The inbox lives in your account; this view is not connected to it.'))}</p>`;
   else if (!S.demo && S.mode === 'cloud' && !S.canAdmin) body = `<p class="empty">${esc(tt('आवक फक्त या कलाकृतीच्या मालकाला दिसते.', 'The inbox is visible only to the owner of this artifact.'))}</p>`;
@@ -2108,8 +2149,8 @@ function inboxHTML(){
     /* three shelves by language: Hindi-Urdu, Marathi, English; nothing is moved or lost, only shown apart */
     const lgOf = r => { const l = String(r.lang || '').split('-')[0]; return l === 'en' ? 'en' : l === 'mr' ? 'mr' : 'hi'; };
     const inS = posts.filter(r => (r.status || 'new') === f), lc = {hi: 0, mr: 0, en: 0}; for (const r of inS) lc[lgOf(r)]++;
-    let lg = val('rxLg', 'hi'); if (!lc[lg]) lg = ['hi', 'mr', 'en'].find(k => lc[k]) || 'hi';
-    const lchips = `<div class="chips rowx" role="group" aria-label="${esc(tt('भाषा', 'Language'))}" style="margin-bottom:8px">${[['hi', 'हिंदी-उर्दू', 'Hindi-Urdu'], ['mr', 'मराठी', 'Marathi'], ['en', 'English', 'English']].filter(x => lc[x[0]]).map(([k, m, e]) => `<button type="button" class="cat" data-a="rxLg" data-k="${k}" aria-pressed="${lg === k}"><b>${esc(tt(m, e))}</b> ${fnum(lc[k])}</button>`).join('')}</div>`;
+    const lg = ['hi', 'mr', 'en'].includes(val('dTab', '')) ? val('dTab', '') : val('rxLg', 'hi');
+    const lchips = '';
     const inF = inS.filter(r => lgOf(r) === lg), kx = val('rxKd', 'all');
     const kc = {}; for (const r of inF){ const k = kindOf(r); kc[k] = (kc[k] || 0) + 1; }
     const kchips = lchips + (Object.keys(kc).length > 1 ? `<div class="chips rowx" role="group" aria-label="${esc(tt('प्रकार', 'Kind'))}" style="margin-bottom:8px">${[['all', tt('सगळे प्रकार', 'Every kind'), inF.length]].concat(POSTK.filter(k => kc[k[0]]).map(k => [k[0], tt(k[1], k[2]), kc[k[0]]])).map(([k, l, n]) => `<button type="button" class="cat" data-a="rxKd" data-k="${esc(k)}" aria-pressed="${kx === k || (k === 'all' && !kc[kx])}">${esc(l)} ${fnum(n)}</button>`).join('')}</div>` : '');
@@ -2119,20 +2160,22 @@ function inboxHTML(){
     const sxOk = sx === 'all' || !(sx in scount) ? 'all' : sx;
     const schips = skeys.length > 1 ? `<div class="chips rowx" role="group" aria-label="${esc(tt('स्रोत', 'Source'))}" style="margin-bottom:10px">${[['all', tt('सगळे स्रोत', 'Every source'), inK.length]].concat(skeys.map(k => [k, sname(k), scount[k]])).map(([k, l, n]) => `<button type="button" class="cat" data-a="rxS" data-k="${esc(k)}" aria-pressed="${sxOk === k}">${esc(l)} ${fnum(n)}</button>`).join('')}</div>` : '';
     const asc = val('rxO', 'new') === 'old';
+    const fsum = [kx !== 'all' && kc[kx] ? kindName(kx) : tt('सगळे प्रकार', 'every kind'), sxOk !== 'all' ? sname(sxOk) : tt('सगळे स्रोत', 'every source')].join(' · ');
+    const filt = (kchips.replace(lchips, '') || schips) ? `<details class="filt" data-sg="filt"${OPEN['sg:filt'] ? ' open' : ''}><summary><span>${esc(tt('गाळणी', 'Filter'))}</span><b>${esc(fsum)}</b></summary>${kchips.replace(lchips, '')}${schips}</details>` : '';
     const list = inK.filter(r => sxOk === 'all' || (r.source || '') === sxOk).sort((a, b) => asc ? (a.date || '9').localeCompare(b.date || '9') : (b.date || b.found || '').localeCompare(a.date || a.found || ''));
     const order = list.length > 8 ? `<div class="row" style="justify-content:flex-end;margin:-4px 0 6px">${btn('rxO', asc ? tt('क्रम: जुने आधी', 'Order: oldest first') : tt('क्रम: नवे आधी', 'Order: newest first'), 'lnk')}</div>` : '';
-    if (!list.length && f === 'new' && S.mode === 'local' && !S.demo) body = kchips + `<p class="empty">${esc(tt('नवं काही नाही. आवक radar.json मधून येते: GitHub दर चार तासांनी तुमच्या स्रोतांचे नवे लेख त्यात घालतो. ‘जुने लेख’ उघडा, किंवा वरचं ‘आजचं वाचन’.', 'Nothing new. The inbox comes from radar.json, where GitHub adds your sources’ new posts every four hours. Open ‘Older posts’, or today’s reading above.'))}</p>`;
-    else if (!list.length) body = kchips + `<p class="empty">${esc(f === 'new' ? tt('नवं काही नाही.', 'Nothing new.') : tt('इथे काही नाही.', 'Nothing here.'))}</p>`;
-    else if (sxOk === 'all' && skeys.length > 1) body = kchips + schips + order + skeys.map((k, i) => { const g = list.filter(r => (r.source || '') === k), key = 'rx' + k; return rxGroup(key, sname(k), g, '', OPEN['gn:' + key] || 30, OPEN['sg:' + key] ?? (i === 0 || list.length <= 40)); }).join('');
+    if (!list.length && f === 'new' && S.mode === 'local' && !S.demo) body = filt + `<p class="empty">${esc(tt('नवं काही नाही. आवक radar.json मधून येते: GitHub दर चार तासांनी तुमच्या स्रोतांचे नवे लेख त्यात घालतो. ‘जुने लेख’ उघडा, किंवा वरचं ‘आजचं वाचन’.', 'Nothing new. The inbox comes from radar.json, where GitHub adds your sources’ new posts every four hours. Open ‘Older posts’, or today’s reading above.'))}</p>`;
+    else if (!list.length) body = filt + `<p class="empty">${esc(f === 'new' ? tt('नवं काही नाही.', 'Nothing new.') : tt('इथे काही नाही.', 'Nothing here.'))}</p>`;
+    else if (sxOk === 'all' && skeys.length > 1) body = filt + order + skeys.map((k, i) => { const g = list.filter(r => (r.source || '') === k), key = 'rx' + k; return rxGroup(key, sname(k), g, '', OPEN['gn:' + key] || 30, OPEN['sg:' + key] ?? (i === 0 || list.length <= 40)); }).join('');
     else {
       const years = {}; for (const r of list){ const y = (r.date || '').slice(0, 4) || '—'; (years[y] = years[y] || []).push(r); }
       const ys = Object.keys(years).sort((a, b) => asc ? a.localeCompare(b) : b.localeCompare(a));
-      body = kchips + schips + order + (ys.length > 1 && list.length > 30 ? ys.map((y, i) => { const key = 'rxy' + sxOk + kx + f + y; return rxGroup(key, /^\d{4}$/.test(y) ? fnum(+y).replace(/[,٬]/g, '') : tt('तारीख नाही', 'No date'), years[y], '', OPEN['gn:' + key] || 40, OPEN['sg:' + key] ?? (i === 0)); }).join('')
+      body = filt + order + (ys.length > 1 && list.length > 30 ? ys.map((y, i) => { const key = 'rxy' + sxOk + kx + f + y; return rxGroup(key, /^\d{4}$/.test(y) ? fnum(+y).replace(/[,٬]/g, '') : tt('तारीख नाही', 'No date'), years[y], '', OPEN['gn:' + key] || 40, OPEN['sg:' + key] ?? (i === 0)); }).join('')
         : list.slice(0, S.rxN || 100).map(r => radarItem(r)).join('') + (list.length > (S.rxN || 100) ? `<div style="margin-top:8px">${btn('rxMore', tt('आणखी दाखवा', 'Show more'), 'ghost')}</div>` : ''));
     }
   }
   return `<section>${head}
-  ${q ? '' : `<div class="chips rowx" role="group" style="margin-bottom:8px">${[['new', 'नवं', 'New'], ['archive', 'जुने लेख', 'Older posts'], ['later', 'नंतर', 'Later'], ['kept', 'वहीत घेतलं', 'Kept'], ['dismissed', 'सोडलेलं', 'Let go']].map(([k, m, e]) => `<button type="button" class="cat" data-a="rxF" data-k="${k}" aria-pressed="${f === k}">${esc(tt(m, e))} ${esc(fnum(counts[k] || 0))}</button>`).join('')}</div>`}
+  ${q ? '' : `<div class="seg" role="group" aria-label="${esc(tt('स्थिती', 'Status'))}">${[['new', 'नवं', 'New'], ['archive', 'जुने', 'Older'], ['later', 'नंतर', 'Later'], ['kept', 'वहीत', 'Kept'], ['dismissed', 'सोडलेलं', 'Let go']].map(([k, m, e]) => `<button type="button" data-a="rxF" data-k="${k}" aria-pressed="${f === k}"><span>${esc(tt(m, e))}</span><small>${esc(fnum(langCount(k)))}</small></button>`).join('')}</div>`}
   ${body}
   <details style="margin-top:12px"><summary class="note">${esc(tt('स्वतः सापडलेला दुवा जोडा', 'Add a link you found yourself'))}</summary><div class="form" data-f="rx">${field('rxU', 'https://…', inp('rxU', 'https://', '', 'type="url"'))}${field('rxT', esc(tt('शीर्षक', 'Title')), inp('rxT', ''))}<div class="grid2">${field('rxA', esc(tt('लेखक', 'Author')), inp('rxA', ''))}${field('rxS2', esc(tt('स्रोत', 'Source')), sel('rxS2', opt('', tt('इतर', 'Other'), val('rxS2')) + srcList().map(x => opt(x.id, tt(x.name, x.en || x.name), val('rxS2'))).join('')))}${field('rxK', esc(tt('प्रकार', 'Kind')), sel('rxK', listOpts(RKIND, val('rxK', 'poem'))))}</div><div class="row"><button type="button" class="ink" data-a="radarAdd" data-primary>${esc(tt('आवकेत ठेवा', 'Put in the inbox'))}</button></div></div></details></section>`;
 }
@@ -2155,7 +2198,7 @@ function sourcesHTML(){
   ${area('intT', tt('उदा. दलित कविता, अनुवाद, मुक्तछंद, उर्दू ग़ज़ल, लॅटिन अमेरिकन कादंबरी', 'e.g. Dalit poetry, translation, free verse, Urdu ghazal, Latin American novel'), meta().interests || '', 2)}<div class="row" style="margin-top:8px">${btn('intSave', tt('जपा', 'Keep'))}</div>
   </section>`;
 }
-ROUTES.discover = () => [['sub', subnav('discover', 'discover')], ['dh', `<h1>${esc(tt('शोध', 'Discover'))}</h1>${prin('memory', tt('आवक म्हणजे बुकमार्कांची रांग नव्हे. जे ठेवायचं ते कारणासह वहीत घ्या; बाकी सोडून द्या.', 'The inbox is not a queue of bookmarks. Keep what matters, with a reason; let the rest go.'))}`], ['dtoday', todayHTML()], ['rxq', rxSearchBox()], ['dcols', `<div class="two">${inboxHTML()}${sourcesHTML()}</div>`]];
+const ROUTE_OLD_DISCOVER = () => [['sub', subnav('discover', 'discover')], ['dh', `<h1>${esc(tt('शोध', 'Discover'))}</h1>${prin('memory', tt('आवक म्हणजे बुकमार्कांची रांग नव्हे. जे ठेवायचं ते कारणासह वहीत घ्या; बाकी सोडून द्या.', 'The inbox is not a queue of bookmarks. Keep what matters, with a reason; let the rest go.'))}`], ['dtoday', todayHTML()], ['rxq', rxSearchBox()], ['dcols', `<div class="two">${inboxHTML()}${sourcesHTML()}</div>`]];
 
 /* ---- contemporary radar ---- */
 const PLATF = [['x', 'X (ट्विटर)', 'X (Twitter)'], ['instagram', 'इन्स्टाग्राम', 'Instagram'], ['facebook', 'फेसबुक', 'Facebook'], ['youtube', 'यूट्यूब', 'YouTube'], ['other', 'इतर', 'Other']];
@@ -2205,6 +2248,42 @@ function readingHTML(){
 }
 const readHead = () => `<h1>${esc(tt('वाचनयादी', 'Reading list'))}</h1>${prin('depth', tt('ही यादी साठा नव्हे. प्रत्येक पुस्तकासोबत ते कोणी, कुठे, का सुचवलं हे राहतं.', 'This list is not a hoard. Each book keeps who suggested it, where, and why.'))}`;
 ROUTES.reading = () => [['sub', subnav('discover', 'reading')], ['rh', readHead()], ['rlib', readShelves()], ['rd', readingHTML()]];
+
+/* ===== Discover, laid out as sections: आजचं · हिंदी-उर्दू · मराठी · English · स्रोत (tabs that stay at the top) ===== */
+const lgOfR = r => { const l = String(r.lang || '').split('-')[0]; return l === 'en' ? 'en' : l === 'mr' ? 'mr' : 'hi'; };
+const DTABS = [['today', 'आजचं', 'Today'], ['hi', 'हिंदी-उर्दू', 'Hindi-Urdu'], ['mr', 'मराठी', 'Marathi'], ['en', 'English', 'English'], ['src', 'स्रोत', 'Sources']];
+function todayPage(){
+  const map = radarMap(), ids = todayIds().filter(id => map.has(id));
+  const posts = [...map.values()].filter(r => !isVidR(r)), nn = {hi: 0, mr: 0, en: 0};
+  for (const r of posts) if ((r.status || 'new') === 'new') nn[lgOfR(r)]++;
+  const done = ids.filter(id => { const r = map.get(id); return r.readAt || ['kept', 'dismissed'].includes(r.status); }).length;
+  const LB = {hi: 'हिं', mr: 'म', en: 'EN'};
+  const cards = ids.map(id => { const r = map.get(id), l = lgOfR(r); return `<div class="tcard lg-${l}"><span class="lgb">${LB[l]}</span>${radarItem(r)}</div>`; }).join('');
+  const tile = (href, t, sub, n, cls, a) => `<a class="dtile ${cls || ''}" href="${href}"${a || ''}><b>${esc(t)}</b><span>${esc(sub)}</span>${n !== '' ? `<i>${esc(n)}</i>` : ''}</a>`;
+  return `<section class="tpage">
+    ${ids.length ? `<div class="thead"><div><h2>${esc(tt('आजचं वाचन', 'Today’s reading'))}</h2><p class="note small">${esc(tt('पाच लेख, वेगवेगळ्या स्रोतांतून, त्यात एक इंग्रजी', 'Five posts from different sources, one of them in English'))}</p></div><div class="tprog" aria-label="${esc(tt(`${done} पैकी ${ids.length}`, `${done} of ${ids.length}`))}"><b>${fnum(done)}</b>/${fnum(ids.length)}<span><i style="width:${Math.round(done / ids.length * 100)}%"></i></span></div></div>
+    <div class="tcards">${cards}</div><div class="row" style="margin:10px 0 0">${btn('todayRoll', tt('↻ दुसरे पाच', '↻ Five others'), 'ghost')}</div>` : `<p class="empty">${esc(tt('आजचं वाचन तयार होतंय…', 'Today’s reading is being made…'))}</p>`}
+    <h3 class="dsec">${esc(tt('पुढे कुठे?', 'Where next?'))}</h3>
+    <div class="dtiles">
+      ${tile('#discover', tt('हिंदी-उर्दू', 'Hindi-Urdu'), tt('नवे लेख', 'new posts'), fnum(nn.hi), 'lg-hi', ' data-a="dTab" data-k="hi"')}
+      ${tile('#discover', tt('मराठी', 'Marathi'), tt('नवे लेख', 'new posts'), fnum(nn.mr), 'lg-mr', ' data-a="dTab" data-k="mr"')}
+      ${tile('#discover', 'English', tt('नवे लेख', 'new posts'), fnum(nn.en), 'lg-en', ' data-a="dTab" data-k="en"')}
+      ${tile('#daily', tt('रोजचे दुवे', 'Daily links'), tt('विश्वकोश · Nitch · कविता', 'Vishwakosh · Nitch · poem'), '', 'dl')}
+    </div></section>`;
+}
+ROUTES.discover = () => {
+  const tab = DTABS.some(t => t[0] === val('dTab', '')) ? val('dTab', '') : 'today', q = String(val('rxQ', '')).trim();
+  const map = radarMap(), posts = [...map.values()].filter(r => !isVidR(r)), nn = {hi: 0, mr: 0, en: 0};
+  for (const r of posts) if ((r.status || 'new') === 'new') nn[lgOfR(r)]++;
+  const ids = todayIds(), done = ids.filter(id => { const r = map.get(id); return r && (r.readAt || ['kept', 'dismissed'].includes(r.status)); }).length;
+  const badge = {today: ids.length ? `${fnum(done)}/${fnum(ids.length)}` : '', hi: fnum(nn.hi), mr: fnum(nn.mr), en: fnum(nn.en), src: fnum(srcList().filter(x => !x.off).length)};
+  const tabs = `<nav class="dtabs" role="tablist" aria-label="${esc(tt('विभाग', 'Sections'))}">${DTABS.map(([k, m, e]) => `<button type="button" role="tab" class="dtab lg-${k}" data-a="dTab" data-k="${k}" aria-selected="${tab === k && !q}"><span>${esc(tt(m, e))}</span>${badge[k] ? `<small>${esc(badge[k])}</small>` : ''}</button>`).join('')}</nav>`;
+  if (['hi', 'mr', 'en'].includes(tab)) D.rxLg = tab;
+  const body = q ? `<section>${inboxHTML()}</section>` : tab === 'today' ? todayPage() : tab === 'src' ? sourcesHTML() : `<section class="lshelf lg-${tab}">${inboxHTML()}</section>`;
+  return [['sub', subnav('discover', 'discover')],
+    ['dh', `<header class="dhead"><h1>${esc(tt('शोध', 'Discover'))}</h1><p class="note small">${esc(tt(`नवे: हिंदी-उर्दू ${fnum(nn.hi)} · मराठी ${fnum(nn.mr)} · English ${fnum(nn.en)}`, `New: Hindi-Urdu ${nn.hi} · Marathi ${nn.mr} · English ${nn.en}`))}</p></header>`],
+    ['dtabs', tabs], ['rxq', tab === 'src' && !q ? '' : rxSearchBox()], ['dcols', body]];
+};
 
 /* ---- 34-tube.js ---- */
 /* ================= YouTube University ================= */
@@ -3619,7 +3698,7 @@ ACT.radarAdd = async () => {
   if (!url || !title) return toast(tt('https ने सुरू होणारा दुवा आणि शीर्षक, दोन्ही हवं.', 'A link starting with https and a title are both needed.'));
   const id = 'z' + hashId(url);
   const r = {id, url, title: title.slice(0, 300), author: val('rxA').trim().slice(0, 200), source: val('rxS2') || '', skind: val('rxK', 'poem'), lang: detect(title).lang, date: ymd(Date.now()), found: nowISO(), desc: '', people: [], status: 'new', by: 'you'};
-  { const l = String(r.lang || '').split('-')[0]; D.rxLg = l === 'en' ? 'en' : l === 'mr' ? 'mr' : 'hi'; }   /* show the shelf the new link went to */
+  { const l = String(r.lang || '').split('-')[0]; D.rxLg = D.dTab = l === 'en' ? 'en' : l === 'mr' ? 'mr' : 'hi'; }   /* show the shelf the new link went to */
   if (S.demo){ radarMap().set(id, r); S.ver++; }
   else if (S.mode === 'cloud' && S.canAdmin && S.db){ try { await S.db.collection('radar').doc(id).set(r); } catch (e) { return toast(tt('आवकेत ठेवता आलं नाही.', 'Could not put it in the inbox.')); } }
   else if (S.mode === 'local') saveMeta(m => { m.radarMine = Object.assign({}, m.radarMine, {[id]: r}); });
@@ -3816,6 +3895,7 @@ ACT.rxDeep = async () => {
   S.deep = {q, hits, fail}; S.busy.delete('rxDeep'); paint();
 };
 ACT.rxQF = b => { D.rxQF = b.dataset.k; S.rxN = 60; paint(); };
+ACT.dTab = b => { D.dTab = b.dataset.k; D.rxKd = 'all'; D.rxS = 'all'; S.rxN = 100; if (val('rxQ', '')) { D.rxQ = ''; const el = document.getElementById('rxQ'); if (el) el.value = ''; } paint(); requestAnimationFrame(() => { const t = document.querySelector('.dtabs'); if (t && t.getBoundingClientRect().top < 0) t.scrollIntoView({block: 'start'}); }); };
 ACT.rxLg = b => { D.rxLg = b.dataset.k; D.rxKd = 'all'; D.rxS = 'all'; S.rxN = 100; paint(); };
 ACT.rxKd = b => { D.rxKd = b.dataset.k; S.rxN = 100; paint(); };
 ACT.rxO = () => { D.rxO = val('rxO', 'new') === 'old' ? 'new' : 'old'; paint(); };
@@ -5279,8 +5359,8 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
   const d0 = ROUTES.discover;
   ROUTES.discover = (...a) => {
     const out = d0(...a), st = pfState();
-    const line = `<p class="note small" style="margin:-4px 0 12px">${PF.busy ? esc(tt('फोनवरून नवे लेख पाहतोय…', 'Looking for new posts from the phone…')) : st.at ? esc(tt(`फोनवरून शेवटचं पाहिलं: ${fdate(new Date(st.at))}${st.n ? ` · ${fnum(st.n)} नवे` : ''}${(st.bad || []).length ? ` · ${fnum(st.bad.length)} स्थळं उत्तरली नाहीत` : ''}`, `Last looked from the phone: ${fdate(new Date(st.at))}${st.n ? ` · ${st.n} new` : ''}${(st.bad || []).length ? ` · ${st.bad.length} sites did not answer` : ''}`)) : esc(tt('काही संकेतस्थळं GitHub ला अडवतात; फोन स्वतः तपासतो.', 'Some sites block GitHub; the phone checks them itself.'))} ${PF.busy ? '' : btn('pfNow', tt('आत्ता तपासा', 'Check now'), 'lnk')}</p>`;
-    const i = out.findIndex(x => x[0] === 'dh'); if (i >= 0) out.splice(i + 1, 0, ['pfl', line]);
+    const line = `<p class="note small" style="margin:14px 0 0">${PF.busy ? esc(tt('फोनवरून नवे लेख पाहतोय…', 'Looking for new posts from the phone…')) : st.at ? esc(tt(`फोनवरून शेवटचं पाहिलं: ${fdate(new Date(st.at))}${st.n ? ` · ${fnum(st.n)} नवे` : ''}${(st.bad || []).length ? ` · ${fnum(st.bad.length)} स्थळं उत्तरली नाहीत` : ''}`, `Last looked from the phone: ${fdate(new Date(st.at))}${st.n ? ` · ${st.n} new` : ''}${(st.bad || []).length ? ` · ${st.bad.length} sites did not answer` : ''}`)) : esc(tt('काही संकेतस्थळं GitHub ला अडवतात; फोन स्वतः तपासतो.', 'Some sites block GitHub; the phone checks them itself.'))} ${PF.busy ? '' : btn('pfNow', tt('आत्ता तपासा', 'Check now'), 'lnk')}</p>`;
+    const t = val('dTab', 'today'); const j = out.findIndex(x => x[0] === 'dcols'); if (j >= 0 && (t === 'today' || !['hi', 'mr', 'en', 'src'].includes(t))) out.splice(j + 1, 0, ['pfl', line]);
     return out;
   };
 }
@@ -5649,29 +5729,50 @@ function srcInfo(key){
   if (it) return {label: label(it, 60), url: '', rid: '', lang: ''};
   return {label: String(key || '').slice(0, 200), url: '', rid: '', lang: ''};
 }
-/* English: Free Dictionary (dictionaryapi.dev), else Wiktionary; both answer the phone directly */
-const EN_C = new Map();
+/* English: first the WordNet kept on this site (kosh/ew + kosh/es, built by ‘Build dictionaries’): instant, offline.
+   Only if that has nothing, the two free online dictionaries are asked at the same time and the first answer is used.
+   Every answer is remembered on the phone, so a word looked up once comes back at once. */
+const EN_C = new Map(), EN_K = 'so.endict';
+function enForms(w){
+  const x = w.toLowerCase().replace(/[’']s$/, '').replace(/[’']/g, "'"), f = [x];
+  const add = v => { if (v && v.length > 1 && !f.includes(v)) f.push(v); };
+  if (/ies$/.test(x)) add(x.slice(0, -3) + 'y'); if (/(s|x|z|ch|sh)es$/.test(x)) add(x.slice(0, -2)); if (/s$/.test(x) && !/ss$/.test(x)) add(x.slice(0, -1));
+  if (/ied$/.test(x)) add(x.slice(0, -3) + 'y'); if (/ed$/.test(x)){ add(x.slice(0, -2)); add(x.slice(0, -1)); if (/(.)\1ed$/.test(x)) add(x.slice(0, -3)); }
+  if (/ing$/.test(x)){ add(x.slice(0, -3)); add(x.slice(0, -3) + 'e'); if (/(.)\1ing$/.test(x)) add(x.slice(0, -4)); }
+  if (/ier$|iest$/.test(x)) add(x.replace(/ie(r|st)$/, 'y')); if (/er$/.test(x)) { add(x.slice(0, -2)); add(x.slice(0, -1)); } if (/est$/.test(x)) { add(x.slice(0, -3)); add(x.slice(0, -2)); }
+  if (/ily$/.test(x)) add(x.slice(0, -3) + 'y'); if (/ly$/.test(x)) add(x.slice(0, -2));
+  return f;
+}
+function enMem(){ try { return JSON.parse(lsGet(EN_K) || '{}') || {}; } catch (e) { return {}; } }
+function enRemember(k, v){ const m = enMem(); m[k] = v; const ks = Object.keys(m); if (ks.length > 600) for (const x of ks.slice(0, ks.length - 600)) delete m[x]; try { lsSet(EN_K, JSON.stringify(m)); } catch (e) {} }
+async function enOnline(k){
+  const one = async () => {
+    const j = await getJSON('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(k), 7000);
+    const senses = [], ph = (Array.isArray(j) && (j.find(e => e.phonetic) || {}).phonetic) || '';
+    for (const e of Array.isArray(j) ? j : []) for (const m of e.meanings || []) for (const d of (m.definitions || []).slice(0, 4)) senses.push([m.partOfSpeech || '', d.definition || '', d.example || '', (d.synonyms || m.synonyms || []).slice(0, 5).join(', ')]);
+    if (!senses.length) throw new Error('none');
+    return {form: (j[0] && j[0].word) || k, ph, senses: senses.slice(0, 10), src: 'Free Dictionary'};
+  };
+  const two = async () => {
+    const j = await getJSON('https://en.wiktionary.org/api/rest_v1/page/definition/' + encodeURIComponent(k), 7000), senses = [];
+    for (const m of (j && j.en) || []) for (const d of (m.definitions || []).slice(0, 4)){ const g = String(d.definition || '').replace(/<[^>]+>/g, '').trim(); if (g) senses.push([m.partOfSpeech || '', g, String((d.examples || [])[0] || '').replace(/<[^>]+>/g, ''), '']); }
+    if (!senses.length) throw new Error('none');
+    return {form: k, ph: '', senses: senses.slice(0, 10), src: 'Wiktionary'};
+  };
+  try { return await Promise.any([one(), two()]); } catch (e) { return null; }
+}
 async function enFind(w){
   const k = w.toLowerCase(); if (EN_C.has(k)) return EN_C.get(k);
+  const mem = enMem()[k]; if (mem){ EN_C.set(k, mem); return mem; }
   let out = null;
-  try {
-    const j = await getJSON('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(k), 12000);
-    if (Array.isArray(j) && j.length){
-      const senses = [], ph = (j.find(e => e.phonetic) || {}).phonetic || '';
-      for (const e of j) for (const m of e.meanings || []) for (const d of (m.definitions || []).slice(0, 4)) senses.push([m.partOfSpeech || '', d.definition || '', d.example || '', (d.synonyms || m.synonyms || []).slice(0, 5).join(', ')]);
-      if (senses.length) out = {form: j[0].word || k, ph, senses: senses.slice(0, 10), src: 'Free Dictionary'};
-    }
-  } catch (e) {}
-  if (!out) try {
-    const j = await getJSON('https://en.wiktionary.org/api/rest_v1/page/definition/' + encodeURIComponent(k), 12000), senses = [];
-    for (const m of (j && j.en) || []) for (const d of (m.definitions || []).slice(0, 4)){ const g = String(d.definition || '').replace(/<[^>]+>/g, '').trim(); if (g) senses.push([m.partOfSpeech || '', g, String((d.examples || [])[0] || '').replace(/<[^>]+>/g, ''), '']); }
-    if (senses.length) out = {form: k, ph: '', senses: senses.slice(0, 10), src: 'Wiktionary'};
-  } catch (e) {}
-  EN_C.set(k, out); return out;
+  try { const r = await wnFind(enForms(w), 'e'); if (r && r.senses && r.senses.length) out = {form: r.form, ph: '', senses: r.senses.slice(0, 10), src: 'WordNet (Princeton)', local: true}; } catch (e) {}
+  if (!out) out = await enOnline(k);
+  EN_C.set(k, out); if (out && !out.local) enRemember(k, out);
+  return out;
 }
 function enHTML(r){
   if (!r || !r.senses || !r.senses.length) return '';
-  return `${r.ph ? `<p class="note small">${esc(r.ph)}</p>` : ''}<ol class="wsl">${r.senses.map(([pos, g, ex, syn]) => `<li>${pos ? `<i class="note small">${esc(pos)}</i> ` : ''}${esc(g)}${ex ? `<br><span class="note small">“${esc(ex)}”</span>` : ''}${syn ? `<br><span class="note small">${esc(tt('समानार्थी: ', 'Synonyms: '))}${esc(syn)}</span>` : ''}</li>`).join('')}</ol><p class="note small">${esc(r.src)}</p>`;
+  return `${r.form && r.form !== (S.ws && S.ws.w || '').toLowerCase() ? `<p class="note small">${esc(tt('मूळ रूप: ', 'Base form: '))}<b>${esc(r.form)}</b></p>` : ''}${r.ph ? `<p class="note small">${esc(r.ph)}</p>` : ''}<ol class="wsl">${r.senses.map(([pos, g, ex, syn]) => `<li>${pos ? `<i class="note small">${esc(pos)}</i> ` : ''}${esc(g)}${ex ? `<br><span class="note small">“${esc(ex)}”</span>` : ''}${syn ? `<br><span class="note small">${esc(tt('समानार्थी: ', 'Synonyms: '))}${esc(syn)}</span>` : ''}</li>`).join('')}</ol><p class="note small">${esc(r.src)}</p>`;
 }
 function wsOpen(w, o){
   w = String(w || '').replace(/^[\s'"“”‘’(\[«]+|[\s'"“”‘’)\]».,;:!?।॥-]+$/g, '').slice(0, 60); if (!w) return;
