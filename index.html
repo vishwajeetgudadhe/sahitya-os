@@ -5670,7 +5670,7 @@ function wsOpen(w, o){
   w = String(w || '').replace(/^[\s'"“”‘’(\[«]+|[\s'"“”‘’)\]».,;:!?।॥-]+$/g, '').slice(0, 60); if (!w) return;
   const prev = S.ws, hist = o.hist || (o.chain && prev && prev.w !== w ? (prev.hist || []).concat([prev]).slice(-6) : []);
   const s = scriptOf(w), lang0 = o.lang && o.lang !== 'und' ? o.lang.split('-')[0] : '', d = detect(o.ctx || w).lang;
-  const L = s === 'Arab' ? 'ur' : s === 'Latn' ? (lang0 === 'ur' || lang0 === 'hi' ? lang0 : 'en') : (lang0 === 'mr' || lang0 === 'hi' || lang0 === 'ur' ? lang0 : d === 'mr' ? 'mr' : 'hi');
+  const L = s === 'Arab' ? 'ur' : s === 'Latn' ? 'en' : (lang0 === 'mr' || lang0 === 'hi' || lang0 === 'ur' ? lang0 : d === 'mr' ? 'mr' : 'hi');
   S.ws = {w, L, s, ctx: String(o.ctx || '').slice(0, 600), src: o.src || '', res: {}, ai: null, saved: all('word').find(x => x.w === w) || null, hist};
   const el = wsEl(); el.hidden = false; document.documentElement.classList.add('ws-open');
   wsPaint(); wsLookup(S.ws);
@@ -5687,8 +5687,8 @@ async function wsLookup(st){
     jobs.push(plattsFind(hiForms(st.w), 'Deva').then(v => done('pl', v)));
     jobs.push(molFind(mrForms(st.w)).then(v => done('mol', v)));
     jobs.push(skFind(mrForms(st.w)).then(v => done('sk', v)));
-  } else if (s === 'Arab' || (s === 'Latn' && st.L !== 'en')) jobs.push(plattsFind(forms, s).then(v => done('pl', v)));
-  else if (s === 'Latn') jobs.push(enFind(st.w).then(v => done('en', v)));
+  } else if (s === 'Arab') jobs.push(plattsFind(forms, s).then(v => done('pl', v)));
+  if (s === 'Latn') jobs.push(enFind(st.w).then(v => done('en', v)));
   jobs.push(koshMeta().then(m => done('meta', m)));
   await Promise.all(jobs.map(p => p.catch(() => null)));
   if (S.ws === st){ st.fin = true; wsPaint(); }
