@@ -17,7 +17,7 @@ import html, io, json, os, re, sys, tarfile, time, unicodedata, urllib.parse, ur
 
 OUT = 'kosh'
 UA = {'User-Agent': 'Sahitya OS dictionary builder (personal use, about one request a second)'}
-ONLY = os.environ.get('KOSH_ONLY', '').strip().lower()   # '', 'wordnet' or 'platts'
+ONLY = os.environ.get('KOSH_ONLY', '').strip().lower()   # '', 'wordnet', 'english' or 'platts'
 
 
 def get(url, binary=False, tries=3, timeout=90):
@@ -354,12 +354,54 @@ def platts(meta):
     return True
 
 
+EN_POS = {'n': 'noun', 'v': 'verb', 'a': 'adjective', 's': 'adjective', 'r': 'adverb'}
+def english(meta):
+    """Princeton WordNet 3.0 (free licence, notice kept in kosh/ew/LICENSE.txt): English meanings on tap, from this site."""
+    print('--- English WordNet: downloading (about 11 MB)', flush=True)
+    try: raw = get('https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip', binary=True, timeout=300)
+    except Exception as e: print('English WordNet could not be downloaded:', str(e)[:200]); return False
+    import zipfile
+    z = zipfile.ZipFile(io.BytesIO(raw)); rd = lambda n: z.read('wordnet/' + n).decode('utf-8', 'replace')
+    syn, off2sid, sid = {}, {}, 0
+    for pf in ('noun', 'verb', 'adj', 'adv'):
+        for line in rd('data.' + pf).splitlines():
+            if not line or line.startswith('  '): continue
+            head, _, gl = line.partition(' | ')
+            t = head.split(); off, ss = t[0], t[2]; n = int(t[3], 16)
+            words = [t[4 + 2 * i].replace('_', ' ') for i in range(n)]
+            words = [re.sub(r'\([a-z]+\)$', '', w) for w in words]
+            exs = re.findall(r'"([^"]+)"', gl); g = re.sub(r';?\s*"[^"]*"', '', gl).strip().rstrip(';').strip()
+            sid += 1; off2sid[(pf, off)] = sid
+            syn[sid] = [EN_POS.get(ss, ''), g[:400], ' / '.join(exs[:2])[:300], ', '.join(dict.fromkeys(words))[:200]]
+    idx, byp = {}, {}
+    for pf in ('noun', 'verb', 'adj', 'adv'):   # sense order = how common each meaning is
+        for line in rd('index.' + pf).splitlines():
+            if not line or line.startswith('  '): continue
+            t = line.split(); lemma = t[0].replace('_', ' '); cnt = int(t[2]); offs = t[-cnt:]
+            ids = [off2sid[(pf, o)] for o in offs if (pf, o) in off2sid]
+            idx.setdefault(lemma, []).extend(ids); byp.setdefault(pf, {})[lemma] = ids
+    for pf in ('noun', 'verb', 'adj', 'adv'):   # irregular forms: went → go, mice → mouse
+        for line in rd(pf + '.exc').splitlines():
+            t = line.split()
+            if len(t) >= 2:
+                for b in t[1:]:
+                    for i in byp.get(pf, {}).get(b.replace('_', ' '), []):
+                        if i not in idx.setdefault(t[0].replace('_', ' '), []): idx[t[0].replace('_', ' ')].append(i)
+    nw, ns = wn_write('e', syn, idx)
+    os.makedirs(os.path.join(OUT, 'ew'), exist_ok=True)
+    open(os.path.join(OUT, 'ew', 'LICENSE.txt'), 'w', encoding='utf-8').write(rd('LICENSE'))
+    meta['ew'] = len(idx); meta['es'] = len(syn); meta['en_source'] = 'Princeton WordNet 3.0'
+    print('English: %d meanings, %d words, %d + %d files' % (len(syn), len(idx), nw, ns), flush=True)
+    for w in ['luminous', 'went', 'reticent', 'mice']: print('  ', w, '=>', [syn[i][1][:60] for i in idx.get(w, [])[:2]])
+    return len(syn) > 100000
+
 if __name__ == '__main__':
     meta = {}
     try: meta = json.load(open(os.path.join(OUT, 'meta.json'), encoding='utf-8'))
     except Exception: pass
     ok = True
     if ONLY in ('', 'wordnet'): ok = wordnet(meta) and ok
+    if ONLY in ('', 'english') or not meta.get('ew'): ok = english(meta) and ok
     if ONLY == 'platts' or (ONLY == '' and (meta.get('pl') or 0) < 60000): ok = platts(meta) and ok
     meta['built'] = time.strftime('%Y-%m-%d')
     dump(os.path.join(OUT, 'meta.json'), meta)
