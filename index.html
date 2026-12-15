@@ -5235,7 +5235,7 @@ async function phoneFeeds(force){
   const st = pfState(); if (!force && st.at && Date.now() - Date.parse(st.at) < PF_EVERY) return;
   PF.busy = true; if (force) paint();
   /* the same sites GitHub reads for the inbox (not the reference sites like the Vishwakosh, nor Bombay Lit Mag's 15-day turn), and sites you added */
-  const PF_IDS = new Set('rekhta samalochan sadaneera awrhindi nayapath vagartha naandipath sammukh sadhana pahleebar ekregh aabohawa kaushiki kinkarlok meraranng indrdhanush anunad hakara nayidhara parisreview kavitakosh gadyakosh'.split(' '));
+  const PF_IDS = new Set('rekhta samalochan sadaneera awrhindi nayapath vagartha naandipath sammukh sadhana pahleebar ekregh aabohawa kaushiki kinkarlok meraranng indrdhanush anunad hakara nayidhara parisreview kavitakosh gadyakosh lithub nyrb granta asymptote'.split(' '));
   const srcs = srcList().filter(x => !x.off && safeUrl(x.url) && (PF_IDS.has(x.id) || x.by === 'you'));
   const map = radarMap(), got = [], ok = [], bad = [];
   const jobs = srcs.map(src => async () => {
@@ -5642,6 +5642,30 @@ function srcInfo(key){
   if (it) return {label: label(it, 60), url: '', rid: '', lang: ''};
   return {label: String(key || '').slice(0, 200), url: '', rid: '', lang: ''};
 }
+/* English: Free Dictionary (dictionaryapi.dev), else Wiktionary; both answer the phone directly */
+const EN_C = new Map();
+async function enFind(w){
+  const k = w.toLowerCase(); if (EN_C.has(k)) return EN_C.get(k);
+  let out = null;
+  try {
+    const j = await getJSON('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(k), 12000);
+    if (Array.isArray(j) && j.length){
+      const senses = [], ph = (j.find(e => e.phonetic) || {}).phonetic || '';
+      for (const e of j) for (const m of e.meanings || []) for (const d of (m.definitions || []).slice(0, 4)) senses.push([m.partOfSpeech || '', d.definition || '', d.example || '', (d.synonyms || m.synonyms || []).slice(0, 5).join(', ')]);
+      if (senses.length) out = {form: j[0].word || k, ph, senses: senses.slice(0, 10), src: 'Free Dictionary'};
+    }
+  } catch (e) {}
+  if (!out) try {
+    const j = await getJSON('https://en.wiktionary.org/api/rest_v1/page/definition/' + encodeURIComponent(k), 12000), senses = [];
+    for (const m of (j && j.en) || []) for (const d of (m.definitions || []).slice(0, 4)){ const g = String(d.definition || '').replace(/<[^>]+>/g, '').trim(); if (g) senses.push([m.partOfSpeech || '', g, String((d.examples || [])[0] || '').replace(/<[^>]+>/g, ''), '']); }
+    if (senses.length) out = {form: k, ph: '', senses: senses.slice(0, 10), src: 'Wiktionary'};
+  } catch (e) {}
+  EN_C.set(k, out); return out;
+}
+function enHTML(r){
+  if (!r || !r.senses || !r.senses.length) return '';
+  return `${r.ph ? `<p class="note small">${esc(r.ph)}</p>` : ''}<ol class="wsl">${r.senses.map(([pos, g, ex, syn]) => `<li>${pos ? `<i class="note small">${esc(pos)}</i> ` : ''}${esc(g)}${ex ? `<br><span class="note small">“${esc(ex)}”</span>` : ''}${syn ? `<br><span class="note small">${esc(tt('समानार्थी: ', 'Synonyms: '))}${esc(syn)}</span>` : ''}</li>`).join('')}</ol><p class="note small">${esc(r.src)}</p>`;
+}
 function wsOpen(w, o){
   w = String(w || '').replace(/^[\s'"“”‘’(\[«]+|[\s'"“”‘’)\]».,;:!?।॥-]+$/g, '').slice(0, 60); if (!w) return;
   const prev = S.ws, hist = o.hist || (o.chain && prev && prev.w !== w ? (prev.hist || []).concat([prev]).slice(-6) : []);
@@ -5664,6 +5688,7 @@ async function wsLookup(st){
     jobs.push(molFind(mrForms(st.w)).then(v => done('mol', v)));
     jobs.push(skFind(mrForms(st.w)).then(v => done('sk', v)));
   } else if (s === 'Arab' || (s === 'Latn' && st.L !== 'en')) jobs.push(plattsFind(forms, s).then(v => done('pl', v)));
+  else if (s === 'Latn') jobs.push(enFind(st.w).then(v => done('en', v)));
   jobs.push(koshMeta().then(m => done('meta', m)));
   await Promise.all(jobs.map(p => p.catch(() => null)));
   if (S.ws === st){ st.fin = true; wsPaint(); }
@@ -5684,6 +5709,7 @@ function bestGloss(st){
   const plG = () => String(pl[3] || '').replace(/^[^,]*?\b(s\.[mf]\.|adj\.|v\.[nt]\.|adv\.|part\.|conj\.|interj\.|prep\.|pron\.)\s*/i, '').split(/[;:]|\s—/)[0].slice(0, 160);
   const molG = () => r.mol.text.replace(/^[^A-Z]*?(?=[A-Z])/, '').split(/;|\s2\s/)[0].slice(0, 160);
   if (st.ai && st.ai.mr) return st.ai.mr + (st.ai.en ? ' (' + st.ai.en + ')' : '');
+  if (st.L === 'en' && r.en && r.en.senses && r.en.senses[0]) return r.en.senses[0][1].slice(0, 160);
   if (wn) return wn[1];
   if (st.L === 'mr'){ if (r.sk && r.sk.text) return r.sk.text; if (r.mol && r.mol.text) return molG(); if (pl) return plG(); return ''; }
   if (pl) return plG();
@@ -5698,7 +5724,7 @@ function wsPaint(){
   const pl = plHTML(r.pl), mol = r.mol && r.mol.text ? `${r.mol.form !== st.w ? `<p class="note small">${esc(tt('मूळ रूप: ', 'Base form: '))}<b class="serif">${esc(r.mol.form)}</b></p>` : ''}<div class="wtx">${molFmt(OPEN['wsm'] || r.mol.text.length < 600 ? r.mol.text : r.mol.text.slice(0, 600).replace(/\s\S*$/, '') + ' …')}${r.mol.text.length >= 600 ? ' ' + btn('wsMolMore', OPEN['wsm'] ? tt('कमी', 'Less') : tt('पूर्ण नोंद', 'Whole entry'), 'lnk') : ''}</div>` : '';
   const sk = r.sk && r.sk.text ? `<p class="wtx">${r.sk.form !== st.w ? `<b class="serif">${esc(r.sk.form)}</b>: ` : ''}${esc(r.sk.text)}</p>` : '';
   /* the text's own language first; the other language's dictionaries fold away unless the first found nothing */
-  const mainS = (L === 'mr'
+  const mainS = L === 'en' ? [wsSec(tt('इंग्रजी शब्दकोश', 'English dictionary'), enHTML(r.en))].filter(Boolean) : (L === 'mr'
     ? [wsSec(tt('मराठी शब्दकोश (वर्डनेट)', 'Marathi WordNet'), wnMain), wsSec(tt('मोल्सवर्थ (१८५७)', 'Molesworth (1857)'), mol), wsSec(tt('मराठी–इंग्रजी', 'Marathi–English'), sk)]
     : [wsSec(tt('हिंदी शब्दकोश (वर्डनेट)', 'Hindi WordNet'), wnMain), wsSec(tt('प्लॅट्स: उर्दू, हिंदी, इंग्रजी (१८८४)', 'Platts: Urdu, Hindi, English (1884)'), pl)]).filter(Boolean);
   const otherS = (L === 'mr'
@@ -7120,11 +7146,11 @@ const SRC_NEW = [
   ['kinkarlok', 'किंकरलोक', 'Kinkarlok', 'https://kinkarlok.blogspot.com/', 'hi'], ['meraranng', 'मेरा रंग', 'Mera Rang', 'https://meraranng.com/', 'hi'],
   ['indrdhanush', 'इंद्रधनुष', 'Indradhanush', 'https://indrdhanush.in/', 'hi'], ['anunad', 'अनुनाद', 'Anunad', 'https://anunad.com/', 'hi'],
   ['hakara', 'हाकारा', 'Hakara', 'https://hakara.in/', 'mr'], ['nayidhara', 'नई धारा', 'Nayi Dhara', 'https://nayidhara.in/', 'hi'],
-  ['parisreview', 'द पॅरिस रिव्ह्यू', 'The Paris Review', 'https://www.theparisreview.org/', 'en'], ['bombaylitmag', 'बॉम्बे लिटररी मॅगझिन', 'Bombay Literary Magazine', 'https://bombaylitmag.com/', 'en'],
+  ['parisreview', 'द पॅरिस रिव्ह्यू', 'The Paris Review', 'https://www.theparisreview.org/', 'en'], ['lithub', 'लिटररी हब', 'Literary Hub', 'https://lithub.com/', 'en'], ['nyrb', 'न्यू यॉर्क रिव्ह्यू ऑफ बुक्स', 'The New York Review of Books', 'https://www.nybooks.com/', 'en'], ['granta', 'ग्रांटा', 'Granta', 'https://granta.com/', 'en'], ['wwb', 'वर्ड्स विदाउट बॉर्डर्स', 'Words Without Borders', 'https://wordswithoutborders.org/', 'en'], ['guardianbooks', 'द गार्डियन: पुस्तकं', 'The Guardian Books', 'https://www.theguardian.com/books', 'en'], ['lrb', 'लंडन रिव्ह्यू ऑफ बुक्स', 'London Review of Books', 'https://www.lrb.co.uk/blog', 'en'], ['poetrymag', 'पोएट्री मॅगझिन', 'Poetry Magazine', 'https://www.poetryfoundation.org/poetrymagazine', 'en'], ['asymptote', 'असिम्प्टोट', 'Asymptote', 'https://www.asymptotejournal.com/', 'en'], ['bombaylitmag', 'बॉम्बे लिटररी मॅगझिन', 'Bombay Literary Magazine', 'https://bombaylitmag.com/', 'en'],
   ['kavitakosh', 'कविता कोश', 'Kavita Kosh', 'https://kavitakosh.org/', 'hi'], ['gadyakosh', 'गद्य कोश', 'Gadya Kosh', 'https://gadyakosh.org/', 'hi'], ['hindisamay', 'हिंदी समय', 'Hindi Samay', 'https://hindisamay.com/', 'hi']
 ].map(([id, name, en, url, lang]) => ({id, name, en, url, lang, kind: 'webmag', what: ['', '']}));
 { const sl0 = srcList; srcList = function(){ const out = sl0(); for (const s of SRC_NEW) if (!out.some(x => x.id === s.id)) out.push(s); return out; }; }
-for (const h of ['meraranng.com', 'indrdhanush.in', 'anunad.com', 'hakara.in', 'nayidhara.in', 'bombaylitmag.com', 'metrograph.com', 'www.theparisreview.org', 'marathivishwakosh.org', 'www.marathivishwakosh.org']) WP_HOSTS.add(h);
+for (const h of ['meraranng.com', 'indrdhanush.in', 'anunad.com', 'hakara.in', 'nayidhara.in', 'bombaylitmag.com', 'metrograph.com', 'www.theparisreview.org', 'marathivishwakosh.org', 'www.marathivishwakosh.org', 'lithub.com', 'www.nybooks.com', 'granta.com', 'www.asymptotejournal.com']) WP_HOSTS.add(h);
 
 const PK = {data: null, at: 0, busy: false};
 function picksLoad(force){
