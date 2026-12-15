@@ -1,6 +1,6 @@
 {
  "nitch": {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "notes": {
    "1787762075": "Dolly Parton",
    "1786630496": "Glen Hansard",
@@ -25,41 +25,154 @@
    "1734137145": "Sophie Scholl",
    "1734053106": "Nikki Giovanni",
    "1723991015": "Gena Rowlands",
-   "1721433070": "Walter Lippmann"
+   "1721433070": "Walter Lippmann",
+   "1714584276": "Paul Auster",
+   "1708129739": "Alexei Navalny",
+   "1707601795": "Mahmoud Darwish",
+   "1698627659": "Hannah Arendt",
+   "1698627300": "Andrei Tarkovsky",
+   "1698626839": "Jean Giraud",
+   "1698626469": "Akira Kurosawa",
+   "1698625760": "Bob Dylan",
+   "1692839386": "Elliot Erwitt",
+   "1691701612": "William Irwin Thompson",
+   "1691701416": "Mary Oliver",
+   "1691701192": "John Coltrane"
   },
   "back": "going",
-  "cursor": "1721433070",
+  "cursor": "1691701192",
   "today": {
-   "id": "1781482634",
-   "name": "Duane Michals",
-   "url": "https://www.nitch.com/notes/1781482634",
+   "id": "1708129739",
+   "name": "Alexei Navalny",
+   "url": "https://www.nitch.com/notes/1708129739",
    "imgs": [
-    "https://www.nitch.com/content/notes/1781482634-0.jpg",
-    "https://www.nitch.com/content/notes/1781482634-1.jpg",
-    "https://www.nitch.com/content/notes/1781482634-2.jpg",
-    "https://www.nitch.com/content/notes/1781482634-3.jpg",
-    "https://www.nitch.com/content/notes/1781482634-4.jpg",
-    "https://www.nitch.com/content/notes/1781482634-5.jpg",
-    "https://www.nitch.com/content/notes/1781482634-6.jpg",
-    "https://www.nitch.com/content/notes/1781482634-7.jpg",
-    "https://www.nitch.com/content/notes/1781482634-8.jpg",
-    "https://www.nitch.com/content/notes/1781482634-9.jpg"
+    "https://www.nitch.com/content/notes/1708129739-0.jpg",
+    "https://www.nitch.com/content/notes/1708129739-1.jpg",
+    "https://www.nitch.com/content/notes/1708129739-2.jpg",
+    "https://www.nitch.com/content/notes/1708129739-3.jpg",
+    "https://www.nitch.com/content/notes/1708129739-4.jpg",
+    "https://www.nitch.com/content/notes/1708129739-5.jpg",
+    "https://www.nitch.com/content/notes/1708129739-6.jpg",
+    "https://www.nitch.com/content/notes/1708129739-7.jpg",
+    "https://www.nitch.com/content/notes/1708129739-8.jpg",
+    "https://www.nitch.com/content/notes/1708129739-9.jpg"
    ]
   }
  },
  "poetry": {
   "date": "2026-12-14",
   "url": "https://www.poetryfoundation.org/poems/49606/early-december-in-croton-on-hudson",
-  "title": "Read More",
-  "poet": ""
+  "title": "Early December in Croton-on-Hudson",
+  "poet": "Louise Glück",
+  "html": "<p>Spiked sun. The Hudson’s<br>\nWhittled down by ice.<br>\nI hear the bone dice<br>\nOf blown gravel clicking. Bone-<br>\npale, the recent snow<br>\nFastens like fur to the river.<br>\nStandstill. We were leaving to deliver<br>\nChristmas presents when the tire blew<br>\nLast year. Above the dead valves pines pared<br>\nDown by a storm stood, limbs bared . . .<br>\nI want you.</p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/collections/144637/winter-poems\">Read more winter poems in our collection.</a></p></em></p>",
+  "list": [
+   {
+    "date": "2026-12-14",
+    "url": "https://www.poetryfoundation.org/poems/49606/early-december-in-croton-on-hudson",
+    "title": "Early December in Croton-on-Hudson",
+    "poet": "Louise Glück",
+    "html": "<p>Spiked sun. The Hudson’s<br>\nWhittled down by ice.<br>\nI hear the bone dice<br>\nOf blown gravel clicking. Bone-<br>\npale, the recent snow<br>\nFastens like fur to the river.<br>\nStandstill. We were leaving to deliver<br>\nChristmas presents when the tire blew<br>\nLast year. Above the dead valves pines pared<br>\nDown by a storm stood, limbs bared . . .<br>\nI want you.</p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/collections/144637/winter-poems\">Read more winter poems in our collection.</a></p></em></p>"
+   },
+   {
+    "date": "2026-12-13",
+    "url": "https://www.poetryfoundation.org/poetrymagazine/poems/1836969/so-much",
+    "title": "So Much",
+    "poet": "Felícia Fuster",
+    "html": "<p>This is my landscape:&nbsp;<br>good tidings and sunrises.&nbsp;<br><br>My cabinets are&nbsp;<br>all full of songs and of blades.<br>They’re pigeons these bones of mine.</p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/poetrymagazine/articles/1836981/on-translating-felicia-fuster\">Read Marialena Carr's translator's note on this poem in the current issue of <i>Poetry</i>.</a></p></em></p>"
+   },
+   {
+    "date": "2026-12-12",
+    "url": "https://www.poetryfoundation.org/poetrymagazine/poems/58373/unfinished-business",
+    "title": "Unfinished Business",
+    "poet": "Primo Levi",
+    "html": "<p>Sir, please accept my resignation<br>As of next month,<br>And, if it seems right, plan on replacing me.<br>I’m leaving much unfinished work,<br>Whether out of laziness or actual problems.<br>I was supposed to tell someone something,<br>But I no longer know what and to whom: I’ve forgotten.<br>I was also supposed to donate something — <br>A wise word, a gift, a kiss;<br>I put it off from one day to the next. I’m sorry.<br>I’ll do it in the short time that remains.<br>I’m afraid I’ve neglected important clients.<br>I was meant to visit<br>Distant cities, islands, desert lands;<br>You’ll have to cut them from the program<br>Or entrust them to my successor.<br>I was supposed to plant trees and I didn’t;<br>To build myself a house,<br>Maybe not beautiful, but based on plans.<br>Mainly, I had in mind<br>A marvelous book, kind sir,<br>Which would have revealed many secrets,<br>Alleviated pains and fears,<br>Eased doubts, given many<br>The gift of tears and laughter.<br>You’ll find its outline in my drawer,<br>Down below, with the unfinished business;<br>I didn’t have the time to write it out, which is a shame,<br>It would have been a fundamental work.<br><br>\n</p><div style=\"text-align: right;\"><em><span class=\"attribution\">Translated from the Italian</span></em></div>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/blog/uncategorized/52994/journal-day-five-56d34c73a7324\">Read translator Jonathan Galassi's journal entry about poetry and fear.</a></p></em></p>"
+   },
+   {
+    "date": "2026-12-11",
+    "url": "https://www.poetryfoundation.org/poems/50084/i-will-not-save-the-world",
+    "title": "I Will Not Save the World",
+    "poet": "Jerome Rothenberg",
+    "html": "<p>I like to cross<br>\nthese borders. They take place<br>\nbetween the dead &amp; dead.<br>\nI make my mind up<br>\nto be honest<br>\nonly I fail to meet<br>\ntheir expectations.<br>\nI will not save the world.<br>\nThe power in my blood<br>\nruns through my shoe.<br>\nI have never known fatigue<br>\nbut know it now. I whistle<br>\n&amp; the dog sits still<br>\n&amp; ponders.<br>\nNobody else is resting<br>\nor in love.<br>\nThe taste of death is in my mouth.<br>\nI suck it like an arm<br>\nuntil it breaks me.<br>\nIt is the fate of animals<br>\n&amp; birds<br>\nthe small lives left behind.<br>\nThe children in the woods<br>\nrun by like children.<br>\nI hide under a blanket<br>\nsick with counting.<br>\nTwo &amp; two are five<br>\nbut two times two<br>\nis always four.<br>\nCall me tomorrow<br>\n—says the voice—<br>\n&amp; I will call you back.<br>\n<em>I am a net for all<br>\nvoracious fish</em>                           (E. Södergran)<br>\n&amp; long for hell.</p>\n<h3>Editor's Note</h3>\n<p><em><p>Jerome Rothenberg was born on this day in 1931. <a href=\"https://www.poetryfoundation.org/audio/75063/now-is-the-time-a-discussion-of-jerome-rothenbergs-a-paradise-of-poets\">Listen to a discussion of this poem in this episode of <i>Poem Talk</i>.</a></p></em></p>"
+   },
+   {
+    "date": "2026-12-10",
+    "url": "https://www.poetryfoundation.org/poems/56459/glass-was-the-street-in-tinsel-peril-1518",
+    "title": "\"Glass was the Street - in Tinsel Peril\" (1518)",
+    "poet": "Emily Dickinson",
+    "html": "<p>Glass was the Street - in Tinsel Peril<br>\nTree and Traveller stood.<br>\nFilled was the Air with merry venture<br>\nHearty with Boys the Road.<br>\n<br>\nShot the lithe Sleds like Shod vibrations<br>\nEmphacized and gone<br>\nIt is the Past’s supreme italic<br>\nMakes the Present mean -</p>\n<h3>Editor's Note</h3>\n<p><em><p>Emily Dickinson was born on this day in 1830. <a href=\"https://www.poetryfoundation.org/articles/70260/emily-dickinson-101\">Read more in this poem sampler.</a></p></em></p>"
+   },
+   {
+    "date": "2026-12-09",
+    "url": "https://www.poetryfoundation.org/poems/46453/on-shakespeare-1630",
+    "title": "On Shakespeare. 1630",
+    "poet": "John Milton",
+    "html": "<p>What needs my Shakespeare for his honoured bones,<br>The labor of an age in pilèd stones,<br>Or that his hallowed relics should be hid   <br>Under a star-ypointing pyramid? <br>Dear son of Memory, great heir of fame, <br>What need’st thou such weak witness of thy name?<br>Thou in our wonder and astonishment <br>Hast built thyself a live-long monument. <br>For whilst to th’ shame of slow-endeavouring art,   <br>Thy easy numbers flow, and that each heart   <br>Hath from the leaves of thy unvalued book <br>Those Delphic lines with deep impression took,   <br>Then thou, our fancy of itself bereaving,   <br>Dost make us marble with too much conceiving; <br>And so sepúlchred in such pomp dost lie,<br>That kings for such a tomb would wish to die.</p>\n<h3>Editor's Note</h3>\n<p><em><p>John Milton was born on this day in 1608. <a href=\"https://www.poetryfoundation.org/articles/157023/milton-you-should-be-living-at-this-hour\">Read Ed Simons's essay to learn more about Milton.</a></p></em></p>"
+   },
+   {
+    "date": "2026-12-08",
+    "url": "https://www.poetryfoundation.org/poetrymagazine/poems/1837051/in-search-of-the-holy-ghazal",
+    "title": "In Search of the Holy Ghazal",
+    "poet": "Lesléa Newman",
+    "html": "<p>From sunrise to sunset, I write the ghazal.<br>From sunrise to sunset, I fight the ghazal.<br><br>Rubbing two pencils together like sticks,<br>Hoping a spark will ignite the ghazal.<br><br>Sitting in silence, no sound but my breath,<br>Will Buddha-like stillness invite the ghazal?<br><br>Traveling to faraway places unknown,<br>In search of new ways to excite the ghazal.<br><br>I seek out a queen holding court from her throne,<br>And beg her to leap up and knight the ghazal.<br><br>Will a radif appear if I offer a treat?<br>Might bittersweet chocolate delight the ghazal?<br><br>The qafia taunts me, refusing to rhyme.<br>In need of a scribe who will ghostwrite the ghazal.<br><br>Did I make a mistake in a previous life<br>And somehow by accident slight the ghazal?<br><br>What if I scribble as fast as I can?<br>Will spewing out words expedite the ghazal?<br><br>I compose a sestina, a sonnet, an ode,<br>And prove I’m a poet despite the ghazal.<br><br>When three stars appear, I crawl into my bed.<br>Who whispers <i>sleep tight</i> and takes flight? The ghazal.<br><br>Lesléa can’t sleep so she studies the sky.<br>Out of reach near the moon shining bright: the ghazal.</p>"
+   },
+   {
+    "date": "2026-12-07",
+    "url": "https://www.poetryfoundation.org/poems/57552/winter-56d23b2e2f530",
+    "title": "Winter",
+    "poet": "Sudeep Sen",
+    "html": "<p>Couched on crimson cushions,</p>\n<p> pink bleeds gold</p>\n<p> </p>\n<p>and red spills into one’s heart.</p>\n<p> Broad leather keeps time,</p>\n<p> </p>\n<p>calibrating different hours</p>\n<p> in different zones</p>\n<p> </p>\n<p>unaware of the grammar</p>\n<p> that makes sense.</p>\n<p> </p>\n<p>Only random woofs and snores</p>\n<p> of two distant dogs</p>\n<p> </p>\n<p>on a very cold night</p>\n<p> clears fog that is unresolved.</p>\n<p> </p>\n<p>New plants wait for new heat —</p>\n<p> to grow, to mature.</p>\n<p> </p>\n<p>An old cane recliner contains</p>\n<p> poetry for peace — woven</p>\n<p> </p>\n<p>text keeping comfort in place.</p>\n<p> But it is the impatience of want</p>\n<p> </p>\n<p>that keeps equations unsolved.</p>\n<p> Heavy, translucent, vaporous,</p>\n<p> </p>\n<p>split red by mother tongues —</p>\n<p> winter’s breath is pink.</p>"
+   },
+   {
+    "date": "2026-12-06",
+    "url": "https://www.poetryfoundation.org/poetrymagazine/poems/1836957/aubade-1",
+    "title": "Aubade 1",
+    "poet": "Danielle Pafunda",
+    "html": "<p>A bod sought the wood in summer<br>just as it sought the wood in spring.<br>It sought the wood in wintertime,<br>in autumn, death, and ascending<br>breath. Hail the bod and hype the bod.&nbsp;<br>The bod a fan unfolding, bod&nbsp;<br>a fold in feeling. A red pulse&nbsp;<br>in a black pool and whoosh there goes<br>the origin story. The bod&nbsp;<br>a world that began with a bloom<br>a boom and it ended there, too,&nbsp;<br>a petal and a cloud.</p>"
+   },
+   {
+    "date": "2026-12-05",
+    "url": "https://www.poetryfoundation.org/poems/43199/color-56d221e6ec8fc",
+    "title": "Color",
+    "poet": "Christina Rossetti",
+    "html": "<p>What is pink? a rose is pink&nbsp;<br>By a fountain's brink.&nbsp;<br>What is red? a poppy's red&nbsp;<br>In its barley bed.&nbsp;<br>What is blue? the sky is blue&nbsp;<br>Where the clouds float thro'.&nbsp;<br>What is white? a swan is white&nbsp;<br>Sailing in the light.&nbsp;<br>What is yellow? pears are yellow,&nbsp;<br>Rich and ripe and mellow.&nbsp;<br>What is green? the grass is green,&nbsp;<br>With small flowers between.&nbsp;<br>What is violet? clouds are violet&nbsp;<br>In the summer twilight.&nbsp;<br>What is orange? Why, an orange,&nbsp;<br>Just an orange!</p>\n<h3>Editor's Note</h3>\n<p><em><p>Christina Rossetti was born on this day in 1830. <a href=\"https://www.poetryfoundation.org/articles/147403/painted-ladies\">For more Rossetti, read this article by Rachel Vorona Cote.</a></p></em></p>"
+   },
+   {
+    "date": "2026-12-04",
+    "url": "https://www.poetryfoundation.org/poems/50031/chanukah-lights-tonight",
+    "title": "Chanukah Lights Tonight",
+    "poet": "Steven Schneider",
+    "html": "<p>Our annual prairie Chanukah party—<br>\nlatkes, kugel, cherry blintzes.<br>\nFriends arrive from nearby towns<br>\nand dance the twist to “Chanukah Lights Tonight,”<br>\nspin like a dreidel to a klezmer hit.<br>\n<br>\nThe candles flicker in the window.<br>\nOutside, ponderosa pines are tied in red bows.<br>\nIf you squint,<br>\nthe neighbors’ Christmas lights<br>\nlook like the Omaha skyline.<br>\n<br>\nThe smell of oil is in the air.<br>\nWe drift off to childhood<br>\nwhere we spent our gelt<br>\non baseball cards and matinees,<br>\ncream sodas and potato knishes.<br>\n<br>\nNo delis in our neighborhood,<br>\nonly the wind howling over the crushed corn stalks.<br>\nInside, we try to sweep the darkness out,<br>\nwaiting for the Messiah to knock,<br>\nwanting to know if he can join the party.</p>\n<h3>Editor's Note</h3>\n<p><em><p>Chanukah begins tonight. <a href=\"https://www.poetryfoundation.org/collections/145081/poems-of-jewish-faith-and-culture-5a25dd01ab61d\">Find more poems for the holiday in our Poems of Jewish Faith and Culture collection.</a></p></em></p>"
+   },
+   {
+    "date": "2026-12-03",
+    "url": "https://www.poetryfoundation.org/poems/160951/ode-to-plastic-cups",
+    "title": "Ode to Plastic Cups",
+    "poet": "Naomi Ortiz",
+    "html": "<p>Weight of both reusable glass plus liquid means<br>\nmy wrist twists down<br>\nthe only direction it bends<br>\nsends drink to splash on carpets or slippery floor<br>\n<br>\nWorse yet<br>\nnon-flexing elbow means arm<br>\nsmacks cup across room with accidental gusto <br>\nat least once a week<br>\nBeloved coffee cups<br>\nshatter into h u n d r e d s  of  p i e c e s<br>\nmust dredge energy to clean up now<br>\nhot beverages, my expensive habit<br>\n<br>\nAt restaurants, I have to ask for a straw<br>\nslick perspiring drink<br>\npointless to even try to lift <br>\nto lips with fingers, hand, shoulder<br>\nInstead, I bat and slide glass across tabletop <br>\nposition straw below mouth, sip <br>\nthen push it back, nudge, shift<br>\n<br>\nExcept, every once in a while, I miscalculate<br>\nor glass bottom catches on table surface<br>\nto topple and douse eating companion with cold beverage<br>\nsaturate my clothes and shoes good<br>\n<br>\nUnless the cup is plastic<br>\n<br>\nOh, chemically bonded vessel, with your springy forgiveness<br>\nto bounce passively on floor, patiently listless<br>\nyou wait for me to retrieve you in my own time<br>\n<br>\nOh, plastic cup<br>\nwith your bright shiny colors<br>\nyour fun designs<br>\nyour resilient sides<br>\nAs scooter squeezes you between wheel and wall<br>\nyou may bend, but do not crack where you lie<br>\n<br>\nWeight light, large brim<br>\nI can sip straight from the rim<br>\n<br>\nGlossy red party cups sold in long plastic bags <br>\nlast me month-long jags<br>\nI stock up, dollar store deals<br>\njust what works for my body<br>\ncall it an accommodation<br>\nthis need for plastic cups<br>\n<br>\nAs disabled person<br>\nindependence is precarious<br>\ndaily-life and reason<br>\nconstructed upon a wobbly set of Crip-hacks<br>\nget me from, <em>can’t</em> to<em> good enough</em><br>\n<br>\nWhere is my place in zero waste?<br>\n </p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/collections/159065/disability-poetry-and-poetics\">Read more poems from our Disability Poetics collection in honor of International Day of Persons with Disabilities.</a></p></em></p>"
+   },
+   {
+    "date": "2026-12-02",
+    "url": "https://www.poetryfoundation.org/poetrymagazine/poems/1836963/pear-noir",
+    "title": "Pear Noir",
+    "poet": "Karen An-hwei Lee",
+    "html": "<p>In the cold, I return to yesterday’s tree<br>of dimpled, knobby orbs, beetles dazed<br>by extraordinary sweetness. No matter<br>how far I walk along the road, however,<br><br>I can’t find it. Oak, black walnut. A pear<br>is nowhere to be found. I know it stood<br>on this corner by a grass plot, blooming<br>in the late spring, crazed with the honey<br><br>of early summer, dropping hot globes<br>of blossom-end asterisks, those starry<br>palaces of rough nectar: leafless tree<br>after tree on the lanes, I see how fear<br><br>is our final demise in this season—<br>naked, barren, every tree is alone,<br>a winter hour confessing naught<br>about dead bees or clay chimes<br><br>fired in an autumn kiln, strung up<br>with braided jute to the pear tree,<br>ringing true as if praying together,<br><i>dear human, my beloved, fear not.</i><br><br>I sense it quivering fast, buzzing<br>in my bones, blooming all the way<br>to the edge of this page, lighting<br>wherever I spill ink in the dark.</p>"
+   },
+   {
+    "date": "2026-12-01",
+    "url": "https://www.poetryfoundation.org/poetrymagazine/poems/162279/and-these-are-just-a-few",
+    "title": "And These Are Just a Few ...",
+    "poet": "Melvin Dixon",
+    "html": "<p>This poem is for the epidemic dead and the living. Remember them?<br>\nYour neighbors, your siblings, your daughters and your sons.<br>\n<br>\nThis poem is for Robert, remember Bob? He told me my lover’s name<br>\nBefore we had even met. Then he went dancing alone until daybreak.<br>\n<br>\nThis poem is for Wilbert, remember Will? Who served his country<br>\nWith diplomacy and grace. He showed Africa that we all are kin.<br>\n<br>\nThis poem is for Joseph, remember Joe? Whose longing<br>\nFor the language of  black men loving black men became our lore.<br>\n<br>\nThis poem is for Samuel, remember Sam? Who taught those who could<br>\nBarely read until the skin around his mouth peeled off  in pages.<br>\n<br>\nThis poem is for Joel, remember Joel? A dazzler of demography,<br>\nA man for numbers, student of the migratory patterns of mankind.<br>\n<br>\nThis poem is for Gridley, remember Grid? He cried when he got sick.<br>\nThen left Peru for Wisconsin where he felt safe. He died there.<br>\n<br>\nThis poem is for Allan, remember Al? Who loved theater, and dance.<br>\nHe worked with homeless teens and returned home too thin to twirl.<br>\n<br>\nThis poem is for Christopher, remember Chris? The Bergdorf windows<br>\nHe dressed. The color he left behind when he no longer could see.<br>\n<br>\nThis poem is for Gregory, remember Greg? Going, then gone.<br>\nJournalist, the print of his legacy read from D.C. to Detroit.<br>\n<br>\nThis poem is for Chester, remember Chet? Whose battered lungs<br>\nLeft him screaming the purest poetry on empty hospital walls.<br>\n<br>\nThis poem is for Rita and Eddie. They taught us sign language<br>\nFor love: three fingers teasing the air above a bridge of knuckles.<br>\n<br>\nThis poem is for Richard, remember Rich? Poised with puns<br>\nFor the quick meter of his mind, for the constancy of our embrace.<br>\n<br>\nThis poem is for the epidemic living and the dead.<br>\nRemember them, remember me.</p>\n<h3>Editor's Note</h3>\n<p><em><p>Today is World AIDS Day. <a href=\"https://www.poetryfoundation.org/poetrymagazine/issue/162238/april-2024\">Read more work by Melvin Dixon, who died from complications related to AIDS in 1992, in the April 2024 issue of <i>Poetry</i>.</a></p></em></p>"
+   }
+  ]
  },
  "metrograph": {
   "month": "2026-12",
-  "url": "https://metrograph.com/my-account/",
-  "title": "Sign in",
+  "url": "https://metrograph.com/the-day-she-arrives-he-returns/",
+  "title": "The Day He Arrives She Returns",
   "seen": [
-   "https://metrograph.com/my-account/"
+   "https://metrograph.com/the-day-she-arrives-he-returns/"
   ]
  },
- "made": "2026-12-14"
+ "made": "2026-12-15"
 }

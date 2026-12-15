@@ -1,8 +1,64 @@
 {
  "v": 1,
- "made": "2026-12-14",
+ "made": "2026-12-15",
  "note": "Snapshot of Claude's discovery inbox for Sahitya OS. The app merges it with what you decide and add on the device.",
  "items": [
+  {
+   "id": "z1f6b0op",
+   "url": "https://www.youtube.com/watch?v=1D_z1KdRTCs",
+   "title": "Pankaj Jeena भी फॉलो करते हैं Ravi Kishan का ये मूलमंत्र | Pankaj Jeena Status | Sahitya Tak",
+   "author": "Sahitya Tak",
+   "source": "yt-hindi",
+   "skind": "video",
+   "lang": "hi",
+   "date": "2026-12-15",
+   "desc": "",
+   "people": [],
+   "found": "2026-12-15T04:56:18Z",
+   "by": "claude"
+  },
+  {
+   "id": "z1kuod1p",
+   "url": "https://www.youtube.com/watch?v=61N46NdT0Q4",
+   "title": "Career, Love और Family के बीच फंसी Gen-Z, Pandit Pradeep Mishra जी की ये बात सुन लो | Sahitya Tak",
+   "author": "Sahitya Tak",
+   "source": "yt-hindi",
+   "skind": "video",
+   "lang": "hi",
+   "date": "2026-12-15",
+   "desc": "",
+   "people": [],
+   "found": "2026-12-15T04:56:18Z",
+   "by": "claude"
+  },
+  {
+   "id": "z1paphju",
+   "url": "https://pahleebar.blogspot.com/2026/12/blog-post_15.html",
+   "title": "ललन चतुर्वेदी का व्यंग्य 'रील देखना चाहिए'",
+   "author": "",
+   "source": "pahleebar",
+   "skind": "other",
+   "lang": "hi",
+   "date": "2026-12-15",
+   "desc": "ललन चतुर्वेदी सोशल मीडिया ने पूरी दुनिया को बदल कर रख दिया है। पहले आदमी को बात करने के लिए किसी न किसी की आवश्यकता रहती थी। खेल कूद तीज त्यौहार, शादी ब्याह में लोग जुटते थे। तमाम बातें होती थीं। कथा, कहानी हमारे रोजमर्रा के अंग हुआ करते। सुनने वाले को हुंकारी भरनी पड़ती थी। लेकिन मोबाइल ने सब बदल दिया। अगर आप के हाथ में मोबाइल है तो आपको किसी की जरूरत ही नहीं। यह हमारे समय का भयावह सच है। पहले रेल",
+   "people": [],
+   "found": "2026-12-15T04:56:18Z",
+   "by": "claude"
+  },
+  {
+   "id": "zlg4abf",
+   "url": "https://samalochan.com/the-many-lives-of-syeda-x/",
+   "title": "कोई एक सईदा : पवन करण",
+   "author": "arun dev",
+   "source": "samalochan",
+   "skind": "other",
+   "lang": "hi",
+   "date": "2026-12-15",
+   "desc": "पत्रकार-लेखिका नेहा दीक्षित की ‘The Many Lives of Syeda X’ एक दशक के शोध और साक्षात्कारों पर आधारित पुस्तक है. इसका तेलुगु, मलयालम और मराठी में अनुवाद हो चुका है. राजकमल प्रकाशन ने इसका हिंदी अनुवाद ‘कोई एक सईदा’ शीर्षक से प्रकाशित किया है, जिसे प्रभात सिंह ने अनूदित किया है. पुस्तक की चर्चा कर रहे हैं, कवि पवन करण. The post कोई एक सईदा : पवन करण appeared first on समालोचन .",
+   "people": [],
+   "found": "2026-12-15T04:56:18Z",
+   "by": "claude"
+  },
   {
    "id": "z15bzoho",
    "url": "https://www.youtube.com/shorts/TLGjyOUWSmk",
@@ -213605,23 +213661,31 @@
   "UCzq10XrEF3aA3JZlf_Eg2OQ"
  ],
  "lastRun": {
-  "rekhta": "2026-12-14",
-  "samalochan": "2026-12-14",
-  "sadaneera": "2026-12-14",
-  "nayapath": "2026-12-14",
-  "naandipath": "2026-12-14",
-  "sammukh": "2026-12-14",
-  "pahleebar": "2026-12-14",
-  "ekregh": "2026-12-14",
-  "aabohawa": "2026-12-14",
-  "kaushiki": "2026-12-14",
-  "meraranng": "2026-12-14",
-  "indrdhanush": "2026-12-14",
-  "anunad": "2026-12-14",
-  "hakara": "2026-12-14",
-  "nayidhara": "2026-12-14",
-  "parisreview": "2026-12-14",
+  "rekhta": "2026-12-15",
+  "samalochan": "2026-12-15",
+  "sadaneera": "2026-12-15",
+  "nayapath": "2026-12-15",
+  "naandipath": "2026-12-15",
+  "sammukh": "2026-12-15",
+  "pahleebar": "2026-12-15",
+  "ekregh": "2026-12-15",
+  "aabohawa": "2026-12-15",
+  "kaushiki": "2026-12-15",
+  "meraranng": "2026-12-15",
+  "indrdhanush": "2026-12-15",
+  "anunad": "2026-12-15",
+  "hakara": "2026-12-15",
+  "nayidhara": "2026-12-15",
+  "parisreview": "2026-12-15",
   "bombaylitmag": "2026-12-14",
-  "hindwi": "2026-12-14"
+  "hindwi": "2026-12-15"
+ },
+ "wikiPoets": {
+  "kavitakosh": {
+   "i": 0
+  },
+  "gadyakosh": {
+   "i": 0
+  }
  }
 }
