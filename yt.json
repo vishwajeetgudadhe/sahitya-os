@@ -743,5 +743,350 @@
 "cid": "UCgOq32eXlTNvMEoRb7c__Ow",
 "t": "Centre for Historical and Literary Research",
 "g": "world"
+},
+{
+"q": "Kerala Literature Festival",
+"t": "Kerala Literature Festival",
+"g": "fest"
+},
+{
+"q": "Kala Ghoda Arts Festival",
+"t": "Kala Ghoda Arts Festival",
+"g": "fest"
+},
+{
+"q": "Sahitya Aaj Tak",
+"t": "Sahitya Aaj Tak",
+"g": "fest"
+},
+{
+"q": "Gateway Litfest",
+"t": "Gateway Litfest",
+"g": "fest"
+},
+{
+"q": "Dehradun Literature Festival",
+"t": "Dehradun Literature Festival",
+"g": "fest"
+},
+{
+"q": "The Hindu Lit for Life",
+"t": "The Hindu Lit for Life",
+"g": "world"
+},
+{
+"q": "The Raza Foundation",
+"t": "The Raza Foundation",
+"g": "hindi"
+},
+{
+"q": "Prasar Bharati Archives",
+"t": "Prasar Bharati Archives",
+"g": "fest"
+},
+{
+"q": "IGNCA",
+"t": "IGNCA",
+"g": "fest"
+},
+{
+"q": "Nobel Prize",
+"t": "Nobel Prize",
+"g": "world"
+},
+{
+"q": "Hay Festival",
+"t": "Hay Festival",
+"g": "world"
+},
+{
+"q": "Lannan Foundation",
+"t": "Lannan Foundation",
+"g": "world"
+},
+{
+"q": "Southbank Centre",
+"t": "Southbank Centre",
+"g": "world"
+},
+{
+"q": "Edinburgh International Book Festival",
+"t": "Edinburgh International Book Festival",
+"g": "world"
+},
+{
+"q": "Royal Society of Literature",
+"t": "Royal Society of Literature",
+"g": "world"
+},
+{
+"q": "Poetry International",
+"t": "Poetry International",
+"g": "world"
+},
+{
+"q": "YaleCourses",
+"t": "YaleCourses",
+"g": "world"
+},
+{
+"q": "Gresham College",
+"t": "Gresham College",
+"g": "world"
+},
+{
+"q": "Goa Arts and Literature Festival",
+"t": "Goa Arts and Literature Festival",
+"g": "fest"
+},
+{
+"q": "Chandigarh Literati",
+"t": "Chandigarh Literati",
+"g": "fest"
+},
+{
+"q": "Lucknow Literature Festival",
+"t": "Lucknow Literature Festival",
+"g": "fest"
+},
+{
+"q": "Mysuru Literature Festival",
+"t": "Mysuru Literature Festival",
+"g": "fest"
+},
+{
+"q": "Bhopal Literature and Art Festival",
+"t": "Bhopal Literature and Art Festival",
+"g": "fest"
+},
+{
+"q": "Akhil Bharatiya Marathi Sahitya Sammelan",
+"t": "Akhil Bharatiya Marathi Sahitya Sammelan",
+"g": "marathi"
+},
+{
+"q": "Sansad TV",
+"t": "Sansad TV",
+"g": "hindi",
+"lit": 1
+},
+{
+"q": "The Hindu",
+"t": "The Hindu",
+"g": "world",
+"lit": 1
+},
+{
+"q": "India International Centre",
+"t": "India International Centre",
+"g": "world",
+"lit": 1
+},
+{
+"q": "Sangeet Natak Akademi",
+"t": "Sangeet Natak Akademi",
+"g": "fest"
+},
+{
+"q": "Doordarshan National",
+"t": "Doordarshan National",
+"g": "hindi",
+"lit": 1
+},
+{
+"q": "IIAS Shimla",
+"t": "IIAS Shimla",
+"g": "world"
+},
+{
+"q": "Ashoka University",
+"t": "Ashoka University",
+"g": "world",
+"lit": 1
+},
+{
+"q": "Library of Congress",
+"t": "Library of Congress",
+"g": "world",
+"lit": 1
+},
+{
+"q": "PEN America",
+"t": "PEN America",
+"g": "world"
+},
+{
+"q": "The Paris Review",
+"t": "The Paris Review",
+"g": "world"
+},
+{
+"q": "Intelligence Squared",
+"t": "Intelligence Squared",
+"g": "world",
+"lit": 1
+},
+{
+"q": "Politics and Prose",
+"t": "Politics and Prose",
+"g": "world"
+},
+{
+"q": "Chicago Humanities Festival",
+"t": "Chicago Humanities Festival",
+"g": "world"
+},
+{
+"q": "Free Library of Philadelphia",
+"t": "Free Library of Philadelphia",
+"g": "world"
+},
+{
+"q": "Cheltenham Festivals",
+"t": "Cheltenham Festivals",
+"g": "world",
+"lit": 1
+},
+{
+"q": "Brooklyn Public Library",
+"t": "Brooklyn Public Library",
+"g": "world",
+"lit": 1
+},
+{
+"q": "Strand Book Store",
+"t": "Strand Book Store",
+"g": "world"
+},
+{
+"q": "Harvard Book Store",
+"t": "Harvard Book Store",
+"g": "world"
+},
+{
+"q": "Center for Fiction",
+"t": "Center for Fiction",
+"g": "world"
+},
+{
+"q": "Kelly Writers House",
+"t": "Kelly Writers House",
+"g": "world"
+},
+{
+"q": "Woodberry Poetry Room",
+"t": "Woodberry Poetry Room",
+"g": "world"
+},
+{
+"q": "Poetry Center at the University of Arizona",
+"t": "Poetry Center at the University of Arizona",
+"g": "world"
+},
+{
+"q": "The Poetry Archive",
+"t": "The Poetry Archive",
+"g": "world"
+},
+{
+"q": "Ledbury Poetry Festival",
+"t": "Ledbury Poetry Festival",
+"g": "world"
+},
+{
+"q": "London Review of Books",
+"t": "London Review of Books",
+"g": "world"
+},
+{
+"q": "Times Literary Supplement",
+"t": "Times Literary Supplement",
+"g": "world"
+},
+{
+"q": "Stanford Humanities Center",
+"t": "Stanford Humanities Center",
+"g": "world"
+},
+{
+"q": "University of Oxford",
+"t": "University of Oxford",
+"g": "world",
+"lit": 1
+},
+{
+"q": "Philosophy Overdose",
+"t": "Philosophy Overdose",
+"g": "world"
+},
+{
+"q": "Then & Now",
+"t": "Then & Now",
+"g": "world"
+},
+{
+"q": "Ghalib Institute",
+"t": "Ghalib Institute",
+"g": "urdu"
+},
+{
+"q": "Iqbal Academy Pakistan",
+"t": "Iqbal Academy Pakistan",
+"g": "urdu"
+},
+{
+"q": "Faiz Ghar",
+"t": "Faiz Ghar",
+"g": "urdu"
+},
+{
+"q": "Faiz Festival",
+"t": "Faiz Festival",
+"g": "urdu"
+},
+{
+"q": "Islamabad Literature Festival",
+"t": "Islamabad Literature Festival",
+"g": "urdu"
+},
+{
+"q": "Zia Mohyeddin",
+"t": "Zia Mohyeddin",
+"g": "urdu"
+},
+{
+"q": "The Moth",
+"t": "The Moth",
+"g": "world"
+},
+{
+"q": "Penguin India",
+"t": "Penguin India",
+"g": "world"
+},
+{
+"q": "HarperCollins India",
+"t": "HarperCollins India",
+"g": "world"
+},
+{
+"q": "Vani Prakashan",
+"t": "Vani Prakashan",
+"g": "hindi"
+},
+{
+"q": "Seagull Books",
+"t": "Seagull Books",
+"g": "world"
+},
+{
+"q": "Speaking Tiger Books",
+"t": "Speaking Tiger Books",
+"g": "world"
+},
+{
+"q": "Center for the Art of Translation",
+"t": "Center for the Art of Translation",
+"g": "world"
 }
 ]
