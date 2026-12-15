@@ -454,6 +454,9 @@ html.ws-open .wrap{padding-bottom:calc(62vh + 40px)}
 .rcw{font-size:34px;margin:6px 0}.rcm{font-size:18px;margin:8px 0}
 .rdtext .tts-now{background:color-mix(in srgb,var(--blue) 10%,transparent);border-radius:6px;box-shadow:0 0 0 6px color-mix(in srgb,var(--blue) 10%,transparent)}
 .ttsbar .btn,.ttsbar button{min-width:44px;font-size:18px}
+.ttsprep{position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top));z-index:45;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 24px);background:var(--bg);border:1px solid var(--rule);border-radius:999px;padding:4px 6px 4px 14px;font-size:13px;box-shadow:0 4px 16px rgb(0 0 0/.15)}
+.ttsprep button{min-height:32px;min-width:32px}
+.ttsprepline{margin:-4px 0 10px}
 .phcard.big{border-color:var(--t-philosophy);box-shadow:inset 4px 0 0 var(--t-philosophy)}
 .phn{font-size:24px;line-height:1.2}
 .phcard.big .phn{font-size:clamp(26px,4vw,34px)}
@@ -2045,7 +2048,7 @@ function radarItem(r, q){
 /* five older posts a day, from different sources, fixed for the day (re-drawn on request) */
 function seeded(seed){ let x = 2166136261; for (const ch of String(seed)) x = Math.imul(x ^ ch.charCodeAt(0), 16777619) >>> 0; return () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
 function todayPick(map, day, roll){
-  const rnd = seeded(day + ':' + roll), all0 = [...map.values()].filter(r => !isVidR(r) && rdCan(r));
+  const rnd = seeded(day + ':' + roll), all0 = [...map.values()].filter(r => !isVidR(r) && rdAuto(r));
   const pool = all0.filter(r => (r.status || 'new') === 'archive').sort((a, b) => a.id < b.id ? -1 : 1);
   const later = all0.filter(r => r.status === 'later').sort((a, b) => (a.decidedAt || '').localeCompare(b.decidedAt || '') || (a.id < b.id ? -1 : 1));
   const out = [];
@@ -5193,7 +5196,24 @@ if (PWA){ const base = ROUTES.charter; ROUTES.charter = () => { const r = base()
 S.rdx = {}; S.rdc = {};
 const WP_HOSTS = new Set(['samalochan.com', 'sadaneera.com', 'nayapath.in', 'naandipath.in', 'sammukh.com', 'blog.rekhta.org', 'awrhindi.com', 'vagartha.bharatiyabhashaparishad.org', 'www.weeklysadhana.in', 'weeklysadhana.in']);
 function rdHost(u){ try { const h = new URL(u).hostname; return WP_HOSTS.has(h) ? h : ''; } catch (e) { return ''; } }
-const rdCan = r => !!(r && safeUrl(r.url) && !isVidR(r) && rdHost(r.url));
+/* every article opens inside the app. Its text comes from WordPress, the wiki (Kavita Kosh, Gadya Kosh), Blogger,
+   text kept with the item (Poetry Foundation), or text you paste in yourself when a site lets nothing through */
+const MW_RX = /^https:\/\/(kavitakosh\.org\/kk|gadyakosh\.org\/gk)\//;
+const isBlogger = u => { try { return /\.blogspot\.com$/.test(new URL(u).hostname); } catch (e) { return false; } };
+const rdAuto = r => !!(r && safeUrl(r.url) && !isVidR(r) && (rdHost(r.url) || MW_RX.test(r.url) || isBlogger(r.url) || r.html || pasteGet(r.id)));
+const rdCan = r => !!(r && safeUrl(r.url) && !isVidR(r));
+/* text you pasted for an article: kept on this phone (the last 60) */
+const PASTE_K = 'so.paste';
+function pasteAll(){ try { return JSON.parse(lsGet(PASTE_K) || '{}') || {}; } catch (e) { return {}; } }
+function pasteGet(id){ const x = pasteAll()[id]; return x && x.t ? x : null; }
+function pasteSet(id, t){
+  const m = pasteAll(); m[id] = {t: String(t).slice(0, 200000), at: nowISO()};
+  const ks = Object.keys(m).sort((a, b) => (m[b].at || '') < (m[a].at || '') ? -1 : 1);
+  for (const k of ks.slice(60)) delete m[k];
+  let js = JSON.stringify(m); while (js.length > 1800000 && Object.keys(m).length > 1){ delete m[ks.pop()]; js = JSON.stringify(m); }
+  lsSet(PASTE_K, js);
+}
+const pasteHtml = t => String(t).replace(/\r/g, '').split(/\n\s*\n+/).map(b => b.trim()).filter(Boolean).map(b => '<p>' + b.split('\n').map(esc).join('<br>') + '</p>').join('');
 const rdItem = id => radarMap().get(id) || S.rdx[id] || null;
 async function getJSON(u, ms){
   const c = new AbortController(), t = setTimeout(() => c.abort(), ms || 15000);
@@ -5207,7 +5227,7 @@ async function getJSON(u, ms){
 const unent = s => { try { return new DOMParser().parseFromString('<p>' + String(s || ''), 'text/html').body.textContent.trim(); } catch (e) { return String(s || ''); } };
 async function wpPost(url){
   const u = new URL(url), o = u.origin, f = '_fields=id,title,content,date,link';
-  const num = (/\/archives\/(\d+)\/?$/.exec(u.pathname) || [])[1] || (/^\d+$/.test(u.searchParams.get('p') || '') ? u.searchParams.get('p') : '');
+  const num = (/\/archives\/(\d+)\/?$/.exec(u.pathname) || [])[1] || (/^\d+$/.test(u.searchParams.get('p') || '') ? u.searchParams.get('p') : '') || (/^\/\d+\/?$/.exec(u.pathname) ? u.pathname.replace(/\//g, '') : '');
   let seg = u.pathname.split('/').filter(Boolean).pop() || ''; try { seg = decodeURIComponent(seg); } catch (e) {}
   const sl = encodeURIComponent(seg);
   const tries = num ? [`${o}/wp-json/wp/v2/posts/${num}?${f}`, `${o}/?rest_route=/wp/v2/posts/${num}&${f}`]
@@ -5261,15 +5281,87 @@ function rdClean(html){
   for (const p of [...root.querySelectorAll('p')]) if (!p.textContent.trim() && !p.querySelector('img')) p.remove();
   return root.innerHTML;
 }
+async function mwPost(url){
+  const base = url.match(MW_RX)[0]; let t = url.slice(base.length);
+  if (/^index\.php/.test(t)) t = new URL(url).searchParams.get('title') || '';
+  try { t = decodeURIComponent(t); } catch (e) {}
+  t = t.replace(/_/g, ' ').split('#')[0];
+  const j = await getJSON(base + 'api.php?action=parse&format=json&formatversion=2&origin=*&redirects=1&prop=text&disabletoc=1&page=' + encodeURIComponent(t), 20000);
+  if (!j || !j.parse || !j.parse.text) throw codeErr('not_found');
+  const d = new DOMParser().parseFromString('<div>' + j.parse.text + '</div>', 'text/html'), poems = d.querySelectorAll('.poem');
+  let h;
+  if (poems.length) h = [...poems].map(x => x.innerHTML).join('<hr>');
+  else { d.querySelectorAll('table, .noprint, .mw-editsection, #toc, .toc, .navbox, .catlinks').forEach(x => x.remove()); h = d.body.innerHTML; }
+  return {content: {rendered: h}, title: {rendered: j.parse.title}, date: ''};
+}
+function jsonp(u){
+  return new Promise((ok, no) => {
+    const cb = '__bg' + Math.random().toString(36).slice(2), s = document.createElement('script');
+    const end = () => { clearTimeout(t); try { delete window[cb]; } catch (e) { window[cb] = undefined; } s.remove(); };
+    const t = setTimeout(() => { end(); no(codeErr('timeout')); }, 20000);
+    window[cb] = j => { end(); ok(j); }; s.onerror = () => { end(); no(codeErr('network')); };
+    s.src = u + '&callback=' + cb; document.head.appendChild(s);
+  });
+}
+async function bgPost(url, r){
+  const o = new URL(url).origin, norm = x => String(x || '').replace(/^http:/, 'https:').replace(/[?#].*$/, '').replace(/\/$/, '');
+  const tries = [];
+  if (r.date && /^\d{4}-\d\d-\d\d/.test(r.date)){ const d = Date.parse(r.date.slice(0, 10) + 'T00:00:00Z'), f = x => new Date(x).toISOString().slice(0, 19); tries.push(`${o}/feeds/posts/default?alt=json&max-results=50&published-min=${f(d - 2 * 864e5)}&published-max=${f(d + 3 * 864e5)}`); }
+  if (r.title) tries.push(`${o}/feeds/posts/default?alt=json&max-results=25&q=${encodeURIComponent(String(r.title).slice(0, 60))}`);
+  let err = null;
+  for (const t of tries){
+    let j = null;
+    try { j = await getJSON(t, 20000); } catch (e) { if (e.code === 'offline') throw e; try { j = await jsonp(t.replace('alt=json', 'alt=json-in-script')); } catch (e2) { err = e2; continue; } }
+    const e = ((j && j.feed && j.feed.entry) || []).find(x => (x.link || []).some(l => l.rel === 'alternate' && norm(l.href) === norm(url)));
+    if (e) return {content: {rendered: (e.content || e.summary || {}).$t || ''}, title: {rendered: (e.title || {}).$t || ''}, date: (e.published || {}).$t || ''};
+  }
+  throw err || codeErr('not_found');
+}
 function rdLoad(r){
   if (S.rdc[r.id] && S.rdc[r.id].st !== 'err') return;
+  const pz = pasteGet(r.id);
+  if (pz){ S.rdc[r.id] = {st: 'ok', html: rdClean(pasteHtml(pz.t)), title: '', date: '', pasted: true}; paint(); return; }
+  if (r.html){ S.rdc[r.id] = {st: 'ok', html: rdClean(r.html), title: '', date: ''}; paint(); return; }
+  const way = rdHost(r.url) ? wpPost(r.url) : MW_RX.test(r.url) ? mwPost(r.url) : isBlogger(r.url) ? bgPost(r.url, r) : null;
+  if (!way){ S.rdc[r.id] = {st: 'err', code: 'nosrc'}; paint(); return; }
   S.rdc[r.id] = {st: 'load'};
-  wpPost(r.url).then(p => {
+  way.then(p => {
     S.rdc[r.id] = {st: 'ok', html: rdClean(p.content.rendered), title: unent(p.title && p.title.rendered), date: String(p.date || '').slice(0, 10)};
     if (!r.tmp && !r.readAt && radarMap().get(r.id)) radarSet(r.id, {readAt: nowISO()});
     paint();
   }, e => { S.rdc[r.id] = {st: 'err', code: e && e.code || 'network'}; paint(); });
 }
+/* the article page when its text cannot come in by itself: open the original, then paste its text, or keep a word */
+function rdNoText(r, c){
+  const u = safeUrl(r.url), id = esc(r.id);
+  const why = c.code === 'offline' ? tt('इंटरनेट नाही. जोडणी आल्यावर पुन्हा प्रयत्न करा.', 'You are offline. Try again when connected.')
+    : c.code === 'nosrc' ? tt('हे संकेतस्थळ मजकूर थेट ॲपमध्ये येऊ देत नाही. तरी लेख इथेच वाचता येतो:', 'This site does not let its text into the app directly. You can still read it here:')
+    : tt('मजकूर आणता आला नाही (संकेतस्थळाने अडवलं किंवा लेख हलला). तरी लेख इथेच वाचता येतो:', 'The text could not be fetched (the site blocked it or the post moved). You can still read it here:');
+  return `<div class="card warn"><p style="margin:0 0 8px">${esc(why)}</p>
+    ${c.code === 'offline' ? '' : `<ol class="small" style="margin:0 0 10px;padding-left:20px;line-height:1.6"><li>${esc(tt('‘मूळ पान उघडा’ दाबा.', 'Tap ‘Open the original’.'))}</li><li>${esc(tt('तिथे मजकूर निवडा (दाबून ठेवा → Select All) आणि Copy करा.', 'There, select the text (press and hold → Select All) and Copy.'))}</li><li>${esc(tt('वरच्या ‘Done’ / ‘पूर्ण’ ने परत इथे या आणि ‘चिकटवा’ दाबा.', 'Come back here with ‘Done’ at the top, and tap ‘Paste’.'))}</li></ol>`}
+    <div class="row">${btn('rdRetry', tt('पुन्हा प्रयत्न', 'Try again'), 'ghost', `data-id="${id}"`)}${u ? `<a class="btn ink" href="${esc(u)}" target="_blank" rel="noopener">${esc(tt('मूळ पान उघडा', 'Open the original'))} ↗</a>` : ''}${'clipboard' in navigator && navigator.clipboard.readText ? btn('rdClip', tt('📋 चिकटवा', '📋 Paste'), '', `data-id="${id}"`) : ''}</div>
+    <details class="rdpaste" style="margin-top:10px"${'clipboard' in navigator && navigator.clipboard.readText ? '' : ' open'}><summary class="small">${esc(tt('किंवा इथे हाताने चिकटवा', 'or paste it here yourself'))}</summary>${area('rdP' + r.id, tt('लेखाचा मजकूर', 'the text of the post'), '', 6, langAttr(r.lang))}${btn('rdPaste', tt('इथे वाचा', 'Read it here'), 'ink', `data-id="${id}"`)}</details></div>
+  <div class="card"><b>${esc(tt('या लेखातला शब्द ठेवा', 'Keep a word from this post'))}</b><p class="note small" style="margin:2px 0 6px">${esc(tt('मूळ पानावरून परत आल्यावर इथे लिहा; शब्द या लेखाच्या नावासह शब्दसंपदेत जातो.', 'After coming back from the original, write it here; it goes into your vocabulary with this post’s name.'))}</p>
+    <div class="row">${inp('rdW' + r.id, tt('शब्द', 'word'), '', 'style="flex:1 1 120px"' + langAttr(r.lang))}${inp('rdM' + r.id, tt('अर्थ (ऐच्छिक)', 'meaning (optional)'), '', 'style="flex:2 1 160px"')}${btn('rdWord', tt('ठेवा', 'Keep'), 'ink', `data-id="${id}"`)}</div></div>`;
+}
+function rdUsePaste(id, t){
+  t = String(t || '').trim(); const r = rdItem(id);
+  if (t.length < 20) return toast(tt('चिकटवलेला मजकूर फार छोटा आहे. आधी मूळ पानावरून Copy करा.', 'The pasted text is too short. Copy it from the original first.'));
+  pasteSet(id, t); delete S.rdc[id];
+  if (r && !r.tmp && !r.readAt && radarMap().get(id)) radarSet(id, {readAt: nowISO()});
+  paint(); toast(tt('मजकूर इथे आला; शब्दावर टॅप करून अर्थ, ऐका, उतारा: सगळं चालतं. तो या फोनवर लक्षात राहील.', 'The text is here: tap words, listen, keep passages. It is remembered on this phone.'));
+}
+ACT.rdPaste = b => rdUsePaste(b.dataset.id, val('rdP' + b.dataset.id));
+ACT.rdClip = async b => { try { rdUsePaste(b.dataset.id, await navigator.clipboard.readText()); } catch (e) { const d = document.querySelector('.rdpaste'); if (d) d.open = true; toast(tt('चिकटवायला परवानगी मिळाली नाही; खालच्या चौकटीत दाबून ठेवा → Paste.', 'Paste was not allowed; press and hold in the box below → Paste.')); } };
+ACT.rdPasteDrop = b => { const m = pasteAll(); delete m[b.dataset.id]; lsSet(PASTE_K, JSON.stringify(m)); delete S.rdc[b.dataset.id]; paint(); };
+ACT.rdWord = b => {
+  const id = b.dataset.id, r = rdItem(id), w = val('rdW' + id).trim(); if (!w) return toast(tt('शब्द लिहा.', 'Write the word.'));
+  if (S.demo) return toast(tt('नमुना वहीत जतन होत नाही.', 'Nothing is saved in the sample notebook.'));
+  if (all('word').some(x => x.w === w)) return toast(tt('हा शब्द आधीच शब्दसंपदेत आहे.', 'This word is already in your vocabulary.'));
+  const L = /[\u0600-\u06FF]/.test(w) ? 'ur' : /[A-Za-z]/.test(w) ? 'en' : ((r && r.lang) || 'hi').split('-')[0];
+  const x = blank('word'); Object.assign(x, {w: w.slice(0, 80), lang: L, lc: L === 'ur' || L === 'en' || L === 'mr', mean: val('rdM' + id).trim().slice(0, 500), ctx: '', src: r ? [r.title, srcName(r.source)].filter(Boolean).join(' · ').slice(0, 300) : '', url: r ? safeUrl(r.url) || '' : '', box: 1, due: ymd(Date.now() + DAY)});
+  save(x); clr('rdW' + id, 'rdM' + id); toast(tt(`«${w}» शब्दसंपदेत ठेवला.`, `«${w}» kept in your vocabulary.`));
+};
 const RDFS_K = 'so.rdfs', TAP_K = 'so.tap';
 const rdFs = () => Math.min(28, Math.max(15, +lsGet(RDFS_K) || 20));
 const tapOn = () => lsGet(TAP_K) !== '0';
@@ -5303,8 +5395,9 @@ function rdBody(r){
   const c = S.rdc[r.id];
   if (!c){ setTimeout(() => rdLoad(r), 0); return `<p class="note rdwait">${esc(tt('मजकूर आणतोय…', 'Fetching the text…'))}</p>`; }
   if (c.st === 'load') return `<p class="note rdwait">${esc(tt('मजकूर आणतोय…', 'Fetching the text…'))}</p>`;
-  if (c.st === 'err') return `<div class="card warn"><p style="margin:0 0 8px">${esc(c.code === 'offline' ? tt('इंटरनेट नाही. जोडणी आल्यावर पुन्हा प्रयत्न करा.', 'You are offline. Try again when connected.') : tt('हे संकेतस्थळ मजकूर ॲपमध्ये येऊ देत नाही (किंवा लेख हलला आहे). मूळ पान उघडा; तिथे शब्द निवडून ‘कॉपी’ करून इथे शब्दसंपदेत ठेवता येतो.', 'This site does not let the text into the app (or the post has moved). Open the original page.'))}</p><div class="row">${btn('rdRetry', tt('पुन्हा प्रयत्न', 'Try again'), 'ghost', `data-id="${esc(r.id)}"`)}${safeUrl(r.url) ? `<a class="btn ink" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(tt('मूळ पान उघडा', 'Open the original'))} ↗</a>` : ''}</div></div>`;
+  if (c.st === 'err') return rdNoText(r, c);
   return `<p class="note small rdhint">${esc(tapOn() ? tt('कोणत्याही शब्दावर टॅप करा: अर्थ खाली उघडतो. ओळी निवडल्या (दाबून ठेवून) की ‘उतारा वहीत ठेवा’.', 'Tap any word: its meaning opens below. Select lines (press and hold) to keep the passage in your notebook.') : tt('टॅपवर अर्थ बंद आहे; वरचं बटण.', 'Meaning on tap is off; see the button above.'))}</p>
+  ${c.pasted ? `<p class="note small">${esc(tt('हा मजकूर तुम्ही चिकटवलेला आहे.', 'You pasted this text.'))} ${btn('rdPasteDrop', tt('काढून टाका', 'Remove it'), 'lnk', `data-id="${esc(r.id)}"`)}</p>` : ''}
   <article class="rdtext" data-tap="rd" data-src="${esc(r.id)}"${langAttr(r.lang)} style="font-size:${rdFs()}px">${c.html}</article>
   <div class="row" style="margin-top:18px">${safeUrl(r.url) ? `<a class="btn ghost" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(tt('मूळ पानावर चित्रं, टिप्पण्या', 'Pictures and comments on the original'))} ↗</a>` : ''}${!r.tmp && (r.status || 'new') !== 'kept' ? btn('tog', tt('वहीत घ्या', 'Keep, with a reason'), 'ink', `data-k="rk:${esc(r.id)}"`) : ''}</div>`;
 }
@@ -5677,7 +5770,8 @@ const AI4B = {
 };
 const ttsRateTxt = r => (Math.round(r * 100) / 100).toFixed(r * 100 % 10 ? 2 : 1) + '×';
 const ttsVoice = L => { if (!('speechSynthesis' in window)) return null; const vs = speechSynthesis.getVoices(), want = L === 'mr' ? ['mr-IN', 'hi-IN'] : L === 'en' ? ['en-IN', 'en-GB', 'en-US'] : ['hi-IN', 'ur-IN', 'ur-PK'];
-  for (const w of want){ const v = vs.find(x => x.lang.replace('_', '-') === w) || vs.find(x => x.lang.toLowerCase().startsWith(w.slice(0, 2))); if (v) return v; } return null; };
+  const good = x => /enhanced|premium|siri|neural|natural/i.test(x.name + ' ' + x.voiceURI) ? 1 : 0;
+  for (const w of want){ const c = vs.filter(x => x.lang.replace('_', '-') === w || x.lang.toLowerCase().startsWith(w.slice(0, 2))).sort((a, b) => good(b) - good(a) || (b.lang.replace('_', '-') === w) - (a.lang.replace('_', '-') === w)); if (c.length) return c[0]; } return null; };
 function ttsBlocks(){ const a = $('.rdtext'); return a ? [...a.querySelectorAll('p,h2,h3,h4,li,blockquote,figcaption,pre')].filter(el => !el.querySelector('p,li') && el.textContent.trim().length > 1) : []; }
 function ttsMark(){ document.querySelectorAll('.rdtext .tts-now').forEach(x => x.classList.remove('tts-now')); const el = TTS.blocks[TTS.i]; if (el && TTS.on){ el.classList.add('tts-now'); el.scrollIntoView({block: 'center', behavior: 'smooth'}); } }
 
@@ -6034,6 +6128,159 @@ ACT.ttsStop = () => ttsStop();
 document.addEventListener('dblclick', e => { if (!TTS.on) return; const el = e.target.closest && e.target.closest('.rdtext p,.rdtext li,.rdtext h2,.rdtext h3,.rdtext h4,.rdtext blockquote'); const k = el ? TTS.blocks.indexOf(el) : -1; if (k >= 0){ TTS.i = k; TTS.paused = false; if (TTS.audio) TTS.audio.pause(); ttsSay(); } });
 window.addEventListener('hashchange', () => { if (TTS.on && !location.hash.startsWith('#rd-' + TTS.id)) ttsStop(); });
 if ('speechSynthesis' in window){ try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch (e) {} }
+
+/* ---- 48c-listen.js ---- */
+/* ================= listening without waiting =================
+   This iPhone makes AI4Bharat speech more slowly than it is spoken, so playing it live meant a long wait.
+   Now: ‘ऐका’ always starts at once in the phone's own voice. The AI4Bharat voice is made ahead, in the background,
+   for the whole article (“AI4Bharat आवाज तयार करा”), and kept on the phone; once it is complete the article plays in
+   that voice straight away, every time, at any speed. */
+const PREP = {cache: 'keep-ai4b-audio-1', job: null, st: {}};
+const prepKey = (id, L, k) => `${location.origin}/__ai4b-audio/${encodeURIComponent(id)}/${L}/${k}`;
+async function prepMan(id, L){ try { const c = await caches.open(PREP.cache), r = await c.match(prepKey(id, L, 'm')); return r ? await r.json() : null; } catch (e) { return null; } }
+async function prepManSave(m){ try { const c = await caches.open(PREP.cache); await c.put(prepKey(m.id, m.L, 'm'), new Response(JSON.stringify(m), {headers: {'content-type': 'application/json'}})); } catch (e) {} }
+const prepDone = m => !!(m && m.n && m.done >= m.n);
+/* state for the article page's button: null | {pct, left} while making | 'ready' */
+async function prepState(id, L){ if (PREP.job && PREP.job.id === id && PREP.job.L === L) return PREP.job; const m = await prepMan(id, L); return prepDone(m) ? 'ready' : m ? {pct: Math.round(m.done / m.n * 100), paused: true} : null; }
+
+function prepPill(){
+  let el = $('#ttsprep'); const j = PREP.job;
+  if (!j){ if (el) el.remove(); return; }
+  if (!el){ el = document.createElement('div'); el.id = 'ttsprep'; el.className = 'ttsprep'; document.body.appendChild(el); }
+  const left = j.rate && j.done ? Math.max(0, (j.chars - j.charsDone) * j.rate) : 0;
+  const mm = x => x >= 90 ? tt(`सुमारे ${fnum(Math.ceil(x / 60))} मिनिटं`, `about ${Math.ceil(x / 60)} min`) : tt(`${fnum(Math.max(5, Math.round(x)))} सेकंद`, `${Math.max(5, Math.round(x))} s`);
+  el.innerHTML = `<span>${esc(j.stage === 'download' ? tt(`AI4Bharat आवाज उतरवतोय… ${AI4B.dl ? AI4B.dl.pct : 0}%`, `Downloading the AI4Bharat voice… ${AI4B.dl ? AI4B.dl.pct : 0}%`) : j.stage === 'load' ? tt('AI4Bharat आवाज सुरू करतोय…', 'Starting the AI4Bharat voice…') : tt(`AI4Bharat आवाज तयार होतोय: ${fnum(Math.round(j.done / j.n * 100))}%`, `Making the AI4Bharat voice: ${Math.round(j.done / j.n * 100)}%`) + (left ? ' · ' + mm(left) : ''))}</span>${btn('prepStop', '✕', 'lnk', `aria-label="${esc(tt('थांबवा', 'Stop'))}"`)}`;
+}
+async function prepRun(r, L, texts){
+  if (PREP.job) return toast(tt('आधीच एक लेख तयार होतोय; तो झाला की हा घ्या.', 'One post is already being made; start this one after it.'));
+  let m = await prepMan(r.id, L);
+  if (!m || !m.n){
+    const segs = []; texts.forEach((t, b) => ttsSplit(t).forEach(s => segs.push({b, s, d: 0})));
+    m = {id: r.id, L, title: r.title || '', n: segs.length, done: 0, segs, at: nowISO()};
+  }
+  if (prepDone(m)) return prepReady(r, L);
+  const j = PREP.job = {id: r.id, L, n: m.n, done: m.done, stage: 'load', stop: false, chars: m.segs.reduce((a, x) => a + x.s.length, 0), charsDone: m.segs.slice(0, m.done).reduce((a, x) => a + x.s.length, 0), rate: 0, t0: 0, c0: 0};
+  PREP.st[r.id] = undefined; prepPill(); paint();
+  try {
+    if (!await ai4bHave(L)){ j.stage = 'download'; prepPill(); const tick = setInterval(prepPill, 700); try { await ai4bDownload(L); } finally { clearInterval(tick); } }
+    j.stage = 'load'; prepPill(); await ai4bLoad(L);
+    j.stage = 'make'; j.t0 = performance.now(); j.c0 = j.charsDone; prepPill();
+    const c = await caches.open(PREP.cache);
+    for (let k = m.done; k < m.n; k++){
+      if (j.stop) break;
+      const sg = m.segs[k], ids = ttsIds(ttsClean(sg.s, L), L);
+      if (ids.length){
+        const out = await ai4bCall({t: 'say', lang: L, ids});
+        if (!out || !out.pcm || !out.pcm.length) throw new Error('empty audio');
+        sg.d = out.pcm.length / 22050;
+        await c.put(prepKey(r.id, L, k), new Response(ttsWav(out.pcm, 22050), {headers: {'content-type': 'audio/wav'}}));
+      }
+      m.done = j.done = k + 1; j.charsDone += sg.s.length;
+      j.rate = (performance.now() - j.t0) / 1000 / Math.max(1, j.charsDone - j.c0);
+      if (k % 4 === 3 || k === m.n - 1) await prepManSave(m);
+      prepPill();
+    }
+    await prepManSave(m);
+  } catch (e) {
+    PREP.job = null; PREP.st[r.id] = undefined; prepPill(); paint();
+    console.warn('AI4Bharat preparation failed', e);
+    return toast(tt('AI4Bharat आवाज तयार करता आला नाही. फोनचा आवाज चालू राहील.', 'Could not make the AI4Bharat voice. The phone voice still works.'), {label: tt('कारण कॉपी करा', 'Copy the reason'), fn: () => { try { navigator.clipboard.writeText('AI4Bharat preparation: ' + (AI4B.stage || '') + ': ' + String(e && e.message || e)); } catch (x) {} }});
+  }
+  PREP.job = null; PREP.st[r.id] = undefined; prepPill(); paint();
+  if (prepDone(m)) prepReady(r, L);
+}
+function prepReady(r, L){
+  const here = location.hash === '#rd-' + r.id;
+  toast(tt(`«${(r.title || '').slice(0, 40)}» AI4Bharat आवाजात तयार ✓`, `«${(r.title || '').slice(0, 40)}» is ready in the AI4Bharat voice ✓`), here ? {label: tt('आत्ता ऐका', 'Listen now'), fn: () => listenAi4b(r, L)} : undefined);
+}
+/* play a fully made article: the queue comes from the kept audio, nothing is made while listening */
+async function listenAi4b(r, L){
+  const m = await prepMan(r.id, L); if (!prepDone(m)) return;
+  ttsUnlock();
+  if (TTS.on) ttsStop();
+  TTS.blocks = ttsBlocks();
+  const top = Math.max(0, TTS.blocks.findIndex(el => el.getBoundingClientRect().bottom > 80));
+  Object.assign(TTS, {on: true, paused: false, i: top, lang: L, id: r.id, eng: 'ai4b', prep: m});
+  ttsMedia(); ttsSay();
+}
+const _ttsQueue0 = ttsQueue;
+ttsQueue = function(){
+  if (!TTS.prep || TTS.prep.id !== TTS.id) return _ttsQueue0();
+  TTS.q = []; TTS.gen++;
+  TTS.prep.segs.forEach((x, k) => { if (x.b >= TTS.i) TTS.q.push({b: x.b, s: x.s, k, d: x.d, wav: null, p: null}); });
+  TTS.si = 0; TTS.started = false; TTS.pumping = null; TTS.waitFn = null;
+};
+const _ttsMake0 = ttsMake;
+ttsMake = function(k){
+  const it = TTS.q[k];
+  if (!TTS.prep || TTS.prep.id !== TTS.id || !it || it.k === undefined) return _ttsMake0(k);
+  if (it.p) return it.p;
+  const id = TTS.id, L = TTS.lang;
+  it.p = caches.open(PREP.cache).then(c => c.match(prepKey(id, L, it.k))).then(res => res ? res.blob() : null).then(b => {
+    it.dur = it.d || 0; AI4B.tm = AI4B.tm || []; AI4B.tm.push([0.001, Math.max(0.3, it.dur), it.s.length]); if (AI4B.tm.length > 20) AI4B.tm.shift();
+    return b && b.size > 100 ? (it.wav = b) : null;
+  });
+  it.p.then(() => { it.done = true; if (TTS.waitFn) TTS.waitFn(); }, () => { it.done = true; it.err = true; if (TTS.waitFn) TTS.waitFn(); });
+  return it.p;
+};
+const _ttsStart0 = ttsStart;
+ttsStart = async function(r){ if (TTS.eng === 'ai4b' && TTS.prep && TTS.prep.id === TTS.id){ ttsMedia(); return ttsSay(); } return _ttsStart0(r); };
+
+/* ‘ऐका’: the kept AI4Bharat audio if this article has it, otherwise the phone voice at once */
+ACT.ttsGo = async b => {
+  ttsUnlock();
+  const r = rdItem(b.dataset.id); TTS.blocks = ttsBlocks();
+  if (!TTS.blocks.length) return toast(tt('आधी लेख उघडू द्या.', 'Let the post load first.'));
+  if (TTS.on) ttsStop();
+  const L = ttsLangOf(r);
+  if (r && AI4B.langs[L] && prepDone(await prepMan(r.id, L))) return listenAi4b(r, L);
+  const top = TTS.blocks.findIndex(el => el.getBoundingClientRect().bottom > 80);
+  Object.assign(TTS, {on: true, paused: false, i: Math.max(0, top), lang: L, id: r ? r.id : '', eng: 'device', prep: null});
+  ttsMedia(); ttsSay();
+};
+/* the ⇄ button: to AI4Bharat means “make it ready”, while the phone voice goes on */
+ACT.ttsEng = async () => {
+  if (!TTS.on) return;
+  const r = rdItem(TTS.id), L = TTS.lang;
+  if (TTS.eng === 'ai4b'){ const i = TTS.i; ttsStop(); Object.assign(TTS, {on: true, i, eng: 'device', prep: null}); TTS.blocks = ttsBlocks(); ttsMedia(); return ttsSay(); }
+  if (!AI4B.langs[L]) return toast(tt('या भाषेसाठी AI4Bharat आवाज नाही.', 'No AI4Bharat voice for this language.'));
+  if (prepDone(await prepMan(r.id, L))){ const i = TTS.i; ttsStop(); await listenAi4b(r, L); TTS.i = i; return ttsSay(); }
+  toast(tt('AI4Bharat आवाज पार्श्वभूमीत तयार होतोय; तोपर्यंत फोनचा आवाज. तयार झाला की सांगेन.', 'The AI4Bharat voice is being made in the background; the phone voice goes on until then. You will be told when it is ready.'));
+  prepRun(r, L, ttsBlocks().map(el => el.textContent));
+};
+ACT.ttsPrep = async b => {
+  const r = rdItem(b.dataset.id); if (!r) return;
+  const bl = ttsBlocks(); if (!bl.length) return toast(tt('आधी लेख उघडू द्या.', 'Let the post load first.'));
+  const save = TTS.blocks; TTS.blocks = bl; const L = ttsLangOf(r); TTS.blocks = save;
+  if (!AI4B.langs[L]) return toast(tt('या भाषेसाठी AI4Bharat आवाज नाही; फोनचा आवाज वापरा.', 'No AI4Bharat voice for this language; use the phone voice.'));
+  ttsUnlock();
+  if (prepDone(await prepMan(r.id, L))) return listenAi4b(r, L);
+  prepRun(r, L, bl.map(el => el.textContent));
+};
+ACT.prepStop = () => { if (PREP.job){ PREP.job.stop = true; toast(tt('थांबवलं; जेवढं झालं तेवढं ठेवलं आहे. पुन्हा दाबलं की तिथून पुढे.', 'Stopped; what was made is kept. Tap again to go on from there.')); } };
+ACT.prepDrop = async b => { const r = rdItem(b.dataset.id); if (!r) return; try { const c = await caches.open(PREP.cache); for (const k of await c.keys()) if (k.url.includes('/__ai4b-audio/' + encodeURIComponent(r.id) + '/')) await c.delete(k); } catch (e) {} PREP.st[r.id] = undefined; paint(); };
+
+/* the article page: a line under the tools for the AI4Bharat voice of this article */
+const _rdHead0 = rdHead;
+function prepLook(r){
+  setTimeout(async () => {
+    const bl = ttsBlocks(); if (!bl.length) return;
+    const save = TTS.blocks; TTS.blocks = bl; const L = ttsLangOf(r); TTS.blocks = save;
+    const s = AI4B.langs[L] ? await prepState(r.id, L) : 'none', now = s && s.n ? 'job' : s;
+    if (JSON.stringify(PREP.st[r.id]) !== JSON.stringify(now)){ PREP.st[r.id] = now; paint(); }
+  }, 0);
+}
+rdHead = function(r){
+  const h = _rdHead0(r);
+  if (!(S.rdc[r.id] && S.rdc[r.id].st === 'ok')) return h;
+  const st = PREP.st[r.id], id = esc(r.id), line = x => h + `<p class="note small ttsprepline">${x}</p>`;
+  if (st === undefined){ prepLook(r); return h; }
+  if (PREP.job && PREP.job.id === r.id) return line(esc(tt('AI4Bharat आवाज तयार होतोय (खालची पट्टी). तोपर्यंत ‘ऐका’ फोनच्या आवाजात चालेल.', 'The AI4Bharat voice is being made (see the strip below). Listen works in the phone voice meanwhile.')));
+  if (st === 'none') return h;
+  if (st === 'ready') return line(`✓ ${esc(tt('AI4Bharat आवाज तयार आहे: ‘ऐका’ दाबा, न थांबता वाचेल.', 'The AI4Bharat voice is ready: tap Listen, it plays without stopping.'))} ${btn('prepDrop', tt('काढून टाका', 'Remove it'), 'lnk', `data-id="${id}"`)}`);
+  if (st && st.paused) return line(btn('ttsPrep', tt(`AI4Bharat आवाज पुढे तयार करा (${fnum(st.pct)}% झालं)`, `Go on making the AI4Bharat voice (${st.pct}% done)`), 'lnk', `data-id="${id}"`));
+  return line(`${btn('ttsPrep', tt('AI4Bharat आवाजात तयार करा', 'Make it in the AI4Bharat voice'), 'lnk', `data-id="${id}"`)} ${esc(tt('(पार्श्वभूमीत; ॲप उघडं ठेवा. मग ‘ऐका’ लगेच, न थांबता.)', '(in the background; keep the app open. Then Listen starts at once, without stopping.)'))}`);
+};
 
 /* ---- 49-gdoc.js ---- */
 /* ================= a copy in your own Google Doc =================
@@ -6785,7 +7032,7 @@ const SRC_NEW = [
   ['kavitakosh', 'कविता कोश', 'Kavita Kosh', 'https://kavitakosh.org/', 'hi'], ['gadyakosh', 'गद्य कोश', 'Gadya Kosh', 'https://gadyakosh.org/', 'hi'], ['hindisamay', 'हिंदी समय', 'Hindi Samay', 'https://hindisamay.com/', 'hi']
 ].map(([id, name, en, url, lang]) => ({id, name, en, url, lang, kind: 'webmag', what: ['', '']}));
 { const sl0 = srcList; srcList = function(){ const out = sl0(); for (const s of SRC_NEW) if (!out.some(x => x.id === s.id)) out.push(s); return out; }; }
-for (const h of ['meraranng.com', 'indrdhanush.in', 'anunad.com', 'hakara.in', 'nayidhara.in', 'bombaylitmag.com', 'metrograph.com', 'www.theparisreview.org']) WP_HOSTS.add(h);
+for (const h of ['meraranng.com', 'indrdhanush.in', 'anunad.com', 'hakara.in', 'nayidhara.in', 'bombaylitmag.com', 'metrograph.com', 'www.theparisreview.org', 'marathivishwakosh.org', 'www.marathivishwakosh.org']) WP_HOSTS.add(h);
 
 const PK = {data: null, at: 0, busy: false};
 function picksLoad(force){
@@ -6794,22 +7041,40 @@ function picksLoad(force){
   fetch('picks.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { PK.data = j || {}; PK.at = Date.now(); }).catch(() => { PK.data = PK.data || {}; }).finally(() => { PK.busy = false; if (route().name === 'daily') paint(); });
 }
 const pkA = (u, t, cls) => safeUrl(u) ? `<a class="${cls || 'lcard'}" href="${esc(u)}" target="_blank" rel="noopener">${t} ↗</a>` : '';
+/* the day's picks are chosen here, by this phone's own date, from the pools GitHub keeps: they change at midnight
+   even when the GitHub job runs late. Links open inside the app's reader where the site allows. */
+function dyRead(x, src, lang, extra){
+  const u = safeUrl(x.url); if (!u) return '';
+  const id = 'z' + hashId(u), inbox = radarMap().get(id);
+  if (!inbox && !S.rdx[id]) S.rdx[id] = Object.assign({id, url: u, title: x.title || u, author: x.poet || '', source: src, skind: 'other', lang, date: x.date || '', desc: '', people: [], status: 'new', tmp: 1}, x.html ? {html: x.html} : {});
+  return `<a class="lcard" href="#rd-${esc(inbox ? inbox.id : id)}"><b class="serif lct">${esc(x.title || u)}</b>${extra || ''}</a>`;
+}
 ROUTES.daily = () => {
   picksLoad();
   const P = PK.data;
   if (!P) return [['sub', subnav('discover', 'daily')], ['dyh', `<h1>${esc(tt('रोजचे दुवे', 'Daily links'))}</h1><p class="note">${esc(tt('आणत आहे…', 'Loading…'))}</p>`]];
-  const vk = P.vishwakosh, ni = P.nitch || {}, nt = ni.today, po = P.poetry, me = P.metrograph;
+  const day = ymd(Date.now()), rnd = seeded('daily:' + day);
+  const vk = P.vishwakosh || {}, vpool = (vk.pool || vk.links || []).filter(x => safeUrl(x.url));
+  const vtoday = []; { const a = vpool.slice(); while (a.length && vtoday.length < 5) vtoday.push(a.splice(Math.floor(rnd() * a.length), 1)[0]); }
+  const ni = P.nitch || {}, ids = Object.keys(ni.notes || {}).sort();
+  const nid = ids.length ? ids[Math.floor(seeded('nitch:' + day)() * ids.length)] : '';
+  const nt = nid ? {id: nid, name: ni.notes[nid], url: 'https://www.nitch.com/notes/' + nid, imgs: Array.from({length: 10}, (_, k) => `https://www.nitch.com/content/notes/${nid}-${k}.jpg`)} : ni.today;
+  const plist = ((P.poetry || {}).list || (P.poetry && P.poetry.url ? [P.poetry] : [])).filter(x => safeUrl(x.url));
+  const po = plist.find(x => x.date === day) || plist[0], pold = plist.filter(x => x !== po);
+  const me = P.metrograph && !/my-account|sign-?in|login/i.test(P.metrograph.url || '') ? P.metrograph : null;
   const names = Object.entries(ni.notes || {}).map(([id, n]) => ({id, n})).sort((a, b) => a.n.localeCompare(b.n)), q = nkey(val('dyQ', ''));
   const have = new Set(all('person').map(p => nkey(p.name)));
+  const vword = x => x.title || decodeURIComponent((x.url.match(/\/([^/]+)\/?$/) || ['', ''])[1]).replace(/-/g, ' ');
   return [['sub', subnav('discover', 'daily')],
-    ['dyh', `<h1>${esc(tt('रोजचे दुवे', 'Daily links'))}</h1><p class="note">${esc(tt('रोज बदलणारे काही दुवे: फक्त वाचण्यासाठी, कुठेही साठवले जात नाहीत. एखादं आवडलं तर ‘प्रत जतन’ किंवा वही वापरा.', 'A few links that change every day: for reading only, nothing is stored. If one stays with you, use Keep a copy or the notebook.'))}</p>`],
-    ['dyvk', `<h2 class="sec">${esc(tt('मराठी विश्वकोश · आजच्या ५ नोंदी', 'Marathi Vishwakosh · 5 entries today'))}</h2>${vk && vk.links && vk.links.length ? vk.links.map(l => pkA(l.url, `<b class="serif lct">${esc(l.title)}</b>`)).join('') : `<p class="note">${esc(tt('आजचे दुवे अजून आले नाहीत (GitHub वरचं ‘Check feeds’ चाललं की येतील).', 'Today’s links have not arrived yet (they come when ‘Check feeds’ runs on GitHub).'))}</p>`}`],
+    ['dyh', `<h1>${esc(tt('रोजचे दुवे', 'Daily links'))}</h1><p class="note">${esc(tt('रोज बदलणारे काही दुवे: फक्त वाचण्यासाठी, आवकेत जात नाहीत. ॲपमध्येच उघडतात; शब्दावर टॅप करून अर्थ आणि ‘ऐका’ चालतं.', 'A few links that change every day: for reading only, they do not go into the inbox. They open inside the app; tap words for meanings, and Listen works.'))}</p>`],
+    ['dyvk', `<h2 class="sec">${esc(tt('मराठी विश्वकोश · आजच्या ५ नोंदी', 'Marathi Vishwakosh · 5 entries today'))}</h2>${vtoday.length ? vtoday.map(x => dyRead({url: x.url, title: vword(x)}, 'vishwakosh', 'mr')).join('') : `<p class="note">${esc(tt('विश्वकोशातले दुवे अजून आले नाहीत: GitHub वर ‘Check feeds’ एकदा चालवा.', 'No Vishwakosh links yet: run ‘Check feeds’ on GitHub once.'))}</p>`}`],
     ['dyni', `<h2 class="sec">${esc(tt('Nitch · आजची व्यक्ती', 'Nitch · person of the day'))}</h2>${nt ? `<div class="card"><div class="sp"><b class="serif" style="font-size:20px">${esc(nt.name)}</b>${have.has(nkey(nt.name)) ? stamp(tt('व्यक्तींत आहे', 'in People')) : btn('dyPerson', tt('व्यक्तींत जोडा', 'Add to People'), 'ghost', `data-n="${esc(nt.name)}"`)}</div>
       <div class="dyimgs">${(nt.imgs || []).filter(safeUrl).map((u, k) => `<img src="${esc(u)}" alt="${esc(nt.name)} ${k + 1}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`).join('')}</div>${pkA(nt.url, esc(tt('Nitch वर पाहा', 'See on Nitch')), 'note small')}</div>` : `<p class="note">${esc(tt('अजून आलं नाही.', 'Not here yet.'))}</p>`}
       ${names.length ? `<details class="card"><summary><b>${esc(tt(`Nitch वरची नावं · ${fnum(names.length)}`, `Names on Nitch · ${names.length}`))}</b></summary>${inp('dyQ', tt('नाव शोधा', 'Find a name'), '', 'type="search" style="max-width:260px"')}</details>` : ''}`],
     ['dynl', names.length && q ? `<div class="aulist">${names.filter(x => nkey(x.n).includes(q)).slice(0, 80).map(x => `<span class="row" style="gap:2px;align-items:center">${pkA('https://www.nitch.com/notes/' + x.id, esc(x.n), 'btn ghost')}${have.has(nkey(x.n)) ? '' : btn('dyPerson', '+', 'lnk', `data-n="${esc(x.n)}" aria-label="${esc(tt('व्यक्तींत जोडा', 'Add to People'))}"`)}</span>`).join('')}</div>` : ''],
-    ['dyen', `<h2 class="sec">English</h2><p class="note small">${esc(tt('Poetry Foundation · आजची कविता', 'Poetry Foundation · poem of the day'))}</p>${po && po.url ? pkA(po.url, `<b class="serif lct">${esc(po.title)}</b>${po.poet ? `<p class="note small" style="margin:2px 0">${esc(po.poet)}</p>` : ''}`) : `<p class="note">${esc(tt('अजून आली नाही.', 'Not here yet.'))}</p>`}
-      <p class="note small" style="margin-top:12px">${esc(tt('Metrograph Journal · या महिन्याचा लेख', 'Metrograph Journal · this month'))}</p>${me && me.url ? pkA(me.url, `<b class="serif lct">${esc(me.title)}</b>`) : `<p class="note">${esc(tt('अजून आला नाही.', 'Not here yet.'))}</p>`}`]];
+    ['dyen', `<h2 class="sec">English</h2><p class="note small">${esc(tt('Poetry Foundation · आजची कविता (त्यांची नवी कविता रोज सकाळी ११:३० ला येते)', 'Poetry Foundation · poem of the day (a new one every day at 11:30 Indian time)'))}</p>${po ? dyRead(po, 'poetryfoundation', 'en', `<p class="note small" style="margin:2px 0">${esc([po.poet, po.date && po.date !== day ? fdate(parseYmd(po.date) || po.date) : ''].filter(Boolean).join(' · '))}</p>`) : `<p class="note">${esc(tt('अजून आली नाही.', 'Not here yet.'))}</p>`}
+      ${pold.length ? `<details class="card"><summary class="small">${esc(tt('आधीच्या दिवसांच्या कविता', 'Earlier days’ poems'))}</summary>${pold.map(x => dyRead(x, 'poetryfoundation', 'en', `<p class="note small" style="margin:2px 0">${esc([x.poet, x.date ? fdate(parseYmd(x.date) || x.date) : ''].filter(Boolean).join(' · '))}</p>`)).join('')}</details>` : ''}
+      <p class="note small" style="margin-top:12px">${esc(tt('Metrograph Journal · या महिन्याचा लेख', 'Metrograph Journal · this month'))}</p>${me && me.url ? dyRead(me, 'metrograph', 'en') : `<p class="note">${esc(tt('अजून आला नाही.', 'Not here yet.'))}</p>`}`]];
 };
 ACT.dyPerson = b => ppAdd(b.dataset.n, 'Nitch');
 FIELD_HOOK.push(el => { if (el.id === 'dyQ') paint(); });

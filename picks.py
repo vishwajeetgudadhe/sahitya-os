@@ -1,21 +1,29 @@
-"""Daily picks for Sahitya OS (“रोजचे दुवे”): links only, nothing is copied or kept in the inbox.
-Writes picks.json. Called by feeds.py every few hours; each pick changes once a day (Metrograph once a month).
-  vishwakosh  5 links a day from the Marathi Vishwakosh
-  nitch       1 note a day (its pictures are shown from nitch.com) + every name seen on Nitch notes, kept
-  poetry      Poetry Foundation's poem of the day (link, title, poet)
+"""Daily picks for Sahitya OS (“रोजचे दुवे”): links only, nothing is added to the inbox.
+Writes picks.json. Called by feeds.py every few hours.
+The phone chooses the day's picks itself, by its own (Indian) date, from the pools kept here, so they change at
+midnight even when GitHub runs the job late:
+  vishwakosh  a pool of ~60 entries from marathivishwakosh.org (refreshed daily); the phone shows 5 a day
+  nitch       every note (one person each) seen on nitch.com; the phone shows 1 a day
+  poetry      Poetry Foundation's poem of the day, from its RSS, with the poem's text, the last 14 days
   metrograph  1 Metrograph Journal piece a month"""
-import json, re, random, datetime, html, os
+import json, re, random, datetime, html, urllib.request
+
+IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 
 def load(p, d):
     try: return json.load(open(p, encoding='utf-8'))
     except Exception: return d
 
+def get(u, accept='*/*'):
+    rq = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'Accept': accept})
+    r = urllib.request.urlopen(rq, timeout=60)
+    return r.read(), r.headers
+
 def run(fetch, fetch1, parse, text, report):
     P = load('picks.json', {})
-    today = datetime.date.today().isoformat(); month = today[:7]
+    now = datetime.datetime.now(IST); today = now.date().isoformat(); month = today[:7]
     rnd = random.Random(today)
-    def page(u):
-        return fetch(u).decode('utf-8', 'replace')
+    def page(u): return fetch(u).decode('utf-8', 'replace')
     def links(h, base, pat):
         out = {}
         for m in re.finditer(r'<a[^>]+href=["\'](' + pat + r')["\'][^>]*>(.*?)</a>', h, re.S):
@@ -24,93 +32,107 @@ def run(fetch, fetch1, parse, text, report):
             if len(t) > 2 and k not in out: out[k] = t[:200]
         return out
 
-    # ---- Marathi Vishwakosh: 5 a day ----
-    if P.get('vishwakosh', {}).get('date') != today:
-        got = []
-        for host in ('https://marathivishwakosh.maharashtra.gov.in', 'https://vishwakosh.marathi.gov.in'):
-            try:
-                # WordPress: how many entries, then 5 random ones
-                raw = fetch1(host + '/wp-json/wp/v2/posts?per_page=1&_fields=id')
-                tot = 0
-                try:
-                    import urllib.request
-                    rq = urllib.request.Request(host + '/wp-json/wp/v2/posts?per_page=1&_fields=id', headers={'User-Agent': 'Mozilla/5.0'})
-                    tot = int(urllib.request.urlopen(rq, timeout=60).headers.get('X-WP-Total') or 0)
-                except Exception: pass
-                for _ in range(5 if tot else 0):
-                    j = json.loads(fetch1(host + '/wp-json/wp/v2/posts?per_page=1&page=%d&_fields=link,title' % rnd.randint(1, tot)))
-                    if j: got.append({'url': j[0]['link'], 'title': text(j[0]['title']['rendered'])})
-            except Exception as e: report.append('vishwakosh wp: %s %s' % (host, str(e)[:60]))
-            if not got:
+    # ---- Marathi Vishwakosh: a pool of entries, renewed once a day ----
+    V = P.get('vishwakosh') or {}
+    if V.get('date') != today or len(V.get('pool') or []) < 10:
+        pool, why = [], []
+        for host in ('https://marathivishwakosh.org', 'https://vishwakosh.marathi.gov.in', 'https://marathivishwakosh.maharashtra.gov.in'):
+            try:   # WordPress: how many entries there are, then a few random pages of 5
+                body, hd = get(host + '/wp-json/wp/v2/posts?per_page=5&_fields=link,title', 'application/json')
+                tot = int(hd.get('X-WP-TotalPages') or 0)
+                for pg in rnd.sample(range(1, tot + 1), min(12, tot)) if tot else []:
+                    try: j = json.loads(get(host + '/wp-json/wp/v2/posts?per_page=5&page=%d&_fields=link,title' % pg, 'application/json')[0])
+                    except Exception: continue
+                    for x in j:
+                        t = text(x.get('title', {}).get('rendered', ''))
+                        if x.get('link') and t: pool.append({'url': x['link'], 'title': t})
+            except Exception as e: why.append('%s wp: %s' % (host, str(e)[:60]))
+            if not pool:
                 try:   # the sitemap
-                    sm = page(host + '/wp-sitemap.xml') if True else ''
-                    subs = re.findall(r'<loc>([^<]+posts-post-\d+\.xml)</loc>', sm) or re.findall(r'<loc>([^<]+\.xml)</loc>', sm)
+                    sm = page(host + '/wp-sitemap.xml')
+                    subs = re.findall(r'<loc>([^<]+posts-post-\d+\.xml)</loc>', sm)
                     urls = []
-                    for s_ in rnd.sample(subs, min(3, len(subs))): urls += re.findall(r'<loc>([^<]+)</loc>', page(s_))
-                    urls = [u for u in urls if not u.endswith('.xml')]
-                    for u in rnd.sample(urls, min(5, len(urls))):
-                        slug = html.unescape(u.rstrip('/').rsplit('/', 1)[-1])
-                        try: from urllib.parse import unquote; slug = unquote(slug)
-                        except Exception: pass
-                        got.append({'url': u, 'title': slug.replace('-', ' ')})
-                except Exception as e: report.append('vishwakosh sitemap: %s %s' % (host, str(e)[:60]))
-            if not got:
-                try:
-                    h = page(host + '/'); L = links(h, host, re.escape(host) + r'/[^"\'\s<>#?]{6,}')
-                    for k in rnd.sample(list(L), min(5, len(L))): got.append({'url': k, 'title': L[k]})
-                except Exception as e: report.append('vishwakosh page: %s %s' % (host, str(e)[:60]))
-            if got: break
-        if got: P['vishwakosh'] = {'date': today, 'links': got[:5]}
-        report.append('vishwakosh: %d links' % len(got))
+                    for s_ in rnd.sample(subs, min(3, len(subs))): urls += [u for u in re.findall(r'<loc>([^<]+)</loc>', page(s_)) if not u.endswith('.xml')]
+                    for u in rnd.sample(urls, min(60, len(urls))): pool.append({'url': u, 'title': ''})
+                except Exception as e: why.append('%s sitemap: %s' % (host, str(e)[:60]))
+            if pool: break
+        if pool:
+            seen = set(); pool = [x for x in pool if not (x['url'] in seen or seen.add(x['url']))]
+            P['vishwakosh'] = {'date': today, 'pool': pool[:60], 'links': pool[:5]}
+        report.append('vishwakosh: %d entries in the pool' % len(pool) + ('' if pool else ' | ' + ' ; '.join(why)))
 
-    # ---- Nitch: collect names (each note is one person), one note a day ----
+    # ---- Nitch: collect names (each note is one person) ----
     N = P.setdefault('nitch', {'date': '', 'notes': {}})
     try:
-        before, pages = None, 0
-        # newest first; a few pages each run, further back each time until the start is reached
-        cur = N.get('cursor') if N.get('back') else None
+        pages = 0; cur = N.get('cursor') if N.get('back') == 'going' else None
         for i in range(12):
-            u = 'https://www.nitch.com/notes' + ('/?before=%s' % cur if cur else '')
-            h = page(u); pages += 1
-            found = re.findall(r'href=["\'](?:https://www\.nitch\.com)?/notes/(\d{6,})/?["\'][^>]*>(.*?)</a>', h, re.S)
+            h = page('https://www.nitch.com/notes' + ('/?before=%s' % cur if cur else '')); pages += 1
             new = 0
-            for nid, t in found:
+            for nid, t in re.findall(r'href=["\'](?:https://www\.nitch\.com)?/notes/(\d{6,})/?["\'][^>]*>(.*?)</a>', h, re.S):
                 t = text(t)
                 if t and nid not in N['notes']: N['notes'][nid] = t[:120]; new += 1
             nx = re.search(r'notes/\?before=(\d+)', h)
             if not nx: N['back'] = 'done'; break
             cur = nx.group(1)
-            if not N.get('back') and new == 0 and i > 0: break
+            if N.get('back') == 'done' and new == 0: break
         if N.get('back') != 'done': N['back'] = 'going'; N['cursor'] = cur
         report.append('nitch: %d notes known (%d pages read)' % (len(N['notes']), pages))
     except Exception as e: report.append('nitch: ' + str(e)[:80])
-    if N.get('date') != today and N['notes']:
+    if N['notes']:
         nid = rnd.choice(sorted(N['notes']))
         N['date'] = today; N['today'] = {'id': nid, 'name': N['notes'][nid], 'url': 'https://www.nitch.com/notes/' + nid,
                                          'imgs': ['https://www.nitch.com/content/notes/%s-%d.jpg' % (nid, k) for k in range(10)]}
 
-    # ---- Poetry Foundation: poem of the day ----
-    if P.get('poetry', {}).get('date') != today:
-        try:
+    # ---- Poetry Foundation: poem of the day (a new one each day at 11:30 Indian time) ----
+    PO = P.get('poetry') or {}; lst = PO.get('list') or []
+    try:
+        raw = fetch('https://www.poetryfoundation.org/rss/poemoftheday').lstrip(b'\xef\xbb\xbf \r\n\t')
+        import xml.etree.ElementTree as ET
+        for it in ET.fromstring(raw).iter('item'):
+            g = {c.tag.split('}')[-1]: (c.text or '') for c in it}
+            u = g.get('link', '').strip(); t = text(g.get('title', ''))
+            if not u.startswith('https://') or not t: continue
+            m = re.match(r'(.*)\s+by\s+(.+)$', t); title, poet = (m.group(1), m.group(2)) if m else (t, '')
+            try: d = datetime.datetime.strptime(g.get('pubDate', '')[:25].strip(), '%a, %d %b %Y %H:%M:%S').replace(tzinfo=datetime.timezone.utc).astimezone(IST).date().isoformat()
+            except Exception: d = ''
+            body = g.get('encoded', '')
+            if not any(x['url'] == u for x in lst): lst.append({'date': d, 'url': u, 'title': title[:200], 'poet': poet[:120], 'html': body[:20000]})
+        report.append('poetry foundation rss: ok')
+    except Exception as e:
+        report.append('poetry foundation rss: ' + str(e)[:80])
+        try:   # the page itself
             h = page('https://www.poetryfoundation.org/poems/poem-of-the-day')
-            m = re.search(r'href=["\']((?:https://www\.poetryfoundation\.org)?/poems/\d+/[a-z0-9-]+)["\'][^>]*>(.*?)</a>', h, re.S)
-            if m:
+            for m in re.finditer(r'href=["\']((?:https://www\.poetryfoundation\.org)?/(?:poetrymagazine/)?poems/\d+/[a-z0-9-]+)["\'][^>]*>(.*?)</a>', h, re.S):
+                t = text(m.group(2))
+                if not t or t.lower() in ('read more', 'poem', 'more'): continue
                 u = m.group(1) if m.group(1).startswith('http') else 'https://www.poetryfoundation.org' + m.group(1)
-                poet = re.search(r'/poets/[a-z0-9-]+["\'][^>]*>(.*?)</a>', h[m.end():m.end() + 4000], re.S)
-                P['poetry'] = {'date': today, 'url': u, 'title': text(m.group(2))[:200], 'poet': text(poet.group(1))[:120] if poet else ''}
-            report.append('poetry foundation: ' + (P.get('poetry', {}).get('title') or 'not found'))
-        except Exception as e: report.append('poetry foundation: ' + str(e)[:80])
+                poet = re.search(r'By\s*(?:<[^>]+>\s*)*([^<]{3,80})', h[m.end():m.end() + 3000])
+                if not any(x['url'] == u for x in lst): lst.append({'date': today, 'url': u, 'title': t[:200], 'poet': text(poet.group(1))[:120] if poet else '', 'html': ''})
+                break
+        except Exception as e2: report.append('poetry foundation page: ' + str(e2)[:80])
+    lst = sorted([x for x in lst if x.get('url')], key=lambda x: x.get('date') or '', reverse=True)[:14]
+    if lst: P['poetry'] = dict(lst[0], list=lst)
+    report.append('poetry foundation: ' + (lst[0]['title'] + ' (' + lst[0]['date'] + ')' if lst else 'not found'))
 
     # ---- Metrograph Journal: one a month ----
-    if P.get('metrograph', {}).get('month') != month:
-        try:
-            h = page('https://metrograph.com/journal/')
-            L = links(h, 'https://metrograph.com', r'https://metrograph\.com/(?!journal|film|calendar|at-home|shop|membership|about|contact|tag|category|wp-)[a-z0-9-]{4,}/')
-            seen = set(P.get('metrograph', {}).get('seen', []))
-            pick = next((k for k in L if k not in seen), None)
-            if pick: P['metrograph'] = {'month': month, 'url': pick, 'title': L[pick], 'seen': sorted(seen | {pick})[-60:]}
-            report.append('metrograph: ' + (L.get(pick, 'nothing new') if pick else 'nothing new'))
-        except Exception as e: report.append('metrograph: ' + str(e)[:80])
+    if (P.get('metrograph') or {}).get('month') != month or 'my-account' in (P.get('metrograph') or {}).get('url', ''):
+        seen = set(x for x in (P.get('metrograph') or {}).get('seen', []) if 'my-account' not in x)
+        pick = None
+        try:   # WordPress: the newest journal pieces
+            j = json.loads(get('https://metrograph.com/wp-json/wp/v2/posts?per_page=30&_fields=link,title', 'application/json')[0])
+            for x in j:
+                u, t = x.get('link', ''), text(x.get('title', {}).get('rendered', ''))
+                if u and t and u not in seen: pick = (u, t); break
+        except Exception as e: report.append('metrograph wp: ' + str(e)[:60])
+        if not pick:
+            try:
+                h = page('https://metrograph.com/journal/')
+                L = links(h, 'https://metrograph.com', r'https://metrograph\.com/(?!journal|film|films|calendar|at-home|shop|store|membership|members|about|contact|tag|category|wp-|my-account|account|cart|checkout|login|sign|privacy|terms|gift|rentals?|events?|nyc|la/)[a-z0-9-]{6,}/')
+                pick = next(((k, v) for k, v in L.items() if k not in seen and len(v) > 10 and v.lower() not in ('sign in', 'log in', 'read more')), None)
+            except Exception as e: report.append('metrograph: ' + str(e)[:80])
+        if pick: P['metrograph'] = {'month': month, 'url': pick[0], 'title': pick[1], 'seen': sorted(seen | {pick[0]})[-60:]}
+        elif 'my-account' in (P.get('metrograph') or {}).get('url', ''): P.pop('metrograph', None)
+        report.append('metrograph: ' + (pick[1] if pick else 'nothing new'))
 
     P['made'] = today
     json.dump(P, open('picks.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

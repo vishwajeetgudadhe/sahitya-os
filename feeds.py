@@ -22,8 +22,6 @@ SITES = [  # (source id, language, feed addresses to try in order)
  ('hakara', 'mr', ['https://hakara.in/feed/', 'https://hakara.in/?feed=rss2']),
  ('nayidhara', 'hi', ['https://nayidhara.in/feed/', 'https://nayidhara.in/?feed=rss2']),
  ('parisreview', 'en', ['https://www.theparisreview.org/blog/feed/', 'https://www.theparisreview.org/feed/']),
- ('kavitakosh', 'hi', ['https://kavitakosh.org/kk/index.php?title=%E0%A4%B5%E0%A4%BF%E0%A4%B6%E0%A5%87%E0%A4%B7:%E0%A4%A8%E0%A4%8F_%E0%A4%AA%E0%A4%A8%E0%A5%8D%E0%A4%A8%E0%A5%87&feed=rss', 'https://kavitakosh.org/kk/index.php?title=Special:NewPages&feed=rss', 'https://kavitakosh.org/kk/api.php?action=feedrecentchanges&feedformat=rss']),
- ('gadyakosh', 'hi', ['https://gadyakosh.org/gk/index.php?title=Special:NewPages&feed=rss', 'https://gadyakosh.org/gk/api.php?action=feedrecentchanges&feedformat=rss']),
 ]
 EVERY = {'bombaylitmag': 15}   # sites read only every N days
 SITES += [('bombaylitmag', 'en', ['https://bombaylitmag.com/feed/?post_type=contribution', 'https://bombaylitmag.com/feed/'])]
@@ -125,6 +123,63 @@ for sid, lang, cands, pat in JOBS:
                 if not more: break
                 before = added; add(sid, lang, more, 'other', '', old=True); n_old += added - before
         db['backfilled'].append(sid); report.append(f'{sid}: back to the first post, {n_old} older posts kept')
+# ---------- Kavita Kosh and Gadya Kosh (MediaWiki): newly made poem pages, and a few poems of a few poets each run,
+#            walking the sorted list of poets (रचनाकारों की सूची) from where the last run stopped ----------
+from urllib.parse import quote, unquote
+WIKIS = [('kavitakosh', 'https://kavitakosh.org/kk/'), ('gadyakosh', 'https://gadyakosh.org/gk/')]
+POETS_PER_RUN, POEMS_PER_POET = 4, 3
+def wiki_url(base, title): return base + quote(title.replace(' ', '_'), safe='/:_(),\'!-.')
+def wiki_title(base, href):
+    h = html.unescape(href)
+    if h.startswith(base): h = h[len(base):]
+    elif h.startswith('/' + base.split('/')[-2] + '/'): h = h[len('/' + base.split('/')[-2] + '/'):]
+    else: return ''
+    if h.startswith('index.php'): m = re.search(r'title=([^&]+)', h); h = m.group(1) if m and 'redlink' not in href and 'action=' not in href else ''
+    return unquote(h).replace('_', ' ').split('#')[0].strip()
+def wiki_poem(base, title, date=''):
+    t, a = (title.rsplit(' / ', 1) + [''])[:2]
+    return {'url': wiki_url(base, title), 'title': t.strip(), 'desc': '', 'author': a.strip(), 'date': date}
+wk = db.setdefault('wikiPoets', {})
+for sid, base in WIKIS:
+    got_new, got_old, why = 0, 0, []
+    # 1. pages made recently (the wiki's own list of new pages)
+    try:
+        j = json.loads(fetch(base + 'api.php?action=query&list=recentchanges&rctype=new&rcnamespace=0&rclimit=100&rcprop=title|timestamp&format=json'))
+        posts = [wiki_poem(base, x['title'], x.get('timestamp', '')[:10]) for x in j['query']['recentchanges'] if ' / ' in x['title']]
+        before = added; add(sid, 'hi', posts, 'poem' if sid == 'kavitakosh' else 'other', ''); got_new = added - before
+    except Exception as e:
+        why.append('new pages (api): ' + str(e)[:60])
+        try:
+            h = fetch(base + quote('विशेष:नए_पृष्ठ')).decode('utf-8', 'replace')
+            posts = [wiki_poem(base, t) for t in dict.fromkeys(html.unescape(t) for t in re.findall(r'<a[^>]+title="([^"]+ / [^"]+)"', h))]
+            before = added; add(sid, 'hi', posts, 'poem' if sid == 'kavitakosh' else 'other', ''); got_new = added - before
+        except Exception as e2: why.append('new pages: ' + str(e2)[:60])
+    # 2. the next few poets in the sorted list, a few poems each
+    st = wk.setdefault(sid, {'i': 0})
+    try:
+        h = fetch(base + quote('रचनाकारों_की_सूची')).decode('utf-8', 'replace')
+        h = h[h.find('mw-content-text'):] if 'mw-content-text' in h else h
+        h = h[:h.find('printfooter')] if 'printfooter' in h else h
+        poets = []
+        for href in re.findall(r'<a[^>]+href="([^"]+)"', h):
+            t = wiki_title(base, href)
+            if t and ':' not in t and ' / ' not in t and t not in poets and t not in ('रचनाकारों की सूची', 'कविता कोश मुखपृष्ठ', 'गद्य कोश मुखपृष्ठ'): poets.append(t)
+        st['n'] = len(poets)
+        for k in range(POETS_PER_RUN):
+            if not poets: break
+            poet = poets[st['i'] % len(poets)]; st['i'] = (st['i'] + 1) % len(poets)
+            try: ph = fetch(wiki_url(base, poet)).decode('utf-8', 'replace')
+            except Exception as e: why.append(poet + ': ' + str(e)[:40]); continue
+            ph = ph[ph.find('mw-content-text'):] if 'mw-content-text' in ph else ph
+            ts = []
+            for href, ttl in re.findall(r'<a[^>]+href="([^"]+)"[^>]*title="([^"]+)"', ph):
+                ttl = html.unescape(ttl)
+                if ' / ' in ttl and 'redlink' not in href and ttl not in ts: ts.append(ttl)
+            posts = [wiki_poem(base, t) for t in ts if not fid(wiki_url(base, t)) in have][:POEMS_PER_POET]
+            before = added; add(sid, 'hi', posts, 'poem' if sid == 'kavitakosh' else 'other', poet); got_old += added - before
+        st['last'] = poets[(st['i'] - 1) % len(poets)] if poets else ''
+    except Exception as e: why.append('poet list: ' + str(e)[:60])
+    report.append(f'{sid}: {got_new} new pages, {got_old} poems from the poet list (now at {st.get("i", 0)} of {st.get("n", "?")} poets, last: {st.get("last", "")})' + (' | ' + ' ; '.join(why) if why else ''))
 yt_ok = yt_bad = 0
 for c in YT:
     u = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + c['cid']
