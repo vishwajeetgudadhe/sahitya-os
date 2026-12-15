@@ -474,6 +474,13 @@ html.ws-open .wrap{padding-bottom:calc(62vh + 40px)}
 .lshelf .item.radar,.tcard .item.radar{border:1px solid var(--rule);border-radius:14px;padding:12px 14px;margin:8px 0;background:var(--bg);border-bottom-width:1px}
 .lshelf.lg-en .item.radar{border-left:4px solid #1f4e79}.lshelf.lg-mr .item.radar{border-left:4px solid #8a3b12}.lshelf.lg-hi .item.radar{border-left:4px solid #5b2a6e}
 .lshelf .subgrp{border:0;margin-top:14px}.lshelf .subgrp>summary{font-size:16px}
+.psg{position:relative;margin:4px 0 22px;padding:18px 18px 14px;border-radius:16px;background:linear-gradient(180deg,#fbf6ec,#f6efe1);border:1px solid #e6d9bf;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.psgh{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}.psgk{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#7a5a24;font-weight:600}
+.psg .lgb{position:static;background:#1f4e79;color:#fff;padding:2px 7px;border-radius:6px;font-size:11px}
+.psgq{margin:0;padding:0 0 0 2px;font:400 19px/1.62 var(--serif);color:#2a2116;max-height:15em;overflow:auto;-webkit-mask-image:linear-gradient(180deg,#000 85%,transparent);mask-image:linear-gradient(180deg,#000 85%,transparent)}.psgq p{margin:0 0 .7em}.psgq p:first-child::first-letter{font-size:2.6em;float:left;line-height:.9;padding:4px 6px 0 0;color:#7a5a24}
+.psgc{margin:6px 0 10px;font-size:14px;color:#6b5a40}.psgb{flex-wrap:wrap;gap:8px}
+.psgprev{margin-top:10px;border-top:1px dashed #e0cfae;padding-top:8px}.psgprev summary{cursor:pointer;font-size:14px;color:#7a5a24}
+.psgl{display:block;padding:8px 0;border-bottom:1px solid #eee1c7;color:inherit;text-decoration:none;font-size:14px}.psgl span{display:block;color:#6b5a40;font:400 14.5px/1.45 var(--serif);margin-top:2px}
 .thead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:0 0 6px}.thead h2{margin:0}
 .tprog{font:500 14px/1 var(--sans);color:var(--ink2);text-align:right;min-width:72px}.tprog b{font-size:24px;color:var(--ink)}
 .tprog span{display:block;height:5px;border-radius:9px;background:var(--wash);margin-top:6px;overflow:hidden}.tprog i{display:block;height:100%;background:#2f8f4e}
@@ -2370,9 +2377,9 @@ function tubeHTML(){
 }
 const tubeHead = () => `<h1>${esc(tt('यूट्यूब विद्यापीठ', 'YouTube University'))}</h1>${prin('depth', tt('पाहणं म्हणजे शिकणं नव्हे. उतारा, वेळेच्या खुणा, अवतरणं आणि वाचनाच्या शिफारसी इथे राहतात, आणि अवतरण उताऱ्यात शब्दशः आहे का हेही तपासलं जातं.', 'Watching is not learning. Transcripts, timestamps, quotations and reading recommendations stay here, and every quotation is checked word for word against the transcript.'))}`;
 /* ---- new videos from your channels (the feed job puts them in radar.json; they used to crowd the inbox) ---- */
-const YG = () => Object.keys(LIB.chgroups || {});
-const ygName = g => LIB.chgroups && LIB.chgroups[g] ? LT(LIB.chgroups[g]) : tt('इतर', 'Other');
-const ygOf = r => /^yt-/.test(r.source || '') ? r.source.slice(3) : 'other';
+let YG = () => Object.keys(LIB.chgroups || {});
+let ygName = g => LIB.chgroups && LIB.chgroups[g] ? LT(LIB.chgroups[g]) : tt('इतर', 'Other');
+let ygOf = r => /^yt-/.test(r.source || '') ? r.source.slice(3) : 'other';
 const yfKey = r => (r.source || '') + '|' + fold(r.author || '') + '|' + fold(r.title || '');
 function ytFeed(){
   if (S.yfm && S.yfv === S.ver) return S.yfm;
@@ -2451,6 +2458,28 @@ function parseCSV(text){
   }
   if (f || row.length){ row.push(f); rows.push(row); }
   return rows;
+}
+
+/* ---- 34c-tubecat.js ---- */
+/* ---- the videos page, arranged the writer's way (16 Dec 2026): twenty categories in the order they chose,
+   every channel in one category, a few clip-style channels kept but always at the bottom, and no Shorts/reels. ---- */
+const YCAT = [['fest', 'भारतीय साहित्य महोत्सव', 'Indian literature festivals'], ['intv', 'लेखकांच्या मुलाखती', 'Writer interviews'], ['akad', 'साहित्य अकादमी आणि अभिलेख', 'Sahitya Akademi & archives'], ['wconv', 'जागतिक लेखकांशी संवाद', 'World writers in conversation'], ['wpoem', 'जागतिक कविता', 'World poetry'], ['crit', 'सूक्ष्म वाचन आणि समीक्षा', 'Close reading & criticism'], ['craft', 'लेखनकला', 'Craft of writing'], ['kahani', 'कहानी आणि गद्य', 'Kahani & prose'], ['classic', 'ग़ालिब, इक़बाल आणि अभिजात', 'Ghalib, Iqbal & the classics'], ['pak', 'पाकिस्तानी महोत्सव', 'Pakistani festivals'], ['hkav', 'हिंदी कविता', 'Hindi poetry'], ['urdu', 'उर्दू शायरी आणि ग़ज़ल', 'Urdu shayari & ghazal'], ['dastan', 'दास्तानगोई', 'Dastangoi & storytelling'], ['sufi', 'सूफी आणि भक्ती', 'Sufi & Bhakti'], ['pub', 'प्रकाशक आणि नवी पुस्तकं', 'Publishers & new books'], ['lang', 'भाषा आणि अनुवाद', 'Language & translation'], ['mush', 'मुशायरे', 'Mushaira'], ['spoken', 'स्पोकन वर्ड', 'Spoken word'], ['mkav', 'मराठी कविता', 'Marathi poetry'], ['mgaz', 'मराठी गझल', 'Marathi gazal']];
+const YCH = {"Goa Arts and Literature Festival": "fest", "Chandigarh Literati": "fest", "Lucknow Literature Festival": "fest", "Mysuru Literature Festival": "fest", "Bhopal Literature and Art Festival": "fest", "Akhil Bharatiya Marathi Sahitya Sammelan": "fest", "Sansad TV": "intv", "The Hindu": "intv", "India International Centre": "intv", "Sangeet Natak Akademi": "akad", "Doordarshan National": "akad", "IIAS Shimla": "akad", "Ashoka University": "akad", "Library of Congress": "wconv", "PEN America": "wconv", "The Paris Review": "wconv", "Intelligence Squared": "wconv", "Politics and Prose": "wconv", "Chicago Humanities Festival": "wconv", "Free Library of Philadelphia": "wconv", "Cheltenham Festivals": "wconv", "Brooklyn Public Library": "wconv", "Strand Book Store": "wconv", "Harvard Book Store": "wconv", "Center for Fiction": "wconv", "Kelly Writers House": "wpoem", "Woodberry Poetry Room": "wpoem", "Poetry Center at the University of Arizona": "wpoem", "The Poetry Archive": "wpoem", "Ledbury Poetry Festival": "wpoem", "London Review of Books": "crit", "Times Literary Supplement": "crit", "Stanford Humanities Center": "crit", "University of Oxford": "crit", "Philosophy Overdose": "crit", "Then & Now": "crit", "Ghalib Institute": "classic", "Iqbal Academy Pakistan": "classic", "Faiz Ghar": "classic", "Faiz Festival": "pak", "Islamabad Literature Festival": "pak", "Zia Mohyeddin": "urdu", "The Moth": "dastan", "Penguin India": "pub", "HarperCollins India": "pub", "Vani Prakashan": "pub", "Seagull Books": "pub", "Speaking Tiger Books": "pub", "Center for the Art of Translation": "lang", "Kerala Literature Festival": "fest", "Kala Ghoda Arts Festival": "fest", "Sahitya Aaj Tak": "fest", "Gateway Litfest": "fest", "Dehradun Literature Festival": "fest", "The Hindu Lit for Life": "intv", "The Raza Foundation": "intv", "Prasar Bharati Archives": "akad", "IGNCA": "akad", "Nobel Prize": "wconv", "Hay Festival": "wconv", "Lannan Foundation": "wconv", "Southbank Centre": "wconv", "Edinburgh International Book Festival": "wconv", "Royal Society of Literature": "wconv", "Poetry International": "wpoem", "YaleCourses": "crit", "Gresham College": "crit", "Pune International Literary Festival": "fest", "Jashn-e-Urdu": "fest", "Jashn-e-Adab": "fest", "Jashn-e-Rekhta": "fest", "Kumaon Literary Festival": "fest", "JLF International": "fest", "KOSHALA LITERATURE FESTIVAL": "fest", "Literaturefestival Neev": "fest", "Jaipur Literature Festival": "fest", "Bhubaneswar Literary Meet": "fest", "Times Litfest Delhi": "fest", "The JCB Prize for Literature": "fest", "Hyderabad Literary Festival (HLF)": "fest", "Kolkata Literary Meet": "fest", "Literature Live! The Mumbai LitFest": "fest", "Bangalore Literature Festival (blrlitfest)": "fest", "Jharkhand Literary Meet": "fest", "Greenlitfest": "fest", "Apeejay Kolkata Literary Festival": "fest", "Ahmedabad International Literature Festival": "fest", "Khushwant Singh Literary Festival": "fest", "Mathrubhumi International Festival Of Letters": "fest", "Almora Literature Festival": "fest", "Bengaluru Poetry Festival": "fest", "Valley of Words": "fest", "Kalinga Literary Festival": "fest", "INTERNATIONAL KOLKATA BOOK FAIR (Official)": "fest", "Kartavya Sadhana कर्तव्य साधना": "intv", "Sanjay Sonawani": "intv", "Sahitya Tak": "intv", "Hindinama": "intv", "Jankipul": "intv", "Nayi Dhara": "intv", "Hindwi": "intv", "Hans Magazine": "intv", "Urdu Markaz": "intv", "Adbi Duniya": "intv", "Guftugu Journal": "intv", "Sahitya Akademi Archives": "akad", "Sahitya Akademi": "akad", "British Library": "wconv", "Louisiana Channel": "wconv", "The New Yorker": "wconv", "92NY Plus": "wconv", "The Poetry Society": "wpoem", "Poets.org": "wpoem", "Poetry Foundation": "wpoem", "ज्ञानोपासक मराठी विभाग": "crit", "Vijender Masijeevi": "crit", "Nawishta": "crit", "Adam Walker - Close Reading Poetry": "crit", "Harvard English": "crit", "Arguably, The Reading Quest": "crit", "Centre for Historical and Literary Research": "crit", "Chhand Kaksha": "craft", "Bookfox": "craft", "Diane Callahan - Quotidian Writer": "craft", "Just Write": "craft", "Brandon Sanderson": "craft", "G. A. Kulkarni": "kahani", "Neelesh Misra": "kahani", "Story Song Literature (Raja Sharma Sir)": "kahani", "ipustak": "kahani", "Kahani Suno": "kahani", "Kathakaar Mandali": "kahani", "Urdu Studio": "kahani", "DGMZ Diwan-e-Ghalib Meri Zubaani": "classic", "Kitab e Maazi": "classic", "Dakani Adab": "classic", "Allama Iqbal": "classic", "KarachiLitFestival": "pak", "Peshawar Literary Festival (PLF Official)": "pak", "LAHORE LITERARY FESTIVAL “LLF”": "pak", "Arts Council of Pakistan Karachi": "pak", "SahityaStudio": "hkav", "हिन्दी पंक्तियाँ": "hkav", "Hindi Kavita": "hkav", "Kavishala": "hkav", "Sahitya Manch": "hkav", "High on Sahitya": "hkav", "काव्यालय": "hkav", "Vyomesh Shukla Official": "hkav", "Geet Chaturvedi": "hkav", "AmarUjala Kavya": "hkav", "Swar Setu । Poetry through Music": "hkav", "KALA SAHITYA SANGAM": "hkav", "Poems India": "hkav", "Irshad Kamil": "hkav", "Aesthetics اردو": "urdu", "Harfkaar Foundation": "urdu", "Ishq Urdu Official": "urdu", "Tarz-e-Sukhan": "urdu", "Ameer Imam Official": "urdu", "Shariq Kaifi": "urdu", "TheUrdupoets": "urdu", "Zauq e Adab ذوقِ ادب": "urdu", "Sukhan": "urdu", "Jawad Sheikh Official": "urdu", "Rekhta": "urdu", "Tehzeeb Hafi Official": "urdu", "Muntakhab منتخب": "urdu", "Himanshu Bajpai Official": "dastan", "DASTANGOI": "dastan", "Dastanserai": "dastan", "Sufinama by Rekhta": "sufi", "ajab shahar - kabir project": "sufi", "Shabnam Virmani": "sufi", "Mahindra Kabira Festival": "sufi", "Granthyatra": "pub", "Hind Yugm": "pub", "NBT India": "pub", "Rajkamal Prakashan Samuh": "pub", "Rajpal & Sons": "pub", "Antarnad Publications": "pub", "DC Books": "pub", "My Hindi My Urdu": "lang", "Joy of Urdu": "lang", "Zer Zabar Paesh": "lang", "Tarjuma": "lang", "Mushaira Media": "mush", "Pasbaan-e-Adab": "mush", "Mushaira Live": "mush", "MUSHAIRA GOMTI AGENCIES": "mush", "Bazm-e-Adab": "mush", "Dubai Mushaira": "mush", "Mehfil e Mushaira Gomti Agencies Aminabad": "mush", "Rahgir Live": "spoken", "UnErase Poetry": "spoken", "The Bombay Poetry Crawl": "spoken", "Chair Poetry Evenings": "spoken", "SUNO Jam Poetry": "spoken", "Button Poetry": "spoken", "Saleel Kulkarni Official": "mkav", "Smrutigandha स्मृतिगंध": "mkav", "jashne marathi": "mkav", "Kavyaraag": "mkav", "बांधणीच्या कविता Bandhanichya Kavita": "mkav", "Kavitecha Paan by Madhurani": "mkav", "Shripad Joshi Official": "mgaz", "गझल नवी": "mgaz", "Suresh Bhat Gazalmanch": "mgaz", "Kailas Gandhi गझलकार": "mgaz", "गजलमित्र - Gazalmitra": "mgaz", "गझलगंधर्व सुधाकर कदम": "mgaz", "मराठी गझल कार्यशाळा": "mgaz", "WLF | Wayanad Literature Festival": "fest", "Kathan | कथन": "intv", "VOZ | Urdu Novels Short Stories Audiobook Library": "kahani", "कुँवर नारायण | Kunwar Narain": "hkav"};
+const YLOW = new Set(["Smrutigandha स्मृतिगंध", "गझलगंधर्व सुधाकर कदम", "गझल नवी", "Kailas Gandhi गझलकार", "गजलमित्र - Gazalmitra", "Rahgir Live", "AmarUjala Kavya", "Story Song Literature (Raja Sharma Sir)", "हिन्दी पंक्तियाँ", "Poems India", "Kavishala", "Ishq Urdu Official", "TheUrdupoets", "Muntakhab منتخب", "MUSHAIRA GOMTI AGENCIES", "Mehfil e Mushaira Gomti Agencies Aminabad", "Dubai Mushaira"]);
+const YOLD = {marathi: 'mkav', hindi: 'hkav', urdu: 'urdu', perform: 'dastan', fest: 'fest', world: 'wconv'};
+const isShort = r => /\/shorts\//.test(r.url || '') || /#shorts?\b/i.test(r.title || '');
+YG = () => YCAT.map(c => c[0]);
+ygName = g => { const c = YCAT.find(x => x[0] === g); return c ? tt(c[1], c[2]) : tt('इतर ठिकाणचे व्हिडिओ', 'Videos from other sites'); };
+ygOf = r => { if (!/^yt-/.test(r.source || '')) return 'other'; const a = YCH[r.author]; if (a) return a; const g = r.source.slice(3); return YCAT.some(c => c[0] === g) ? g : (YOLD[g] || 'other'); };
+{
+  const yf0 = ytFeed;
+  ytFeed = function(){
+    if (S.yfm2 && S.yfv2 === S.ver) return S.yfm2;
+    const all = yf0().filter(r => !isShort(r));
+    /* inside each category the main channels come first; the clip channels sink to the end */
+    const low = all.filter(r => YLOW.has(r.author)), main = all.filter(r => !YLOW.has(r.author));
+    S.yfm2 = main.concat(low); S.yfv2 = S.ver; return S.yfm2;
+  };
 }
 
 /* ---- 35-atlas.js ---- */
@@ -5322,7 +5351,7 @@ async function phoneFeeds(force){
   const st = pfState(); if (!force && st.at && Date.now() - Date.parse(st.at) < PF_EVERY) return;
   PF.busy = true; if (force) paint();
   /* the same sites GitHub reads for the inbox (not the reference sites like the Vishwakosh, nor Bombay Lit Mag's 15-day turn), and sites you added */
-  const PF_IDS = new Set('rekhta samalochan sadaneera awrhindi nayapath vagartha naandipath sammukh sadhana pahleebar ekregh aabohawa kaushiki kinkarlok meraranng indrdhanush anunad hakara nayidhara parisreview kavitakosh gadyakosh lithub nyrb granta asymptote'.split(' '));
+  const PF_IDS = new Set('rekhta samalochan sadaneera awrhindi nayapath vagartha naandipath sammukh sadhana pahleebar ekregh aabohawa kaushiki kinkarlok meraranng indrdhanush anunad hakara nayidhara parisreview kavitakosh gadyakosh lithub nyrb granta asymptote marginalian'.split(' '));
   const srcs = srcList().filter(x => !x.off && safeUrl(x.url) && (PF_IDS.has(x.id) || x.by === 'you'));
   const map = radarMap(), got = [], ok = [], bad = [];
   const jobs = srcs.map(src => async () => {
@@ -7254,11 +7283,11 @@ const SRC_NEW = [
   ['kinkarlok', 'किंकरलोक', 'Kinkarlok', 'https://kinkarlok.blogspot.com/', 'hi'], ['meraranng', 'मेरा रंग', 'Mera Rang', 'https://meraranng.com/', 'hi'],
   ['indrdhanush', 'इंद्रधनुष', 'Indradhanush', 'https://indrdhanush.in/', 'hi'], ['anunad', 'अनुनाद', 'Anunad', 'https://anunad.com/', 'hi'],
   ['hakara', 'हाकारा', 'Hakara', 'https://hakara.in/', 'mr'], ['nayidhara', 'नई धारा', 'Nayi Dhara', 'https://nayidhara.in/', 'hi'],
-  ['parisreview', 'द पॅरिस रिव्ह्यू', 'The Paris Review', 'https://www.theparisreview.org/', 'en'], ['lithub', 'लिटररी हब', 'Literary Hub', 'https://lithub.com/', 'en'], ['nyrb', 'न्यू यॉर्क रिव्ह्यू ऑफ बुक्स', 'The New York Review of Books', 'https://www.nybooks.com/', 'en'], ['granta', 'ग्रांटा', 'Granta', 'https://granta.com/', 'en'], ['wwb', 'वर्ड्स विदाउट बॉर्डर्स', 'Words Without Borders', 'https://wordswithoutborders.org/', 'en'], ['guardianbooks', 'द गार्डियन: पुस्तकं', 'The Guardian Books', 'https://www.theguardian.com/books', 'en'], ['lrb', 'लंडन रिव्ह्यू ऑफ बुक्स', 'London Review of Books', 'https://www.lrb.co.uk/blog', 'en'], ['poetrymag', 'पोएट्री मॅगझिन', 'Poetry Magazine', 'https://www.poetryfoundation.org/poetrymagazine', 'en'], ['asymptote', 'असिम्प्टोट', 'Asymptote', 'https://www.asymptotejournal.com/', 'en'], ['bombaylitmag', 'बॉम्बे लिटररी मॅगझिन', 'Bombay Literary Magazine', 'https://bombaylitmag.com/', 'en'],
+  ['parisreview', 'द पॅरिस रिव्ह्यू', 'The Paris Review', 'https://www.theparisreview.org/', 'en'], ['marginalian', 'द मार्जिनेलियन', 'The Marginalian', 'https://www.themarginalian.org/', 'en'], ['aeon', 'इऑन', 'Aeon', 'https://aeon.co/', 'en'], ['psyche', 'सायकी', 'Psyche', 'https://psyche.co/', 'en'], ['pdreview', 'पब्लिक डोमेन रिव्ह्यू', 'The Public Domain Review', 'https://publicdomainreview.org/', 'en'], ['lithub', 'लिटररी हब', 'Literary Hub', 'https://lithub.com/', 'en'], ['nyrb', 'न्यू यॉर्क रिव्ह्यू ऑफ बुक्स', 'The New York Review of Books', 'https://www.nybooks.com/', 'en'], ['granta', 'ग्रांटा', 'Granta', 'https://granta.com/', 'en'], ['wwb', 'वर्ड्स विदाउट बॉर्डर्स', 'Words Without Borders', 'https://wordswithoutborders.org/', 'en'], ['guardianbooks', 'द गार्डियन: पुस्तकं', 'The Guardian Books', 'https://www.theguardian.com/books', 'en'], ['lrb', 'लंडन रिव्ह्यू ऑफ बुक्स', 'London Review of Books', 'https://www.lrb.co.uk/blog', 'en'], ['poetrymag', 'पोएट्री मॅगझिन', 'Poetry Magazine', 'https://www.poetryfoundation.org/poetrymagazine', 'en'], ['asymptote', 'असिम्प्टोट', 'Asymptote', 'https://www.asymptotejournal.com/', 'en'], ['bombaylitmag', 'बॉम्बे लिटररी मॅगझिन', 'Bombay Literary Magazine', 'https://bombaylitmag.com/', 'en'],
   ['kavitakosh', 'कविता कोश', 'Kavita Kosh', 'https://kavitakosh.org/', 'hi'], ['gadyakosh', 'गद्य कोश', 'Gadya Kosh', 'https://gadyakosh.org/', 'hi'], ['hindisamay', 'हिंदी समय', 'Hindi Samay', 'https://hindisamay.com/', 'hi']
 ].map(([id, name, en, url, lang]) => ({id, name, en, url, lang, kind: 'webmag', what: ['', '']}));
 { const sl0 = srcList; srcList = function(){ const out = sl0(); for (const s of SRC_NEW) if (!out.some(x => x.id === s.id)) out.push(s); return out; }; }
-for (const h of ['meraranng.com', 'indrdhanush.in', 'anunad.com', 'hakara.in', 'nayidhara.in', 'bombaylitmag.com', 'metrograph.com', 'www.theparisreview.org', 'marathivishwakosh.org', 'www.marathivishwakosh.org', 'lithub.com', 'www.nybooks.com', 'granta.com', 'www.asymptotejournal.com']) WP_HOSTS.add(h);
+for (const h of ['meraranng.com', 'indrdhanush.in', 'anunad.com', 'hakara.in', 'nayidhara.in', 'bombaylitmag.com', 'metrograph.com', 'www.theparisreview.org', 'marathivishwakosh.org', 'www.marathivishwakosh.org', 'lithub.com', 'www.nybooks.com', 'granta.com', 'www.asymptotejournal.com', 'www.themarginalian.org', 'themarginalian.org']) WP_HOSTS.add(h);
 
 const PK = {data: null, at: 0, busy: false};
 function picksLoad(force){
@@ -7318,6 +7347,58 @@ ROUTES.daily = () => {
 };
 ACT.dyPerson = b => ppAdd(b.dataset.n, 'Nitch');
 FIELD_HOOK.push(el => { if (el.id === 'dyQ') paint(); });
+
+/* ---- 49e-passage.js ---- */
+/* ---- Passage of the day: one real passage from great literature, from Standard Ebooks' public-domain texts.
+   passages.json is made once from the books (Dostoevsky, Tolstoy, Kafka, Woolf, Chekhov, Eliot, Marcus Aurelius …),
+   every passage with its book, chapter and translator; no quote-site sayings. Kept on the phone for offline days. ---- */
+const PSG = {data: null, busy: false};
+const psgGet = (k, d) => { try { return JSON.parse(lsGet(k)) || d; } catch (e) { return d; } }, psgSet = (k, v) => lsSet(k, JSON.stringify(v));
+function psgLoad(){
+  if (!PSG.data) { const c = psgGet('so.psg', null); if (c && c.list) PSG.data = c; }
+  if (PSG.busy || PSG.tried) return; PSG.busy = true; PSG.tried = 1;
+  fetch('passages.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => {
+    if (j && Array.isArray(j.list) && j.list.length) { const fresh = !PSG.data || PSG.data.list.length !== j.list.length; PSG.data = j; try { psgSet('so.psg', j); } catch (e) {} if (fresh && route().name === 'discover') paint(); }
+  }).catch(() => {}).finally(() => { PSG.busy = false; });
+}
+function psgDayNo(day){ const s = Date.parse(((PSG.data && PSG.data.start) || '2026-12-16') + 'T00:00:00Z'), d = Date.parse(day + 'T00:00:00Z'); return Math.round((d - s) / 864e5); }
+function psgIndex(day, back){
+  const L = PSG.data.list, roll = (psgGet('so.psgRoll', {})[day] || 0);
+  const n = psgDayNo(day) - (back || 0) + (back ? 0 : roll * 37);
+  return ((n % L.length) + L.length) % L.length;
+}
+function psgHTML(p, full){
+  const paras = String(p.p).split(/\n\n+/);
+  return paras.map(x => `<p>${x.split('\n').map(esc).join('<br>')}</p>`).join('');
+}
+function psgCite(p){
+  return `${esc(p.a)} · <i>${esc(p.t)}</i>${p.ch && p.ch !== p.t ? ` · ${esc(p.ch)}` : ''}${p.tr ? ` · ${esc(tt('अनुवाद', 'tr.'))} ${esc(p.tr)}` : ''}`;
+}
+function psgItem(p){
+  /* a temporary reader item: words can be tapped (English dictionary), saved, listened to */
+  const u = safeUrl(p.u), id = 'q' + hashId(u + '#' + p.p.slice(0, 40));
+  if (!S.rdx[id]) S.rdx[id] = {id, url: u, title: `${p.a} — ${p.t}`, author: p.a, source: 'Standard Ebooks', skind: 'other', lang: 'en', date: '', desc: '', people: [], status: 'new', tmp: 1,
+    html: `${psgHTML(p)}<p class="note small">— ${psgCite(p)}</p>`};
+  return id;
+}
+function psgCard(){
+  psgLoad();
+  if (!PSG.data) return '';
+  const day = ymd(new Date()), p = PSG.data.list[psgIndex(day)], id = psgItem(p);
+  const prev = [1, 2, 3, 4, 5, 6].map(k => { const d = new Date(Date.now() - k * 864e5), q = PSG.data.list[psgIndex(ymd(d), k)]; return {q, id: psgItem(q)}; });
+  return `<section class="psg" aria-label="${esc(tt('आजचा उतारा', 'Passage of the day'))}">
+    <div class="psgh"><span class="psgk">${esc(tt('आजचा उतारा', 'Passage of the day'))}</span><span class="lgb">EN</span></div>
+    <blockquote class="psgq" lang="en">${psgHTML(p)}</blockquote>
+    <p class="psgc">— ${psgCite(p)}</p>
+    <div class="row psgb"><a class="btn" href="#rd-${esc(id)}">${esc(tt('वाचा · शब्द पाहा', 'Read · look up words'))}</a>${btn('psgRoll', tt('↻ दुसरा', '↻ Another'), 'ghost')}<a class="btn ghost" href="${esc(safeUrl(p.u))}" target="_blank" rel="noopener">${esc(tt('पूर्ण प्रकरण', 'Whole chapter'))} ↗</a></div>
+    <details class="psgprev"><summary>${esc(tt('मागच्या दिवसांचे उतारे', 'Earlier days'))}</summary>${prev.map(({q, id}) => `<a class="psgl" href="#rd-${esc(id)}"><b>${esc(q.a)}</b> · <i>${esc(q.t)}</i><span>${esc(clip(q.p.replace(/\s+/g, ' '), 110))}</span></a>`).join('')}</details>
+  </section>`;
+}
+ACT.psgRoll = () => { const day = ymd(new Date()), r = psgGet('so.psgRoll', {}); const o = {}; o[day] = (r[day] || 0) + 1; psgSet('so.psgRoll', o); paint(); };
+{
+  const tp0 = todayPage;
+  todayPage = function(){ return tp0().replace('<section class="tpage">', '<section class="tpage">' + psgCard()); };
+}
 
 /* ---- 50-io.js ---- */
 /* ================= export and import ================= */
