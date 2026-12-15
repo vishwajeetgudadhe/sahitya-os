@@ -197,10 +197,32 @@ for sid, base in WIKIS:
     except Exception as e: why.append('poet list: ' + str(e)[:60])
     report.append(f'{sid}: {got_new} new pages, {got_old} poems from the poet list (now at {st.get("i", 0)} of {st.get("n", "?")} poets, last: {st.get("last", "")})' + (' | ' + ' ; '.join(why) if why else ''))
 yt_ok = yt_bad = 0
+LITRX = re.compile(r'(?i)literat|poet|poem|poetry|novel|writer|author|book|fiction|essay|critic|translat|story|stories|ghalib|iqbal|faiz|tagore|premchand|sahitya|kavi|kavita|kahani|upanyas|lekhak|shayar|ghazal|mushair|urdu|marathi|hindi|lecture on|साहित्य|कवि|कविता|कहानी|लेखक|उपन्यास|शायर|ग़ज़ल|गझल|पुस्तक|किताब|कादंबरी|लेखिका|ادب|شاعر|شعر')
+YR = db.setdefault('ytResolved', {})   # channels added by name: found once by a YouTube search, then remembered
+def yt_find(name):
+    if name in YR: return YR[name]
+    try:
+        pg = fetch1('https://www.youtube.com/results?search_query=' + quote(name) + '&sp=EgIQAg%3D%3D').decode('utf-8', 'replace')
+        m = re.search(r'"channelId":"(UC[\w-]{22})"', pg)
+        t = re.search(r'"channelRenderer":\{"channelId":"UC[\w-]{22}","title":\{"simpleText":"([^"]+)"', pg)
+        if m: YR[name] = {'cid': m.group(1), 't': t.group(1) if t else name}; return YR[name]
+    except Exception as e: report.append(f'youtube search {name}: {str(e)[:60]}')
+    return None
 for c in YT:
-    u = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + c['cid']
-    try: vids = parse(fetch1(u)); yt_ok += 1
-    except Exception as e: yt_bad += 1; report.append(f"youtube {c['t']}: {str(e)[:60]}"); continue
+    if not c.get('cid'):
+        f = yt_find(c.get('q') or c.get('t') or '')
+        if not f: yt_bad += 1; report.append(f"youtube {c.get('q')}: channel not found"); continue
+        c = dict(c, cid=f['cid'], t=c.get('t') or f['t'])
+    # long videos only: the channel's "UULF" list leaves out Shorts; if that fails, the ordinary feed minus /shorts/ links
+    vids = None
+    for u in ('https://www.youtube.com/feeds/videos.xml?playlist_id=UULF' + c['cid'][2:], 'https://www.youtube.com/feeds/videos.xml?channel_id=' + c['cid']):
+        try: vids = parse(fetch1(u)); break
+        except Exception as e: err = e
+    if vids is None: yt_bad += 1; report.append(f"youtube {c['t']}: {str(err)[:60]}"); continue
+    yt_ok += 1
+    vids = [v for v in vids if '/shorts/' not in v['url'] and '#shorts' not in v['title'].lower()]
+    if c.get('lit'):   # broad channels (parliament TV, universities, newspapers): only their literature videos
+        vids = [v for v in vids if LITRX.search(v['title'] + ' ' + v['desc'])]
     first = c['cid'] not in seen
     add('yt-' + c['g'], YL.get(c['g'], 'und'), vids[:3] if first else vids, 'video', c['t'])
     seen.add(c['cid'])
