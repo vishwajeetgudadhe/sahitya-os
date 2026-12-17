@@ -4,6 +4,34 @@
  "note": "Snapshot of Claude's discovery inbox for Sahitya OS. The app merges it with what you decide and add on the device.",
  "items": [
   {
+   "id": "z1lceg3",
+   "url": "https://www.youtube.com/watch?v=OvttY-TL_f4",
+   "title": "Rudy Francisco - Scars / To the New Boyfriend",
+   "author": "Button Poetry",
+   "source": "yt-perform",
+   "skind": "video",
+   "lang": "hi",
+   "date": "2026-12-17",
+   "desc": "",
+   "people": [],
+   "found": "2026-12-17T22:32:40Z",
+   "by": "claude"
+  },
+  {
+   "id": "z1bydlyj",
+   "url": "https://lithub.com/these-were-the-most-popular-books-at-the-new-york-public-library-this-year/",
+   "title": "These were the most popular books at the New York Public Library this year.",
+   "author": "James Folta",
+   "source": "lithub",
+   "skind": "other",
+   "lang": "en",
+   "date": "2026-12-17",
+   "desc": "Those handsome hockey hunks took over NYC’s reading life in 2026, according to the end of year data released by the city’s public library systems—Queens, Brooklyn, and Manhattan—which have just published their top ten most popular books. The fact that",
+   "people": [],
+   "found": "2026-12-17T22:32:40Z",
+   "by": "claude"
+  },
+  {
    "id": "zxiwfdx",
    "url": "https://www.youtube.com/watch?v=BcGtvQZDRc0",
    "title": "'Tis the Season for Ghost Stories, plus the Ebook Renaissance",
