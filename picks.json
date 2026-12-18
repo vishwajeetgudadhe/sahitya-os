@@ -1,6 +1,6 @@
 {
  "nitch": {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "notes": {
    "1787762075": "Dolly Parton",
    "1786630496": "Glen Hansard",
@@ -193,25 +193,37 @@
    "1639351697": "William S. Burroughs",
    "1639154740": "Stan Brakhage",
    "1639001561": "Tom Robbins",
-   "1638898135": "Jean-Luc Godard"
+   "1638898135": "Jean-Luc Godard",
+   "1638584832": "Jean-Paul Sarte",
+   "1638493688": "Antonin Artaud",
+   "1638130882": "Max Ernst",
+   "1638026869": "Salvador Dali",
+   "1637713668": "Tracey Emin",
+   "1637611335": "Edward Weston",
+   "1637517586": "Charles Bukowski",
+   "1637166430": "Jean Giraud",
+   "1636820604": "Katherine Mansfield",
+   "1636820215": "Oliver Sacks",
+   "1636819794": "Brian Eno",
+   "1636490140": "Ingmar Bergman"
   },
   "back": "going",
-  "cursor": "1638898135",
+  "cursor": "1636490140",
   "today": {
-   "id": "1657828345",
-   "name": "Morris Graves",
-   "url": "https://www.nitch.com/notes/1657828345",
+   "id": "1638130882",
+   "name": "Max Ernst",
+   "url": "https://www.nitch.com/notes/1638130882",
    "imgs": [
-    "https://www.nitch.com/content/notes/1657828345-0.jpg",
-    "https://www.nitch.com/content/notes/1657828345-1.jpg",
-    "https://www.nitch.com/content/notes/1657828345-2.jpg",
-    "https://www.nitch.com/content/notes/1657828345-3.jpg",
-    "https://www.nitch.com/content/notes/1657828345-4.jpg",
-    "https://www.nitch.com/content/notes/1657828345-5.jpg",
-    "https://www.nitch.com/content/notes/1657828345-6.jpg",
-    "https://www.nitch.com/content/notes/1657828345-7.jpg",
-    "https://www.nitch.com/content/notes/1657828345-8.jpg",
-    "https://www.nitch.com/content/notes/1657828345-9.jpg"
+    "https://www.nitch.com/content/notes/1638130882-0.jpg",
+    "https://www.nitch.com/content/notes/1638130882-1.jpg",
+    "https://www.nitch.com/content/notes/1638130882-2.jpg",
+    "https://www.nitch.com/content/notes/1638130882-3.jpg",
+    "https://www.nitch.com/content/notes/1638130882-4.jpg",
+    "https://www.nitch.com/content/notes/1638130882-5.jpg",
+    "https://www.nitch.com/content/notes/1638130882-6.jpg",
+    "https://www.nitch.com/content/notes/1638130882-7.jpg",
+    "https://www.nitch.com/content/notes/1638130882-8.jpg",
+    "https://www.nitch.com/content/notes/1638130882-9.jpg"
    ]
   }
  },
@@ -330,5 +342,5 @@
    "https://metrograph.com/the-day-she-arrives-he-returns/"
   ]
  },
- "made": "2026-12-18"
+ "made": "2026-12-19"
 }
