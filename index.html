@@ -515,6 +515,7 @@ html.ws-open .wrap{padding-bottom:calc(62vh + 40px)}
 .wrap{padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right));padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 #toast{bottom:calc(18px + env(safe-area-inset-bottom))}
 @media (max-width:640px){.vcard{flex-direction:column}.vthumb{width:100%;aspect-ratio:16/9;min-height:0}.vt{-webkit-line-clamp:unset;display:block;font-size:15.5px}}
+.gvline{margin:6px 0 0}.gvset{margin:10px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card,#fff)}.gvset h3{margin:0 0 6px}.gvset ol{margin:0 0 10px;padding-left:20px}.gvset li{margin:0 0 6px}
 </style>
 <header class="cover">
  <div class="cin">
@@ -6053,7 +6054,7 @@ ACT.hkSave = () => {
    and kept in the phone's storage, so later it works offline. The next sentence is prepared while one plays.
    Text the models don't cover (Urdu script, other languages), or a phone that can't run them, uses the phone's own voice.
    Speed works like Audible: 0.5× to 3.5×, presets, and fine steps of 0.05×, without changing the pitch. */
-const ttsIsAud = () => TTS.eng === 'ai4b' || TTS.eng === 'net';
+const ttsIsAud = () => TTS.eng === 'ai4b' || TTS.eng === 'net' || TTS.eng === 'file';
 const TTS = {on: false, paused: false, i: 0, blocks: [], rate: Math.min(3.5, Math.max(0.5, +lsGet('so.ttsrate') || 1)), lang: 'hi', id: '', eng: 'device', q: [], gen: 0, si: 0, audio: null, url: '', busy: false, sheet: false};
 const AI4B = {
   base: new URL('tts/', location.href).href,   /* converted on GitHub by tts_convert.py (workflow “Prepare reading voices”) */
@@ -6316,7 +6317,7 @@ function ttsBar(){
   if (!b){ b = document.createElement('div'); b.id = 'ttsbar'; b.className = 'selbar ttsbar'; document.body.appendChild(b); }
   if (TTS.askL && !AI4B.dl){ const L = TTS.askL; b.innerHTML = `<p class="note small" style="margin:6px">${esc(tt(`AI4Bharat चा ${AI4B.langs[L]} आवाज एकदाच उतरवावा लागेल (सुमारे ${AI4B.size[L]} MB, Wi-Fi वर बरं). नंतर तो फोनवरच राहतो आणि नेटशिवायही चालतो.`, `The AI4Bharat ${AI4B.langs[L]} voice must be downloaded once (about ${AI4B.size[L]} MB, best on Wi-Fi). It then stays on the phone and works offline.`))}</p><div class="row">${btn('ttsDl', tt('उतरवा', 'Download'), 'ink')}${btn('ttsDev', tt('आत्ता फोनचा आवाज', 'Phone voice for now'), 'ghost')}${btn('ttsAskX', '×', 'ghost', 'aria-label="' + esc(tt('बंद', 'Close')) + '"')}</div>`; return; }
   if (AI4B.dl && !TTS.on){ b.innerHTML = `<p class="note small" id="ttsdl" style="margin:6px"></p>`; ttsBarDl(); return; }
-  const who = TTS.eng === 'net' ? (typeof netWho === 'function' ? netWho() : 'Google') : TTS.eng === 'ai4b' ? 'AI4Bharat' : tt('फोनचा आवाज', 'Phone voice');
+  const who = TTS.eng === 'file' ? tt('AI4Bharat (तयार)', 'AI4Bharat (made)') : TTS.eng === 'net' ? (typeof netWho === 'function' ? netWho() : 'Google') : TTS.eng === 'ai4b' ? 'AI4Bharat' : tt('फोनचा आवाज', 'Phone voice');
   b.innerHTML = `<div class="row">${btn('ttsMove', '⏮', 'ghost', 'data-d="-1" aria-label="' + esc(tt('मागचा परिच्छेद', 'Previous paragraph')) + '"')}${btn('ttsPause', TTS.paused ? '▶' : '⏸', 'ink', 'aria-label="' + esc(TTS.paused ? tt('पुढे', 'Resume') : tt('थांबा', 'Pause')) + '"')}${btn('ttsMove', '⏭', 'ghost', 'data-d="1" aria-label="' + esc(tt('पुढचा परिच्छेद', 'Next paragraph')) + '"')}${btn('ttsSpeed', ttsRateTxt(TTS.rate), 'ghost ttsspd', 'aria-label="' + esc(tt('वाचनाचा वेग', 'Narration speed')) + '"')}${btn('ttsStop', '⏹', 'ghost', 'aria-label="' + esc(tt('बंद', 'Stop')) + '"')}</div>
   <p class="note small" style="margin:2px 6px 0">${TTS.busy ? esc(tt('आवाज तयार करतोय…', 'Preparing the voice…')) + ` <span id="ttsWait"></span> · ` : ''}${TTS.busy && TTS.waitLong ? btn('ttsSlow', tt('फार वेळ लागतोय: फोनचा आवाज + कारण', 'Taking too long: phone voice + reason'), 'lnk', 'style="min-height:24px;padding:0 4px"') + ' · ' : ''}${esc(tt(`परिच्छेद ${fnum(TTS.i + 1)}/${fnum(TTS.blocks.length)}`, `Paragraph ${TTS.i + 1}/${TTS.blocks.length}`))} · ${btn('ttsEng', who + ' ⇄', 'lnk', 'style="min-height:24px;padding:0 4px" aria-label="' + esc(tt('आवाज बदला', 'Change voice')) + '"')}</p>
   ${TTS.sheet ? ttsSheet() : ''}`;
@@ -6655,8 +6656,8 @@ function netNoRef(){ if (!document.querySelector('meta[name=referrer]')){ const 
 function netStart(r, L){
   const top = TTS.blocks.findIndex(el => el.getBoundingClientRect().bottom > 80);
   const want = lsGet('so.tts.eng'), online = navigator.onLine !== false;
-  const eng = want === 'device' || !online ? 'device' : 'net';
-  Object.assign(TTS, {on: true, paused: false, i: Math.max(0, top), lang: L, id: r ? r.id : '', eng, net: netAz() && want !== 'gtx' ? 'az' : 'gtx', prep: null});
+  const eng = (want === 'gtx' || want === 'az') && online ? 'net' : 'device';   /* 19 Dec: the phone voice first; online voices only when chosen with ⇄ */
+  Object.assign(TTS, {on: true, paused: false, i: Math.max(0, top), lang: L, id: r ? r.id : '', eng, net: want === 'az' && netAz() ? 'az' : 'gtx', prep: null});
   if (eng === 'net') netNoRef();
   ttsMedia(); ttsSay();
 }
@@ -6707,6 +6708,159 @@ ACT.azSave = async () => {
   ttsBar();
 };
 ACT.azDrop = () => { lsSet('so.az.key', ''); lsSet('so.az.reg', ''); if (lsGet('so.tts.eng') === 'az') lsSet('so.tts.eng', 'gtx'); if (TTS.net === 'az') TTS.net = 'gtx'; toast(tt('key काढली.', 'Key removed.')); ttsBar(); };
+
+/* ---- 48e-ghvoice.js ---- */
+/* ================= the AI4Bharat voice, made once on GitHub (19 Dec 2026) =================
+   A phone makes this voice more slowly than it is spoken; a GitHub machine makes it about four times faster.
+   So when an article is opened, its text goes to GitHub (needs a GitHub key with access to this one repository,
+   kept on this phone only); a few minutes later one MP3 of the whole article is on the repository's 'voice'
+   branch, with the time each paragraph starts. From then on ‘ऐका’ plays it at once: any speed, ⏮ ⏭ by
+   paragraph, the paragraph marked, on the lock screen, offline once fetched (kept on the phone). Until it is
+   ready, ‘ऐका’ reads in the phone's own voice. The passage of the day and the day's poem are made every night. ---- */
+const GV = {cache: 'keep-voice-1', meta: {}, look: {}, poll: {}, url: {}};
+(() => { const h = location.hostname.split('.')[0], r = location.pathname.split('/').filter(Boolean)[0] || 'sahitya-os'; GV.o = /github\.io$/.test(location.hostname) ? h : 'vishwajeetgudadhe'; GV.r = /github\.io$/.test(location.hostname) ? r : 'sahitya-os'; })();
+const gvRaw = p => `https://raw.githubusercontent.com/${GV.o}/${GV.r}/voice/${p}`;
+const gvTok = () => (lsGet('so.ghtoken') || '').trim();
+const gvAsked = () => { try { return JSON.parse(lsGet('so.gv.asked') || '{}'); } catch (e) { return {}; } };
+const gvSetAsked = (id, t) => { const a = gvAsked(); if (t) a[id] = t; else delete a[id]; const ks = Object.keys(a); if (ks.length > 300) ks.sort((x, y) => a[x] - a[y]).slice(0, ks.length - 300).forEach(k => delete a[k]); lsSet('so.gv.asked', JSON.stringify(a)); };
+/* is this article's voice made? (kept copy first, then the branch) */
+async function gvFind(id, fresh){
+  if (GV.meta[id] && !fresh) return GV.meta[id];
+  try { const c = await caches.open(GV.cache), m = await c.match(gvRaw('a/' + id + '.json')); if (m){ GV.meta[id] = await m.json(); return GV.meta[id]; } } catch (e) {}
+  try {
+    const r = await fetch(gvRaw('a/' + id + '.json') + '?t=' + Date.now(), {cache: 'no-store'});
+    if (r.ok){ const j = await r.json(); GV.meta[id] = j; try { (await caches.open(GV.cache)).put(gvRaw('a/' + id + '.json'), new Response(JSON.stringify(j), {headers: {'content-type': 'application/json'}})); } catch (e) {} return j; }
+  } catch (e) {}
+  return null;
+}
+async function gvAudio(id){
+  if (GV.url[id]) return GV.url[id];
+  const c = await caches.open(GV.cache), k = gvRaw('a/' + id + '.mp3');
+  let res = await c.match(k);
+  if (!res){ const r = await fetch(k, {cache: 'no-store'}); if (!r.ok) throw new Error('audio HTTP ' + r.status); const b = await r.blob(); res = new Response(b, {headers: {'content-type': 'audio/mpeg'}}); try { await c.put(k, res.clone()); } catch (e) {} }
+  const b = await res.blob(); return (GV.url[id] = URL.createObjectURL(new Blob([b], {type: 'audio/mpeg'})));
+}
+/* send the article to GitHub */
+async function gvAsk(r, quiet){
+  const tok = gvTok(); if (!tok) return 'nokey';
+  const bl = ttsBlocks(); if (!bl.length) return 'notext';
+  const save = TTS.blocks; TTS.blocks = bl; const L = ttsLangOf(r); TTS.blocks = save;
+  if (!['hi', 'mr', 'en'].includes(L)) return 'lang';
+  let blocks = bl.map(el => el.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const pack = async bs => { const s = new Blob([JSON.stringify({blocks: bs})]).stream().pipeThrough(new CompressionStream('gzip')); const u = new Uint8Array(await new Response(s).arrayBuffer()); let x = ''; for (let i = 0; i < u.length; i += 0x8000) x += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(x); };
+  let z = await pack(blocks); while (z.length > 60000 && blocks.length > 1){ blocks = blocks.slice(0, Math.floor(blocks.length * 0.8)); z = await pack(blocks); }
+  const res = await fetch(`https://api.github.com/repos/${GV.o}/${GV.r}/dispatches`, {method: 'POST', headers: {'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'content-type': 'application/json'},
+    body: JSON.stringify({event_type: 'voice', client_payload: {id: r.id, lang: L, title: String(r.title || '').slice(0, 200), z}})});
+  if (res.status === 204){ gvSetAsked(r.id, Date.now()); gvWatch(r.id); if (!quiet) toast(tt('GitHub वर AI4Bharat आवाज तयार होतोय; काही मिनिटांत ‘ऐका’ लगेच वाजेल.', 'GitHub is making the AI4Bharat voice; in a few minutes Listen will play it at once.')); return 'ok'; }
+  const why = res.status === 401 ? tt('GitHub key चुकीची किंवा जुनी आहे.', 'The GitHub key is wrong or expired.') : res.status === 403 || res.status === 404 ? tt('या key ला sahitya-os वर Contents: Read and write परवानगी नाही.', 'This key lacks Contents: Read and write on sahitya-os.') : 'HTTP ' + res.status;
+  if (!quiet) toast(why); return 'err:' + res.status;
+}
+/* while the article stays open, look every 30 s; tell when it is ready */
+function gvWatch(id){
+  if (GV.poll[id]) return; const t0 = Date.now();
+  GV.poll[id] = setInterval(async () => {
+    if (Date.now() - t0 > 40 * 60000){ clearInterval(GV.poll[id]); delete GV.poll[id]; return; }
+    const m = await gvFind(id, true);
+    if (m){ clearInterval(GV.poll[id]); delete GV.poll[id]; gvSetAsked(id, 0); paint(); if (location.hash.includes(id)) toast(tt('AI4Bharat आवाज तयार ✓ ‘ऐका’ दाबा.', 'The AI4Bharat voice is ready ✓ Tap Listen.')); }
+  }, 30000);
+}
+/* the line under the article's tools */
+const _rdHeadG = rdHead;
+rdHead = function(r){
+  const h = _rdHeadG(r);
+  if (!(S.rdc[r.id] && S.rdc[r.id].st === 'ok') && !r.html) return h;
+  const id = r.id, m = GV.meta[id];
+  if (GV.look[id] === undefined){ GV.look[id] = 'wait'; gvFind(id).then(async x => { GV.look[id] = x ? 'ready' : 'none';
+      if (!x && gvTok() && !gvAsked()[id] && lsGet('so.gv.auto') !== '0'){ setTimeout(async () => { if (!location.hash.includes(id)) return; GV.look[id] = 'asking'; const s = await gvAsk(rdItem(id) || r, true); GV.look[id] = s === 'ok' ? 'asked' : s; paint(); }, 2500); }
+      else if (!x && gvAsked()[id]) gvWatch(id);
+      paint(); }); return h; }
+  const line = x => h + `<p class="note small gvline">🎧 ${x}</p>`;
+  if (m) return line(`${esc(tt(`AI4Bharat आवाज तयार आहे (${fnum(Math.round(m.dur / 60) || 1)} मि.): ‘ऐका’ दाबा, लगेच वाजेल.`, `The AI4Bharat voice is ready (${Math.round(m.dur / 60) || 1} min): tap Listen, it plays at once.`))}`);
+  const st = GV.look[id], asked = gvAsked()[id];
+  if (st === 'lang' || st === 'notext') return h;
+  if (asked || st === 'asked' || st === 'asking'){ const mins = asked ? Math.max(0, Math.round((Date.now() - asked) / 60000)) : 0; return line(esc(tt(`AI4Bharat आवाज GitHub वर तयार होतोय (${fnum(mins)} मि. झाली; साधारण ३–६ मिनिटं). तोपर्यंत ‘ऐका’ फोनच्या आवाजात.`, `GitHub is making the AI4Bharat voice (${mins} min so far; usually 3–6). Until then Listen uses the phone voice.`)) + ' ' + btn('gvCheck', tt('आता पाहा', 'Check now'), 'lnk', `data-id="${esc(id)}"`)); }
+  if (!gvTok()) return line(`${esc(tt('AI4Bharat आवाज एकदाच GitHub वर तयार करता येतो, मग कायम लगेच वाजतो.', 'The AI4Bharat voice can be made once on GitHub, then it always plays at once.'))} ${btn('gvSetup', tt('सुरू करा', 'Set up'), 'lnk')}`);
+  if (String(st).startsWith('err')) return line(`${esc(tt('GitHub ने विनंती घेतली नाही.', 'GitHub did not take the request.'))} ${btn('gvMake', tt('पुन्हा करा', 'Try again'), 'lnk', `data-id="${esc(id)}"`)} ${btn('gvSetup', tt('key बदला', 'Change key'), 'lnk')}`);
+  return line(btn('gvMake', tt('AI4Bharat आवाजात तयार करा (GitHub वर, ३–६ मिनिटं)', 'Make it in the AI4Bharat voice (on GitHub, 3–6 min)'), 'lnk', `data-id="${esc(id)}"`));
+};
+/* ---- playing the made voice: one file, paragraphs marked from its timings ---- */
+function gvBlockAt(t){ const b = (TTS.gv && TTS.gv.b) || []; let k = 0; for (let j = 0; j < b.length; j++) if (b[j] <= t + 0.05) k = j; return k; }
+function gvMap(i){ const n = TTS.blocks.length, b = TTS.gv.b; return n === b.length ? i : Math.round(i * (b.length - 1) / Math.max(1, n - 1)); }
+function gvUnmap(k){ const n = TTS.blocks.length, b = TTS.gv.b; return n === b.length ? k : Math.round(k * (n - 1) / Math.max(1, b.length - 1)); }
+async function gvPlay(){
+  const a = ttsAudio(), g = TTS.gen;
+  try {
+    if (!TTS.gvUrl){ TTS.busy = true; ttsBar(); TTS.gvUrl = await gvAudio(TTS.id); TTS.busy = false; }
+    if (g !== TTS.gen || !TTS.on) return;
+    if (a.src !== TTS.gvUrl) a.src = TTS.gvUrl;
+    const go = () => { try { a.currentTime = TTS.gv.b[gvMap(TTS.i)] || 0; } catch (e) {} a.playbackRate = TTS.rate; a.defaultPlaybackRate = TTS.rate; a.play().catch(() => { TTS.paused = true; ttsBar(); }); };
+    if (a.readyState >= 1) go(); else a.addEventListener('loadedmetadata', go, {once: true});
+    TTS.busy = false; ttsMark(); ttsBar();
+  } catch (e) {
+    console.warn('made voice failed', e); TTS.busy = false;
+    toast(tt('तयार आवाज उघडला नाही; फोनच्या आवाजात वाचतो.', 'The made voice did not open; using the phone voice.'));
+    TTS.eng = 'device'; ttsSay();
+  }
+}
+ttsSay = (function(f0){ return function(){ if (TTS.on && TTS.eng === 'file'){ try { speechSynthesis.cancel(); } catch (e) {} return gvPlay(); } return f0(); }; })(ttsSay);
+{
+  const a0 = ttsAudio;
+  ttsAudio = function(){ const a = a0(); if (!a.__gv){ a.__gv = 1; const o = a.onended;
+    a.onended = () => { if (TTS.eng === 'file'){ if (TTS.on && !TTS.paused){ ttsStop(); toast(tt('लेख वाचून झाला.', 'Finished reading.')); } } else if (o) o(); };
+    a.addEventListener('timeupdate', () => { if (!TTS.on || TTS.eng !== 'file' || !TTS.gv) return; const i = gvUnmap(gvBlockAt(a.currentTime)); if (i !== TTS.i){ TTS.i = i; ttsMark(); } }); }
+    return a; };
+}
+/* ‘ऐका’: the made voice if it exists, else the phone voice at once (or the online voice, if chosen with ⇄) */
+const _ttsGoG = ACT.ttsGo;
+ACT.ttsGo = async b => {
+  ttsUnlock();
+  const r = rdItem(b.dataset.id), m = r && await gvFind(r.id);
+  if (!m || lsGet('so.tts.eng') === 'device-only') return _ttsGoG(b);
+  if (TTS.on) ttsStop();
+  TTS.blocks = ttsBlocks(); if (!TTS.blocks.length) return toast(tt('आधी लेख उघडू द्या.', 'Let the post load first.'));
+  const top = TTS.blocks.findIndex(el => el.getBoundingClientRect().bottom > 80);
+  Object.assign(TTS, {on: true, paused: false, i: Math.max(0, top), lang: m.lang, id: r.id, eng: 'file', gv: m, gvUrl: null});
+  ttsMedia(); ttsSay();
+};
+/* ⇄ while the made voice plays: phone voice; and back */
+const _ttsEngG = ACT.ttsEng;
+ACT.ttsEng = () => {
+  if (!TTS.on) return;
+  if (TTS.eng === 'file'){ const i = TTS.i; if (TTS.audio) TTS.audio.pause(); TTS.gen++; Object.assign(TTS, {eng: 'device', i, paused: false}); toast(tt('फोनचा आवाज', 'Phone voice')); return ttsSay(); }
+  const m = GV.meta[TTS.id];
+  if (m && TTS.eng === 'device'){ const i = TTS.i; try { speechSynthesis.cancel(); } catch (e) {} TTS.gen++; Object.assign(TTS, {eng: 'file', gv: m, gvUrl: null, i, paused: false}); toast('AI4Bharat'); return ttsSay(); }
+  return _ttsEngG();
+};
+/* ---- setting it up: a GitHub key for this one repository, kept on this phone ---- */
+ACT.gvSetup = () => { S.gvSet = !S.gvSet; paint(); };
+ACT.gvMake = async b => { const r = rdItem(b.dataset.id); if (!r) return; GV.look[r.id] = 'asking'; paint(); const s = await gvAsk(r); GV.look[r.id] = s === 'ok' ? 'asked' : s; paint(); };
+ACT.gvCheck = async b => { const m = await gvFind(b.dataset.id, true); if (m){ gvSetAsked(b.dataset.id, 0); toast(tt('तयार ✓', 'Ready ✓')); } else toast(tt('अजून तयार होतोय.', 'Still being made.')); paint(); };
+ACT.gvSave = async () => {
+  const k = String(val('gvKey', '')).trim(); if (!k) return toast(tt('key टाका.', 'Paste the key.'));
+  const r = await fetch(`https://api.github.com/repos/${GV.o}/${GV.r}/dispatches`, {method: 'POST', headers: {'Authorization': 'Bearer ' + k, 'Accept': 'application/vnd.github+json', 'content-type': 'application/json'}, body: JSON.stringify({event_type: 'voice-check', client_payload: {}})}).catch(() => null);
+  if (!r) return toast(tt('GitHub पर्यंत पोहोचता आलं नाही.', 'Could not reach GitHub.'));
+  if (r.status !== 204) return toast(r.status === 401 ? tt('ही key GitHub ने ओळखली नाही.', 'GitHub does not know this key.') : tt(`या key ला sahitya-os वर Contents: Read and write परवानगी हवी (HTTP ${r.status}).`, `This key needs Contents: Read and write on sahitya-os (HTTP ${r.status}).`));
+  lsSet('so.ghtoken', k); D.gvKey = ''; S.gvSet = false; Object.keys(GV.look).forEach(x => { if (!GV.meta[x]) delete GV.look[x]; });
+  toast(tt('GitHub key जतन ✓ आता उघडलेले लेख आपोआप AI4Bharat आवाजात तयार होतील.', 'GitHub key saved ✓ Articles you open will now be voiced automatically.')); paint();
+};
+ACT.gvDrop = () => { lsSet('so.ghtoken', ''); S.gvSet = false; toast(tt('key काढली.', 'Key removed.')); paint(); };
+ACT.gvAuto = () => { lsSet('so.gv.auto', lsGet('so.gv.auto') === '0' ? '1' : '0'); paint(); };
+function gvSetupHTML(){
+  return `<section class="gvset"><h3>${esc(tt('AI4Bharat आवाज: GitHub वर एकदाच', 'AI4Bharat voice: made once on GitHub'))}</h3>
+  <ol class="small">
+    <li>${tt('GitHub उघडा → उजवीकडे वर फोटो → <b>Settings</b> → खाली <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.', 'Open GitHub → your photo (top right) → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.')}</li>
+    <li>${tt('नाव: <b>sahitya-voice</b>. Expiration: <b>No expiration</b> किंवा १ वर्ष. Repository access: <b>Only select repositories</b> → <b>sahitya-os</b>.', 'Name: <b>sahitya-voice</b>. Expiration: <b>No expiration</b> or 1 year. Repository access: <b>Only select repositories</b> → <b>sahitya-os</b>.')}</li>
+    <li>${tt('Permissions → Repository permissions → <b>Contents: Read and write</b>. बाकी काही नको. <b>Generate token</b> → key कॉपी करा.', 'Permissions → Repository permissions → <b>Contents: Read and write</b>. Nothing else. <b>Generate token</b> → copy the key.')}</li>
+  </ol>
+  ${inp('gvKey', tt('github_pat_… इथे चिकटवा', 'paste github_pat_… here'), val('gvKey', ''), 'type="password" autocomplete="off"')}
+  <div class="row">${btn('gvSave', tt('तपासून जतन करा', 'Check and save'), 'ink')}${gvTok() ? btn('gvDrop', tt('key काढा', 'Remove key'), 'ghost') : ''}${btn('gvSetup', tt('बंद', 'Close'), 'ghost')}</div>
+  <p class="note small">${esc(tt('key फक्त या फोनवर राहते; ती फक्त sahitya-os मध्ये आवाजाची विनंती पाठवते. उघडलेला प्रत्येक लेख (मराठी, हिंदी, English) आपोआप पाठवला जातो.', 'The key stays on this phone; it only sends voice requests to sahitya-os. Every article you open (Marathi, Hindi, English) is sent automatically.'))} ${btn('gvAuto', lsGet('so.gv.auto') === '0' ? tt('आपोआप: बंद', 'Automatic: off') : tt('आपोआप: चालू', 'Automatic: on'), 'lnk')}</p></section>`;
+}
+{
+  const rd0 = ROUTES.rd;
+  ROUTES.rd = (...a) => { const out = rd0(...a); if (S.gvSet){ const i = out.findIndex(x => x[0] === 'rdh'); out.splice(i + 1, 0, ['gvs', gvSetupHTML()]); } return out; };
+}
+window.__tts = () => TTS;   /* for the app's own tests */
 
 /* ---- 49-gdoc.js ---- */
 /* ================= a copy in your own Google Doc =================
