@@ -6053,6 +6053,7 @@ ACT.hkSave = () => {
    and kept in the phone's storage, so later it works offline. The next sentence is prepared while one plays.
    Text the models don't cover (Urdu script, other languages), or a phone that can't run them, uses the phone's own voice.
    Speed works like Audible: 0.5× to 3.5×, presets, and fine steps of 0.05×, without changing the pitch. */
+const ttsIsAud = () => TTS.eng === 'ai4b' || TTS.eng === 'net';
 const TTS = {on: false, paused: false, i: 0, blocks: [], rate: Math.min(3.5, Math.max(0.5, +lsGet('so.ttsrate') || 1)), lang: 'hi', id: '', eng: 'device', q: [], gen: 0, si: 0, audio: null, url: '', busy: false, sheet: false};
 const AI4B = {
   base: new URL('tts/', location.href).href,   /* converted on GitHub by tts_convert.py (workflow “Prepare reading voices”) */
@@ -6232,7 +6233,7 @@ function ttsPlan(){
 function ttsAudio(){
   if (TTS.audio) return TTS.audio;
   const a = TTS.audio = new Audio(); a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true;
-  a.onended = () => { if (TTS.on && !TTS.paused && TTS.eng === 'ai4b'){ TTS.si++; ttsPlayNext(); } };
+  a.onended = () => { if (TTS.on && !TTS.paused && ttsIsAud()){ TTS.si++; ttsPlayNext(); } };
   return a;
 }
 setInterval(() => { if (!TTS.on || !TTS.busy){ TTS.busySince = 0; TTS.waitLong = false; return; } TTS.busySince = TTS.busySince || Date.now(); const s = Math.round((Date.now() - TTS.busySince) / 1000); const w = $('#ttsWait'); if (w){ const pl = TTS.plan, mm = x => x >= 90 ? tt(`सुमारे ${fnum(Math.ceil(x / 60))} मिनिटं`, `about ${Math.ceil(x / 60)} min`) : tt(`सुमारे ${fnum(Math.max(5, Math.round(x / 5) * 5))} सेकंद`, `about ${Math.max(5, Math.round(x / 5) * 5)} s`);
@@ -6251,7 +6252,7 @@ async function ttsPlayNext(){
     await new Promise(res => { TTS.waitFn = () => {
       if (g !== TTS.gen || !TTS.on){ TTS.waitFn = null; return res(); }
       const it0 = TTS.q[TTS.si], pl = ttsPlan(); TTS.plan = pl;
-      if (it0 && it0.done && (ttsAllDone(TTS.si) || (pl && pl.have >= pl.need))){ TTS.waitFn = null; res(); }
+      if (it0 && it0.done && (TTS.eng === 'net' || ttsAllDone(TTS.si) || (pl && pl.have >= pl.need))){ TTS.waitFn = null; res(); }
     }; TTS.waitFn(); });
     if (g !== TTS.gen || !TTS.on || TTS.paused) return;
   }
@@ -6268,7 +6269,7 @@ async function ttsPlayNext(){
   if (g !== TTS.gen || !TTS.on || TTS.paused) return;
   if (!wav){ TTS.si++; return ttsPlayNext(); }
   const a = ttsAudio(); if (TTS.url) URL.revokeObjectURL(TTS.url);
-  TTS.url = URL.createObjectURL(wav); a.src = TTS.url; a.playbackRate = TTS.rate; a.defaultPlaybackRate = TTS.rate;
+  if (typeof wav === 'string') a.src = wav; else { TTS.url = URL.createObjectURL(wav); a.src = TTS.url; } a.playbackRate = TTS.rate; a.defaultPlaybackRate = TTS.rate;
   TTS.busy = false; ttsBar();
   try { await a.play(); } catch (e) { TTS.paused = true; ttsBar(); }
   if (TTS.q[TTS.si - 1]) TTS.q[TTS.si - 1].wav = null;
@@ -6293,14 +6294,14 @@ function ttsSayDevice(){
 }
 function ttsSay(){
   if (!TTS.on) return;
-  if (TTS.eng === 'ai4b'){ try { speechSynthesis.cancel(); } catch (e) {} ttsQueue(); ttsMark(); ttsPlayNext(); }
+  if (ttsIsAud()){ try { speechSynthesis.cancel(); } catch (e) {} ttsQueue(); ttsMark(); ttsPlayNext(); }
   else if ('speechSynthesis' in window) ttsSayDevice();
   else { ttsStop(); toast(tt('या ब्राउझरमध्ये वाचून दाखवणं चालत नाही.', 'Reading aloud does not work in this browser.')); }
 }
 function ttsMedia(){
   if (!('mediaSession' in navigator)) return;
   try {
-    const r = rdItem(TTS.id); navigator.mediaSession.metadata = new MediaMetadata({title: (r && r.title) || 'साहित्य OS', artist: 'AI4Bharat Indic-TTS'});
+    const r = rdItem(TTS.id); navigator.mediaSession.metadata = new MediaMetadata({title: (r && r.title) || 'साहित्य OS', artist: 'साहित्य OS'});
     navigator.mediaSession.setActionHandler('play', () => ACT.ttsPause());
     navigator.mediaSession.setActionHandler('pause', () => ACT.ttsPause());
     navigator.mediaSession.setActionHandler('previoustrack', () => ACT.ttsMove({dataset: {d: '-1'}}));
@@ -6315,7 +6316,7 @@ function ttsBar(){
   if (!b){ b = document.createElement('div'); b.id = 'ttsbar'; b.className = 'selbar ttsbar'; document.body.appendChild(b); }
   if (TTS.askL && !AI4B.dl){ const L = TTS.askL; b.innerHTML = `<p class="note small" style="margin:6px">${esc(tt(`AI4Bharat चा ${AI4B.langs[L]} आवाज एकदाच उतरवावा लागेल (सुमारे ${AI4B.size[L]} MB, Wi-Fi वर बरं). नंतर तो फोनवरच राहतो आणि नेटशिवायही चालतो.`, `The AI4Bharat ${AI4B.langs[L]} voice must be downloaded once (about ${AI4B.size[L]} MB, best on Wi-Fi). It then stays on the phone and works offline.`))}</p><div class="row">${btn('ttsDl', tt('उतरवा', 'Download'), 'ink')}${btn('ttsDev', tt('आत्ता फोनचा आवाज', 'Phone voice for now'), 'ghost')}${btn('ttsAskX', '×', 'ghost', 'aria-label="' + esc(tt('बंद', 'Close')) + '"')}</div>`; return; }
   if (AI4B.dl && !TTS.on){ b.innerHTML = `<p class="note small" id="ttsdl" style="margin:6px"></p>`; ttsBarDl(); return; }
-  const who = TTS.eng === 'ai4b' ? 'AI4Bharat' : tt('फोनचा आवाज', 'Phone voice');
+  const who = TTS.eng === 'net' ? (typeof netWho === 'function' ? netWho() : 'Google') : TTS.eng === 'ai4b' ? 'AI4Bharat' : tt('फोनचा आवाज', 'Phone voice');
   b.innerHTML = `<div class="row">${btn('ttsMove', '⏮', 'ghost', 'data-d="-1" aria-label="' + esc(tt('मागचा परिच्छेद', 'Previous paragraph')) + '"')}${btn('ttsPause', TTS.paused ? '▶' : '⏸', 'ink', 'aria-label="' + esc(TTS.paused ? tt('पुढे', 'Resume') : tt('थांबा', 'Pause')) + '"')}${btn('ttsMove', '⏭', 'ghost', 'data-d="1" aria-label="' + esc(tt('पुढचा परिच्छेद', 'Next paragraph')) + '"')}${btn('ttsSpeed', ttsRateTxt(TTS.rate), 'ghost ttsspd', 'aria-label="' + esc(tt('वाचनाचा वेग', 'Narration speed')) + '"')}${btn('ttsStop', '⏹', 'ghost', 'aria-label="' + esc(tt('बंद', 'Stop')) + '"')}</div>
   <p class="note small" style="margin:2px 6px 0">${TTS.busy ? esc(tt('आवाज तयार करतोय…', 'Preparing the voice…')) + ` <span id="ttsWait"></span> · ` : ''}${TTS.busy && TTS.waitLong ? btn('ttsSlow', tt('फार वेळ लागतोय: फोनचा आवाज + कारण', 'Taking too long: phone voice + reason'), 'lnk', 'style="min-height:24px;padding:0 4px"') + ' · ' : ''}${esc(tt(`परिच्छेद ${fnum(TTS.i + 1)}/${fnum(TTS.blocks.length)}`, `Paragraph ${TTS.i + 1}/${TTS.blocks.length}`))} · ${btn('ttsEng', who + ' ⇄', 'lnk', 'style="min-height:24px;padding:0 4px" aria-label="' + esc(tt('आवाज बदला', 'Change voice')) + '"')}</p>
   ${TTS.sheet ? ttsSheet() : ''}`;
@@ -6333,7 +6334,7 @@ function ttsSheet(){
 }
 function ttsSetRate(r){
   TTS.rate = Math.min(3.5, Math.max(0.5, Math.round(r * 20) / 20)); lsSet('so.ttsrate', String(TTS.rate));
-  if (TTS.eng === 'ai4b' && TTS.audio){ TTS.audio.playbackRate = TTS.rate; TTS.audio.defaultPlaybackRate = TTS.rate; }
+  if (ttsIsAud() && TTS.audio){ TTS.audio.playbackRate = TTS.rate; TTS.audio.defaultPlaybackRate = TTS.rate; }
   else if (TTS.eng === 'device' && TTS.on && !TTS.paused){ clearTimeout(TTS.rt); TTS.rt = setTimeout(ttsSayDevice, 250); }
   const n = $('#ttsRateNow'); if (n) n.textContent = ttsRateTxt(TTS.rate);
   const g = $('#ttsRange'); if (g && +g.value !== TTS.rate) g.value = TTS.rate;
@@ -6397,8 +6398,8 @@ ACT.ttsGo = b => {
 };
 ACT.ttsPause = () => {
   if (!TTS.on) return;
-  if (TTS.paused){ TTS.paused = false; if (TTS.eng === 'ai4b' && TTS.audio && TTS.audio.src && !TTS.audio.ended){ TTS.audio.play().catch(() => {}); ttsBar(); } else ttsSay(); }
-  else { TTS.paused = true; if (TTS.eng === 'ai4b'){ if (TTS.audio) TTS.audio.pause(); } else speechSynthesis.cancel(); ttsBar(); }
+  if (TTS.paused){ TTS.paused = false; if (ttsIsAud() && TTS.audio && TTS.audio.src && !TTS.audio.ended){ TTS.audio.play().catch(() => {}); ttsBar(); } else ttsSay(); }
+  else { TTS.paused = true; if (ttsIsAud()){ if (TTS.audio) TTS.audio.pause(); } else speechSynthesis.cancel(); ttsBar(); }
 };
 ACT.ttsMove = b => {
   if (!TTS.on) return; TTS.i = Math.min(TTS.blocks.length - 1, Math.max(0, TTS.i + (+b.dataset.d || 0))); TTS.paused = false;
@@ -6573,6 +6574,139 @@ rdHead = function(r){
   if (st && st.paused) return line(btn('ttsPrep', tt(`AI4Bharat आवाज पुढे तयार करा (${fnum(st.pct)}% झालं)`, `Go on making the AI4Bharat voice (${st.pct}% done)`), 'lnk', `data-id="${id}"`));
   return line(`${btn('ttsPrep', tt('AI4Bharat आवाजात तयार करा', 'Make it in the AI4Bharat voice'), 'lnk', `data-id="${id}"`)} ${esc(tt('(पार्श्वभूमीत; ॲप उघडं ठेवा. मग ‘ऐका’ लगेच, न थांबता.)', '(in the background; keep the app open. Then Listen starts at once, without stopping.)'))}`);
 };
+
+/* ---- 48d-netvoice.js ---- */
+/* ================= listening in real time (17 Dec 2026) =================
+   The AI4Bharat voice is made on the phone itself, and an iPhone makes it more slowly than it is spoken, so it can
+   never play live. ‘ऐका’ now uses an online voice that starts in about a second and keeps going without a pause:
+   - Google's voice (the one Google Translate speaks with): Marathi, Hindi, Urdu, English; nothing to set up;
+   - or, if a Microsoft Azure Speech key is added once in the listening settings, Microsoft's neural voices
+     (Aarohi for Marathi, Swara for Hindi, Neerja for English): the most natural; the key stays on this phone only.
+   The next sentences are fetched while one plays, so there is no waiting between them. Offline, or if the online
+   voice fails, it carries on at once in the phone's own voice. Speed works as before (0.5×–3.5×). ---- */
+const NET = {pre: null, preUrl: ''};
+const netAz = () => { const k = (lsGet('so.az.key') || '').trim(), g = (lsGet('so.az.reg') || '').trim(); return k && g ? {k, g} : null; };
+const netWho = () => TTS.net === 'az' ? tt('Microsoft आवाज', 'Microsoft voice') : tt('Google आवाज', 'Google voice');
+const netScript = s => /[\u0600-\u06FF]/.test(s) ? 'Arab' : /[\u0900-\u097F]/.test(s) ? 'Deva' : 'Latn';
+function netLang(s){ const L = TTS.lang, sc = netScript(s); if (sc === 'Arab') return 'ur'; if (sc === 'Latn') return 'en'; return L === 'mr' ? 'mr' : 'hi'; }
+const AZV = {mr: 'mr-IN-AarohiNeural', hi: 'hi-IN-SwaraNeural', en: 'en-IN-NeerjaNeural', ur: 'ur-PK-UzmaNeural'};
+const AZL = {mr: 'mr-IN', hi: 'hi-IN', en: 'en-IN', ur: 'ur-PK'};
+const netEsc = s => s.replace(/[<>&'"]/g, c => ({'<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;'}[c]));
+const gtxUrl = (s, l) => `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${l}&total=1&idx=0&textlen=${s.length}&q=${encodeURIComponent(s)}`;
+/* Google's voice takes up to about 200 characters at a time: cut long sentences at a comma or a space */
+function netPieces(t, max){
+  const out = [];
+  ttsSplit(t).forEach(s => { s = s.replace(/\s+/g, ' ').trim(); while (s.length > max){ let k = Math.max(s.lastIndexOf(',', max), s.lastIndexOf('،', max), s.lastIndexOf(';', max), s.lastIndexOf('—', max)); if (k < max * 0.4) k = s.lastIndexOf(' ', max); if (k < 20) k = max; out.push(s.slice(0, k + 1).trim()); s = s.slice(k + 1).trim(); } if (s) out.push(s); });
+  return out.filter(x => /[\p{L}\p{N}]/u.test(x));
+}
+const _ttsQueueN = ttsQueue;
+ttsQueue = function(){
+  if (TTS.eng !== 'net') return _ttsQueueN();
+  TTS.q = []; TTS.gen++;
+  const max = TTS.net === 'az' ? 400 : 180;
+  TTS.blocks.forEach((el, bi) => { if (bi < TTS.i) return; netPieces(el.textContent, max).forEach(s => TTS.q.push({b: bi, s, wav: null, p: null})); });
+  TTS.si = 0; TTS.started = false; TTS.pumping = null; TTS.waitFn = null;
+};
+const _ttsMakeN = ttsMake;
+ttsMake = function(k){
+  if (TTS.eng !== 'net') return _ttsMakeN(k);
+  const it = TTS.q[k]; if (!it || it.p) return it && it.p;
+  const l = netLang(it.s), g = TTS.gen;
+  if (TTS.net === 'az'){
+    const a = netAz();
+    it.p = fetch(`https://${a.g}.tts.speech.microsoft.com/cognitiveservices/v1`, {method: 'POST', headers: {'Ocp-Apim-Subscription-Key': a.k, 'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3'},
+      body: `<speak version="1.0" xml:lang="${AZL[l]}"><voice name="${AZV[l]}">${netEsc(it.s)}</voice></speak>`})
+      .then(r => { if (!r.ok) throw new Error('Microsoft voice: HTTP ' + r.status + (r.status === 401 ? ' (key or region wrong)' : r.status === 429 ? ' (too many requests / free limit)' : '')); return r.blob(); })
+      .then(b => { if (g !== TTS.gen) return null; it.wav = b; it.dur = it.s.length / 14; return b; });
+  } else {
+    it.wav = gtxUrl(it.s, l); it.dur = it.s.length / 14; it.p = Promise.resolve(it.wav);
+  }
+  it.p.then(() => { it.done = true; if (TTS.waitFn) TTS.waitFn(); }, () => { it.done = true; it.err = true; if (TTS.waitFn) TTS.waitFn(); });
+  return it.p;
+};
+/* only a few sentences ahead: enough to never pause, without spending a free allowance on what may not be heard */
+const _ttsPumpN = ttsPump;
+ttsPump = async function(){
+  if (TTS.eng !== 'net') return _ttsPumpN();
+  for (let k = TTS.si; k < Math.min(TTS.q.length, TTS.si + 3); k++) ttsMake(k);
+  const nx = TTS.q[TTS.si + 1];
+  if (nx && TTS.net !== 'az' && typeof nx.wav === 'string' && NET.preUrl !== nx.wav){   /* warm the next Google sentence */
+    try { NET.pre = NET.pre || new Audio(); NET.pre.preload = 'auto'; NET.pre.muted = true; NET.pre.src = NET.preUrl = nx.wav; NET.pre.load(); } catch (e) {}
+  }
+};
+/* a failure: Microsoft → Google → the phone's own voice, from the same paragraph, at once */
+function netFail(e){
+  console.warn('online voice failed', e);
+  lsSet('so.tts.err', ['online voice ' + (TTS.net || ''), 'lang: ' + TTS.lang, 'error: ' + String(e && e.message || e).slice(0, 300), 'online: ' + navigator.onLine, 'at: ' + new Date().toISOString(), 'browser: ' + navigator.userAgent].join('\n'));
+  if (!TTS.on) return;
+  const i = TTS.i;
+  if (TTS.audio){ TTS.audio.pause(); }
+  if (TTS.net === 'az'){ toast(tt('Microsoft आवाज चालला नाही; Google आवाजात वाचतो.', 'The Microsoft voice failed; using Google’s voice.'), {label: tt('कारण', 'Why'), fn: () => toast(String(e && e.message || e).slice(0, 160))}); TTS.net = 'gtx'; }
+  else { toast(tt('ऑनलाइन आवाज मिळाला नाही; फोनच्या आवाजात वाचतो.', 'The online voice did not come; using the phone’s voice.')); TTS.eng = 'device'; }
+  TTS.gen++; TTS.i = i; TTS.busy = false; ttsSay();
+}
+ttsFail = (function(f0){ return function(e){ return TTS.eng === 'net' ? netFail(e) : f0(e); }; })(ttsFail);
+{
+  const a0 = ttsAudio;
+  ttsAudio = function(){ const a = a0(); if (!a.__net){ a.__net = 1; a.addEventListener('error', () => { if (TTS.on && TTS.eng === 'net' && a.getAttribute('src')) netFail(new Error('audio did not load (code ' + (a.error ? a.error.code : '?') + ')')); }); } return a; };
+}
+/* Google's voice is asked for without telling it which page asks (some of its servers refuse other sites) */
+function netNoRef(){ if (!document.querySelector('meta[name=referrer]')){ const m = document.createElement('meta'); m.name = 'referrer'; m.content = 'no-referrer'; document.head.appendChild(m); } }
+function netStart(r, L){
+  const top = TTS.blocks.findIndex(el => el.getBoundingClientRect().bottom > 80);
+  const want = lsGet('so.tts.eng'), online = navigator.onLine !== false;
+  const eng = want === 'device' || !online ? 'device' : 'net';
+  Object.assign(TTS, {on: true, paused: false, i: Math.max(0, top), lang: L, id: r ? r.id : '', eng, net: netAz() && want !== 'gtx' ? 'az' : 'gtx', prep: null});
+  if (eng === 'net') netNoRef();
+  ttsMedia(); ttsSay();
+}
+/* ‘ऐका’: starts at once in the online voice (the phone's own voice when offline or if chosen) */
+ACT.ttsGo = b => {
+  ttsUnlock();
+  const r = rdItem(b.dataset.id); TTS.blocks = ttsBlocks();
+  if (!TTS.blocks.length) return toast(tt('आधी लेख उघडू द्या.', 'Let the post load first.'));
+  if (TTS.on) ttsStop();
+  netStart(r, ttsLangOf(r));
+};
+/* ⇄ : Microsoft (if a key is set) → Google → phone voice → … ; the choice is remembered */
+ACT.ttsEng = () => {
+  if (!TTS.on) return;
+  const cur = TTS.eng === 'net' ? TTS.net : 'device', order = netAz() ? ['az', 'gtx', 'device'] : ['gtx', 'device'];
+  const to = order[(order.indexOf(cur) + 1) % order.length], i = TTS.i;
+  lsSet('so.tts.eng', to);
+  if (TTS.audio) TTS.audio.pause(); try { speechSynthesis.cancel(); } catch (e) {}
+  TTS.gen++; Object.assign(TTS, {eng: to === 'device' ? 'device' : 'net', net: to === 'device' ? TTS.net : to, i, paused: false, busy: false});
+  if (TTS.eng === 'net') netNoRef();
+  toast(to === 'device' ? tt('फोनचा आवाज', 'Phone voice') : netWho());
+  ttsSay();
+};
+/* the speed sheet gets the voice choice and the optional Microsoft key */
+ttsSheet = (function(f0){ return function(){
+  const a = netAz();
+  return f0() + `<details class="ttsvoice" ${TTS.vopen ? 'open' : ''}><summary>${esc(tt('आवाज: Google · Microsoft · फोन', 'Voice: Google · Microsoft · phone'))}</summary>
+    <p class="note small">${esc(tt('Google आवाज काहीही न करता चालतो. आणखी नैसर्गिक आवाज हवा असेल तर Microsoft Azure ची मोफत Speech key (महिन्याला ५ लाख अक्षरं मोफत) इथे एकदा टाका; ती फक्त या फोनवर राहते.', 'Google’s voice works with nothing to set up. For a more natural voice, paste a free Microsoft Azure Speech key once (500,000 characters a month free); it stays on this phone only.'))}</p>
+    ${inp('azKey', tt('Azure Speech key', 'Azure Speech key'), val('azKey', a ? a.k : ''), 'type="password" autocomplete="off"')}${inp('azReg', tt('प्रदेश (उदा. centralindia)', 'Region (e.g. centralindia)'), val('azReg', a ? a.g : 'centralindia'), 'autocomplete="off"')}
+    <div class="row">${btn('azSave', tt('जतन करा', 'Save'), 'ink')}${a ? btn('azDrop', tt('key काढा', 'Remove key'), 'ghost') : ''}</div></details>`;
+}; })(ttsSheet);
+/* the bar redraws itself as sentences go by: never while something in it is being typed into */
+document.addEventListener('input', e => { const t = e.target; if (t && (t.id === 'azKey' || t.id === 'azReg')) D[t.id] = t.value; });
+document.addEventListener('toggle', e => { if (e.target && e.target.classList && e.target.classList.contains('ttsvoice')) TTS.vopen = e.target.open; }, true);
+ttsBar = (function(f0){ return function(){ const b = $('#ttsbar'), ae = document.activeElement; if (b && TTS.on && TTS.sheet && ae && b.contains(ae) && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return; return f0(); }; })(ttsBar);
+/* the AI4Bharat line under the article tools is no longer shown */
+rdHead = _rdHead0;
+ACT.azSave = async () => {
+  const k = String(val('azKey', '')).trim(), g = String(val('azReg', '')).trim().toLowerCase().replace(/\s+/g, '');
+  if (!k || !g) return toast(tt('key आणि प्रदेश दोन्ही हवेत.', 'Both the key and the region are needed.'));
+  try {
+    const r = await fetch(`https://${g}.tts.speech.microsoft.com/cognitiveservices/v1`, {method: 'POST', headers: {'Ocp-Apim-Subscription-Key': k, 'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3'}, body: '<speak version="1.0" xml:lang="mr-IN"><voice name="mr-IN-AarohiNeural">नमस्कार</voice></speak>'});
+    if (!r.ok) return toast(tt(`Microsoft ने key नाकारली (HTTP ${r.status}). key आणि प्रदेश तपासा.`, `Microsoft refused the key (HTTP ${r.status}). Check the key and the region.`));
+  } catch (e) { return toast(tt('Microsoft पर्यंत पोहोचता आलं नाही; नेट तपासा.', 'Could not reach Microsoft; check the connection.')); }
+  lsSet('so.az.key', k); lsSet('so.az.reg', g); lsSet('so.tts.eng', 'az');
+  toast(tt('Microsoft आवाज तयार ✓ पुढचं ‘ऐका’ त्या आवाजात.', 'Microsoft voice ready ✓ Listen will use it.'));
+  if (TTS.on){ const i = TTS.i; if (TTS.audio) TTS.audio.pause(); try { speechSynthesis.cancel(); } catch (e) {} TTS.gen++; Object.assign(TTS, {eng: 'net', net: 'az', i, paused: false}); ttsSay(); }
+  ttsBar();
+};
+ACT.azDrop = () => { lsSet('so.az.key', ''); lsSet('so.az.reg', ''); if (lsGet('so.tts.eng') === 'az') lsSet('so.tts.eng', 'gtx'); if (TTS.net === 'az') TTS.net = 'gtx'; toast(tt('key काढली.', 'Key removed.')); ttsBar(); };
 
 /* ---- 49-gdoc.js ---- */
 /* ================= a copy in your own Google Doc =================
