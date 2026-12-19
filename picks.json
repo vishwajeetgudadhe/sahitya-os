@@ -217,35 +217,54 @@
    "1635037772": "Ansel Adams",
    "1634847782": "Maurice Sendak",
    "1634662591": "Robert Graves",
-   "1634565527": "Pina Bausch"
+   "1634565527": "Pina Bausch",
+   "1634364171": "Michelangelo Antonioni",
+   "1634250448": "Susan Sontag",
+   "1633982041": "Ezra Pound",
+   "1633795219": "Apsley Cherry-Garrard",
+   "1633710897": "Paul Gauguin",
+   "1633554798": "Frida Kahlo",
+   "1633538796": "Josef Albers",
+   "1633278005": "Isaac Asimov",
+   "1633195575": "Anna Kavan",
+   "1632965471": "Paul Auster",
+   "1632964720": "Duane Michals",
+   "1632963907": "Oscar Wilde"
   },
   "back": "going",
-  "cursor": "1634565527",
+  "cursor": "1632963907",
   "today": {
-   "id": "1765148719",
-   "name": "Martin Parr",
-   "url": "https://www.nitch.com/notes/1765148719",
+   "id": "1737158673",
+   "name": "David Lynch",
+   "url": "https://www.nitch.com/notes/1737158673",
    "imgs": [
-    "https://www.nitch.com/content/notes/1765148719-0.jpg",
-    "https://www.nitch.com/content/notes/1765148719-1.jpg",
-    "https://www.nitch.com/content/notes/1765148719-2.jpg",
-    "https://www.nitch.com/content/notes/1765148719-3.jpg",
-    "https://www.nitch.com/content/notes/1765148719-4.jpg",
-    "https://www.nitch.com/content/notes/1765148719-5.jpg",
-    "https://www.nitch.com/content/notes/1765148719-6.jpg",
-    "https://www.nitch.com/content/notes/1765148719-7.jpg",
-    "https://www.nitch.com/content/notes/1765148719-8.jpg",
-    "https://www.nitch.com/content/notes/1765148719-9.jpg"
+    "https://www.nitch.com/content/notes/1737158673-0.jpg",
+    "https://www.nitch.com/content/notes/1737158673-1.jpg",
+    "https://www.nitch.com/content/notes/1737158673-2.jpg",
+    "https://www.nitch.com/content/notes/1737158673-3.jpg",
+    "https://www.nitch.com/content/notes/1737158673-4.jpg",
+    "https://www.nitch.com/content/notes/1737158673-5.jpg",
+    "https://www.nitch.com/content/notes/1737158673-6.jpg",
+    "https://www.nitch.com/content/notes/1737158673-7.jpg",
+    "https://www.nitch.com/content/notes/1737158673-8.jpg",
+    "https://www.nitch.com/content/notes/1737158673-9.jpg"
    ]
   }
  },
  "poetry": {
-  "date": "2026-12-18",
-  "url": "https://www.poetryfoundation.org/poetrymagazine/poems/157521/from-substitute-heart",
-  "title": "From “Substitute Heart”",
-  "poet": "Tsering Wangmo Dhompa",
-  "html": "<p>A single human life migrates through many lifetimes,<br>\naccording to the books she read to me.<br>\n<br>\nThe word migrant is cousin to nomad which is what her ancestors were.<br>\n<br>\nWhen she turned refugee, she was told not to confuse herself with migrant.<br>\n<br>\nThere is no uniform legal definition of migrant. Blurring the terms generates confusion, aid workers explained.<br>\n<br>\nWe are often asked who we are and where we come from. We tell the story we’ve memorized by heart, we know when to insert facts and what emotions are better left in our bodies.<br>\n<br>\nPractice compassion, the teacher says when we ask him to make decisions for us.<br>\n<br>\nGood thoughts generate good thoughts without asking for an exchange.<br>\n<br>\nJust the thought of wanting to help others is worth thinking on, he says.</p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/collections/144265/poems-on-immigration\">Read more poems from our Poems on Immigration collection in honor of International Migrants Day.</a></p></em></p>",
+  "date": "2026-12-19",
+  "url": "https://www.poetryfoundation.org/poetrymagazine/poems/1836985/letter-to-my-cousin-long-removed",
+  "title": "Letter to My Cousin, Long Removed",
+  "poet": "Kevin Young",
+  "html": "<p>Lately all my dreams are literal—<br>The place is a mess so I dream<br>Of a housekeeper in a house&nbsp;<br>I don’t own. I gotta go so<br>I dream of latrines, tiled white<br>&amp; welcoming, in restaurants<br>Now closed. I’m hungry so I dream<br>I’m dying. I only dream of you<br>When I’m awake. Lately<br>That is late &amp; early too—<br>Worry &amp; sorry<br>Tap my shoulder while the world<br>Though burning remains<br>Dark. Folks play music &amp; light<br>Fireworks late in the park—<br>The drums we carried here&nbsp;<br>Across an ocean in our pulse<br>&amp; palms beat back<br>The ghosts. I want to tell you<br>How much has changed—<br><i>Goat</i> now means<br>Greatest of All, &amp; <i>Dead</i><br>Is now a compliment—<br>Though I’m sure somehow<br>You know. It’s been long enough<br>Lately I cannot recall<br>Your voice. Instead I catch it<br>In every aunt &amp; street,<br>Each of us a chorus<br>Of one: <i>Keep going</i><br>We sing, <i>Tell me</i><br>We moan, <i>Come</i><br><i>On home</i>.</p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/audio/161036/kevin-young-and-cindy-juyoung-ok-on-all-the-things-poetry-does\">Listen to Kevin Young talk about all that poetry can do in this episode of the <i>Poetry Magazine Podcast</i>.</a></p></em></p>",
   "list": [
+   {
+    "date": "2026-12-19",
+    "url": "https://www.poetryfoundation.org/poetrymagazine/poems/1836985/letter-to-my-cousin-long-removed",
+    "title": "Letter to My Cousin, Long Removed",
+    "poet": "Kevin Young",
+    "html": "<p>Lately all my dreams are literal—<br>The place is a mess so I dream<br>Of a housekeeper in a house&nbsp;<br>I don’t own. I gotta go so<br>I dream of latrines, tiled white<br>&amp; welcoming, in restaurants<br>Now closed. I’m hungry so I dream<br>I’m dying. I only dream of you<br>When I’m awake. Lately<br>That is late &amp; early too—<br>Worry &amp; sorry<br>Tap my shoulder while the world<br>Though burning remains<br>Dark. Folks play music &amp; light<br>Fireworks late in the park—<br>The drums we carried here&nbsp;<br>Across an ocean in our pulse<br>&amp; palms beat back<br>The ghosts. I want to tell you<br>How much has changed—<br><i>Goat</i> now means<br>Greatest of All, &amp; <i>Dead</i><br>Is now a compliment—<br>Though I’m sure somehow<br>You know. It’s been long enough<br>Lately I cannot recall<br>Your voice. Instead I catch it<br>In every aunt &amp; street,<br>Each of us a chorus<br>Of one: <i>Keep going</i><br>We sing, <i>Tell me</i><br>We moan, <i>Come</i><br><i>On home</i>.</p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/audio/161036/kevin-young-and-cindy-juyoung-ok-on-all-the-things-poetry-does\">Listen to Kevin Young talk about all that poetry can do in this episode of the <i>Poetry Magazine Podcast</i>.</a></p></em></p>"
+   },
    {
     "date": "2026-12-18",
     "url": "https://www.poetryfoundation.org/poetrymagazine/poems/157521/from-substitute-heart",
@@ -336,13 +355,6 @@
     "title": "Aubade 1",
     "poet": "Danielle Pafunda",
     "html": "<p>A bod sought the wood in summer<br>just as it sought the wood in spring.<br>It sought the wood in wintertime,<br>in autumn, death, and ascending<br>breath. Hail the bod and hype the bod.&nbsp;<br>The bod a fan unfolding, bod&nbsp;<br>a fold in feeling. A red pulse&nbsp;<br>in a black pool and whoosh there goes<br>the origin story. The bod&nbsp;<br>a world that began with a bloom<br>a boom and it ended there, too,&nbsp;<br>a petal and a cloud.</p>"
-   },
-   {
-    "date": "2026-12-05",
-    "url": "https://www.poetryfoundation.org/poems/43199/color-56d221e6ec8fc",
-    "title": "Color",
-    "poet": "Christina Rossetti",
-    "html": "<p>What is pink? a rose is pink&nbsp;<br>By a fountain's brink.&nbsp;<br>What is red? a poppy's red&nbsp;<br>In its barley bed.&nbsp;<br>What is blue? the sky is blue&nbsp;<br>Where the clouds float thro'.&nbsp;<br>What is white? a swan is white&nbsp;<br>Sailing in the light.&nbsp;<br>What is yellow? pears are yellow,&nbsp;<br>Rich and ripe and mellow.&nbsp;<br>What is green? the grass is green,&nbsp;<br>With small flowers between.&nbsp;<br>What is violet? clouds are violet&nbsp;<br>In the summer twilight.&nbsp;<br>What is orange? Why, an orange,&nbsp;<br>Just an orange!</p>\n<h3>Editor's Note</h3>\n<p><em><p>Christina Rossetti was born on this day in 1830. <a href=\"https://www.poetryfoundation.org/articles/147403/painted-ladies\">For more Rossetti, read this article by Rachel Vorona Cote.</a></p></em></p>"
    }
   ]
  },
