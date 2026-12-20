@@ -1,6 +1,6 @@
 {
  "nitch": {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "notes": {
    "1787762075": "Dolly Parton",
    "1786630496": "Glen Hansard",
@@ -301,25 +301,37 @@
    "1607971432": "Buckminster Fuller",
    "1607706633": "Nan Goldin",
    "1607041768": "Jean-Luc Godard",
-   "1607041137": "Rei Kawakubo"
+   "1607041137": "Rei Kawakubo",
+   "1607040753": "Arthur Miller",
+   "1605764895": "Alejandro Jodorowsky",
+   "1605715255": "Orson Welles",
+   "1603939041": "Andrei Tarkovsky",
+   "1602612436": "Alan Moore",
+   "1602270241": "John Cassavetes",
+   "1601662306": "Joni Mitchell",
+   "1601515498": "Marco Pierre White",
+   "1601248973": "Kurt Cobain",
+   "1601064982": "William S. Burroughs",
+   "1600488565": "Ruth Bader Ginsburg",
+   "1600456420": "Thelonious Monk"
   },
   "back": "going",
-  "cursor": "1607041137",
+  "cursor": "1600456420",
   "today": {
-   "id": "1688350880",
-   "name": "Jean Dubuffet",
-   "url": "https://www.nitch.com/notes/1688350880",
+   "id": "1613853237",
+   "name": "Patti Smith",
+   "url": "https://www.nitch.com/notes/1613853237",
    "imgs": [
-    "https://www.nitch.com/content/notes/1688350880-0.jpg",
-    "https://www.nitch.com/content/notes/1688350880-1.jpg",
-    "https://www.nitch.com/content/notes/1688350880-2.jpg",
-    "https://www.nitch.com/content/notes/1688350880-3.jpg",
-    "https://www.nitch.com/content/notes/1688350880-4.jpg",
-    "https://www.nitch.com/content/notes/1688350880-5.jpg",
-    "https://www.nitch.com/content/notes/1688350880-6.jpg",
-    "https://www.nitch.com/content/notes/1688350880-7.jpg",
-    "https://www.nitch.com/content/notes/1688350880-8.jpg",
-    "https://www.nitch.com/content/notes/1688350880-9.jpg"
+    "https://www.nitch.com/content/notes/1613853237-0.jpg",
+    "https://www.nitch.com/content/notes/1613853237-1.jpg",
+    "https://www.nitch.com/content/notes/1613853237-2.jpg",
+    "https://www.nitch.com/content/notes/1613853237-3.jpg",
+    "https://www.nitch.com/content/notes/1613853237-4.jpg",
+    "https://www.nitch.com/content/notes/1613853237-5.jpg",
+    "https://www.nitch.com/content/notes/1613853237-6.jpg",
+    "https://www.nitch.com/content/notes/1613853237-7.jpg",
+    "https://www.nitch.com/content/notes/1613853237-8.jpg",
+    "https://www.nitch.com/content/notes/1613853237-9.jpg"
    ]
   }
  },
@@ -438,5 +450,5 @@
    "https://metrograph.com/the-day-she-arrives-he-returns/"
   ]
  },
- "made": "2026-12-20"
+ "made": "2026-12-21"
 }
