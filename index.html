@@ -516,6 +516,10 @@ html.ws-open .wrap{padding-bottom:calc(62vh + 40px)}
 #toast{bottom:calc(18px + env(safe-area-inset-bottom))}
 @media (max-width:640px){.vcard{flex-direction:column}.vthumb{width:100%;aspect-ratio:16/9;min-height:0}.vt{-webkit-line-clamp:unset;display:block;font-size:15.5px}}
 .gvline{margin:6px 0 0}.gvset{margin:10px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card,#fff)}.gvset h3{margin:0 0 6px}.gvset ol{margin:0 0 10px;padding-left:20px}.gvset li{margin:0 0 6px}
+.pday{margin:0 0 10px;border:1px solid var(--line);border-radius:12px;padding:8px 12px}.pday>summary{display:flex;justify-content:space-between;gap:8px;cursor:pointer;align-items:baseline}.pday .tcards{margin-top:8px}.tdone{opacity:.55}
+.trks{display:grid;gap:12px;margin:4px 0 18px}.trk{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}.trkh{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;font-size:14.5px}.trkh span{color:var(--muted);font-size:13px}
+.trkbar{height:10px;border-radius:6px;background:rgba(0,0,0,.07);overflow:hidden}.trkbar i{display:block;height:100%;border-radius:6px;background:#6b6b6b}.trk small{font-size:12px;color:var(--muted);min-width:34px;text-align:right}
+.trk.lg-hi .trkbar i{background:#5b2a6e}.trk.lg-mr .trkbar i{background:#8a3b12}.trk.lg-en .trkbar i{background:#1f4e79}.trk.lg-all .trkh b{font-size:16px}
 </style>
 <header class="cover">
  <div class="cin">
@@ -2094,38 +2098,48 @@ function radarItem(r, q){
 }
 /* five older posts a day, from different sources, fixed for the day (re-drawn on request) */
 function seeded(seed){ let x = 2166136261; for (const ch of String(seed)) x = Math.imul(x ^ ch.charCodeAt(0), 16777619) >>> 0; return () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
+/* the daily five (20 Dec 2026): Hindi-Urdu, Marathi and English count the same, and so does every source inside a
+   language; three are from the last six months (newest first), two from the older shelves (some are ten years old).
+   Only posts not yet read, kept or let go. The languages take turns for the extra slots, so over days each gets the same. */
+const DONE = r => !!(r.readAt || ['kept', 'dismissed'].includes(r.status));
 function todayPick(map, day, roll){
-  const rnd = seeded(day + ':' + roll), all0 = [...map.values()].filter(r => !isVidR(r) && rdAuto(r));
-  const pool = all0.filter(r => (r.status || 'new') === 'archive').sort((a, b) => a.id < b.id ? -1 : 1);
-  const later = all0.filter(r => r.status === 'later').sort((a, b) => (a.decidedAt || '').localeCompare(b.decidedAt || '') || (a.id < b.id ? -1 : 1));
-  const out = [];
-  if (later.length) out.push(later[Math.floor(rnd() * Math.min(later.length, 7))].id);
-  const by = {}; for (const r of pool) (by[r.source || ''] = by[r.source || ''] || []).push(r);
-  let keys = Object.keys(by).sort();
-  for (let guard = 0; out.length < 5 && guard < 60; guard++){
-    if (!keys.length) keys = Object.keys(by).sort();
-    if (!keys.length) break;
-    const w = keys.map(k => Math.sqrt(by[k].length)), tot = w.reduce((a, b) => a + b, 0);
-    let x = rnd() * tot, i = 0; while (i < keys.length - 1 && (x -= w[i]) > 0) i++;
-    const g = by[keys[i]], r = g[Math.floor(rnd() * g.length)];
-    if (!out.includes(r.id)) out.push(r.id);
-    keys.splice(i, 1);
+  const rnd = seeded(day + ':' + roll + ':v2'), cut = ymd(Date.now() - 183 * 864e5);
+  const all0 = [...map.values()].filter(r => !isVidR(r) && rdAuto(r) && !DONE(r) && r.status !== 'later');
+  const isNew = r => String(r.date || '').slice(0, 10) >= cut;
+  const B = {}; for (const r of all0){ const k = lgOfR(r) + (isNew(r) ? ':n' : ':o'); ((B[k] = B[k] || {})[r.source || ''] = B[k][r.source || ''] || []).push(r); }
+  const dn = Math.round(Date.parse(day + 'T00:00:00Z') / 864e5) + roll * 7, LG = ['hi', 'mr', 'en'];
+  const order = [0, 1, 2, 3, 4].map(k => LG[(dn + k) % 3]);            /* 5 slots: 2-2-1, the extra turn moves each day */
+  const kinds = ['n', 'n', 'n', 'o', 'o'], out = [], used = new Set();
+  const take = (lg, kd) => {
+    const g = B[lg + ':' + kd]; if (!g) return null;
+    const srcs = Object.keys(g).filter(k => g[k].some(r => !used.has(r.id))).sort(); if (!srcs.length) return null;
+    const usedSrc = new Set(out.map(id => (map.get(id) || {}).source));
+    const fresh = srcs.filter(k => !usedSrc.has(k)), from = fresh.length ? fresh : srcs;
+    const list = g[from[Math.floor(rnd() * from.length)]].filter(r => !used.has(r.id));
+    let r;
+    if (kd === 'n'){ list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))); r = list[Math.floor(rnd() * Math.min(3, list.length))]; }   /* recent: one of the newest */
+    else r = list[Math.floor(rnd() * list.length)];
+    return r;
+  };
+  for (let k = 0; k < 5; k++){
+    let r = take(order[k], kinds[k]);
+    for (const lg of [order[k], ...LG]) { if (r) break; r = take(lg, kinds[k]) || take(lg, kinds[k] === 'n' ? 'o' : 'n'); }
+    if (r){ used.add(r.id); out.push(r.id); }
   }
-  /* at least one in English, every day */
-  const isEn = r => r && String(r.lang || '').startsWith('en');
-  if (!out.some(id => isEn(map.get(id)))){
-    const en = all0.filter(r => isEn(r) && !r.readAt && ['new', 'archive'].includes(r.status || 'new')).sort((a, b) => a.id < b.id ? -1 : 1);
-    if (en.length){ const pick = en[Math.floor(rnd() * en.length)].id; if (out.length >= 5) out[out.length - 1] = pick; else out.push(pick); }
-  }
-  return out;
+  /* recent first, then the older ones */
+  return out.sort((a, b) => (isNew(map.get(b)) - isNew(map.get(a))));
 }
 const TODAY_K = 'so.today';
+const TODAY_H = 'so.todayHist';
+const todayHist = () => { try { return JSON.parse(lsGet(TODAY_H) || '{}'); } catch (e) { return {}; } };
 function todayIds(){
   const map = radarMap(), day = ymd(Date.now());
   let st = S.today; if (!st || st.day !== day){ try { st = JSON.parse(lsGet(TODAY_K) || 'null'); } catch (e) { st = null; } }
-  if (st && st.day === day && Array.isArray(st.ids) && st.ids.length && st.ids.every(id => map.has(id))) return (S.today = st).ids;
-  const roll = st && st.day === day ? (st.roll || 0) : 0, ids = todayPick(map, day, roll);
-  S.today = {day, ids, roll}; if (ids.length) lsSet(TODAY_K, JSON.stringify(S.today));
+  /* the day's five stay all day, whatever happens to the inbox; they change only at midnight (or with ↻) */
+  if (st && st.day === day && st.v === 2 && Array.isArray(st.ids) && st.ids.length) return (S.today = st).ids;
+  const roll = st && st.day === day && st.v === 2 ? (st.roll || 0) : 0, ids = todayPick(map, day, roll);
+  S.today = {day, ids, roll, v: 2};
+  if (ids.length){ lsSet(TODAY_K, JSON.stringify(S.today)); const h = todayHist(); h[day] = ids; Object.keys(h).sort().slice(0, -30).forEach(k => delete h[k]); lsSet(TODAY_H, JSON.stringify(h)); }
   return ids;
 }
 function todayHTML(){
@@ -2264,6 +2278,27 @@ const readHead = () => `<h1>${esc(tt('वाचनयादी', 'Reading list')
 ROUTES.reading = () => [['sub', subnav('discover', 'reading')], ['rh', readHead()], ['rlib', readShelves()], ['rd', readingHTML()]];
 
 /* ===== Discover, laid out as sections: आजचं · हिंदी-उर्दू · मराठी · English · स्रोत (tabs that stay at the top) ===== */
+/* the days before: yesterday's five open, the week before folded; what is still unread is shown first */
+function pastDaysHTML(map){
+  const h = todayHist(), today = ymd(Date.now()), LB = {hi: 'हिं', mr: 'म', en: 'EN'};
+  const days = Object.keys(h).filter(d => d < today).sort().reverse().slice(0, 7); if (!days.length) return '';
+  const dayName = d => { const n = Math.round((Date.parse(today) - Date.parse(d)) / 864e5); return n === 1 ? tt('कालचे पाच', 'Yesterday’s five') : tt(`${fnum(n)} दिवसांपूर्वीचे`, `${n} days ago`); };
+  const block = (d, open) => { const ids = (h[d] || []).filter(id => map.has(id)); if (!ids.length) return '';
+    const left = ids.filter(id => !DONE(map.get(id))), done = ids.length - left.length;
+    const cards = [...left, ...ids.filter(id => DONE(map.get(id)))].map(id => { const r = map.get(id), l = lgOfR(r); return `<div class="tcard lg-${l}${DONE(r) ? ' tdone' : ''}"><span class="lgb">${LB[l]}</span>${radarItem(r)}</div>`; }).join('');
+    return `<details class="pday"${open ? ' open' : ''}><summary><b>${esc(dayName(d))}</b><span class="note small">${esc(tt(`${fnum(done)}/${fnum(ids.length)} वाचले`, `${done}/${ids.length} read`))}${left.length ? ` · ${esc(tt(`${fnum(left.length)} राहिले`, `${left.length} left`))}` : ' ✓'}</span></summary><div class="tcards">${cards}</div></details>`; };
+  return `<h3 class="dsec">${esc(tt('मागचे दिवस', 'Earlier days'))}</h3>${days.map((d, k) => block(d, k === 0)).join('')}`;
+}
+/* how far through everything fetched: all posts (not videos), read / kept / let go = covered */
+function trackerHTML(map){
+  const T = {hi: [0, 0], mr: [0, 0], en: [0, 0]};
+  for (const r of map.values()){ if (isVidR(r)) continue; const t = T[lgOfR(r)]; t[0]++; if (DONE(r)) t[1]++; }
+  const all = Object.values(T).reduce((a, t) => [a[0] + t[0], a[1] + t[1]], [0, 0]);
+  const row = (k, name, t) => { const p = t[0] ? t[1] / t[0] * 100 : 0; return `<div class="trk lg-${k}"><div class="trkh"><b>${esc(name)}</b><span>${esc(tt(`${fnum(t[1])} / ${fnum(t[0])} · ${fnum(t[0] - t[1])} राहिले`, `${t[1]} / ${t[0]} · ${t[0] - t[1]} left`))}</span></div><div class="trkbar"><i style="width:${Math.max(p, t[1] ? 0.6 : 0).toFixed(2)}%"></i></div><small>${esc(p < 1 && t[1] ? p.toFixed(1) : String(Math.round(p)))}%</small></div>`; };
+  return `<h3 class="dsec">${esc(tt('वाचनाचा हिशोब', 'Reading tracker'))}</h3><section class="trks">
+    ${row('all', tt('सगळे मिळून', 'Everything'), all)}${row('hi', tt('हिंदी-उर्दू', 'Hindi-Urdu'), T.hi)}${row('mr', tt('मराठी', 'Marathi'), T.mr)}${row('en', 'English', T.en)}
+    <p class="note small">${esc(tt('आणलेले सगळे लेख (व्हिडिओ सोडून). वाचलेले, वहीत ठेवलेले किंवा सोडून दिलेले = पूर्ण.', 'Every post fetched (videos aside). Read, kept or let go = covered.'))}</p></section>`;
+}
 const lgOfR = r => { const l = String(r.lang || '').split('-')[0]; return l === 'en' ? 'en' : l === 'mr' ? 'mr' : 'hi'; };
 const DTABS = [['today', 'आजचं', 'Today'], ['hi', 'हिंदी-उर्दू', 'Hindi-Urdu'], ['mr', 'मराठी', 'Marathi'], ['en', 'English', 'English'], ['src', 'स्रोत', 'Sources']];
 function todayPage(){
@@ -2275,15 +2310,16 @@ function todayPage(){
   const cards = ids.map(id => { const r = map.get(id), l = lgOfR(r); return `<div class="tcard lg-${l}"><span class="lgb">${LB[l]}</span>${radarItem(r)}</div>`; }).join('');
   const tile = (href, t, sub, n, cls, a) => `<a class="dtile ${cls || ''}" href="${href}"${a || ''}><b>${esc(t)}</b><span>${esc(sub)}</span>${n !== '' ? `<i>${esc(n)}</i>` : ''}</a>`;
   return `<section class="tpage">
-    ${ids.length ? `<div class="thead"><div><h2>${esc(tt('आजचं वाचन', 'Today’s reading'))}</h2><p class="note small">${esc(tt('पाच लेख, वेगवेगळ्या स्रोतांतून, त्यात एक इंग्रजी', 'Five posts from different sources, one of them in English'))}</p></div><div class="tprog" aria-label="${esc(tt(`${done} पैकी ${ids.length}`, `${done} of ${ids.length}`))}"><b>${fnum(done)}</b>/${fnum(ids.length)}<span><i style="width:${Math.round(done / ids.length * 100)}%"></i></span></div></div>
+    ${ids.length ? `<div class="thead"><div><h2>${esc(tt('आजचं वाचन', 'Today’s reading'))}</h2><p class="note small">${esc(tt('पाच लेख: तीन गेल्या सहा महिन्यांतले, दोन जुने; तिन्ही भाषा आणि सगळे स्रोत समान', 'Five posts: three from the last six months, two older; all languages and sources equal'))}</p></div><div class="tprog" aria-label="${esc(tt(`${done} पैकी ${ids.length}`, `${done} of ${ids.length}`))}"><b>${fnum(done)}</b>/${fnum(ids.length)}<span><i style="width:${Math.round(done / ids.length * 100)}%"></i></span></div></div>
     <div class="tcards">${cards}</div><div class="row" style="margin:10px 0 0">${btn('todayRoll', tt('↻ दुसरे पाच', '↻ Five others'), 'ghost')}</div>` : `<p class="empty">${esc(tt('आजचं वाचन तयार होतंय…', 'Today’s reading is being made…'))}</p>`}
+    ${pastDaysHTML(map)}
     <h3 class="dsec">${esc(tt('पुढे कुठे?', 'Where next?'))}</h3>
     <div class="dtiles">
       ${tile('#discover', tt('हिंदी-उर्दू', 'Hindi-Urdu'), tt('नवे लेख', 'new posts'), fnum(nn.hi), 'lg-hi', ' data-a="dTab" data-k="hi"')}
       ${tile('#discover', tt('मराठी', 'Marathi'), tt('नवे लेख', 'new posts'), fnum(nn.mr), 'lg-mr', ' data-a="dTab" data-k="mr"')}
       ${tile('#discover', 'English', tt('नवे लेख', 'new posts'), fnum(nn.en), 'lg-en', ' data-a="dTab" data-k="en"')}
       ${tile('#daily', tt('रोजचे दुवे', 'Daily links'), tt('विश्वकोश · Nitch · कविता', 'Vishwakosh · Nitch · poem'), '', 'dl')}
-    </div></section>`;
+    </div>${trackerHTML(map)}</section>`;
 }
 ROUTES.discover = () => {
   const tab = DTABS.some(t => t[0] === val('dTab', '')) ? val('dTab', '') : 'today', q = String(val('rxQ', '')).trim();
@@ -2298,6 +2334,13 @@ ROUTES.discover = () => {
     ['dh', `<header class="dhead"><h1>${esc(tt('शोध', 'Discover'))}</h1><p class="note small">${esc(tt(`नवे: हिंदी-उर्दू ${fnum(nn.hi)} · मराठी ${fnum(nn.mr)} · English ${fnum(nn.en)}`, `New: Hindi-Urdu ${nn.hi} · Marathi ${nn.mr} · English ${nn.en}`))}</p></header>`],
     ['dtabs', tabs], ['rxq', tab === 'src' && !q ? '' : rxSearchBox()], ['dcols', body]];
 };
+
+/* at 12 AM sharp, if the app is open: yesterday's five move down, a new five come up */
+(function atMidnight(){
+  const n = new Date(), next = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 0, 0, 1);
+  setTimeout(() => { S.today = null; try { if (route().name === 'discover') paint(); } catch (e) {} atMidnight(); }, Math.min(next - n, 2147483000));
+})();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.today && S.today.day !== ymd(Date.now())){ S.today = null; try { if (route().name === 'discover') paint(); } catch (e) {} } });
 
 /* ---- 34-tube.js ---- */
 /* ================= YouTube University ================= */
