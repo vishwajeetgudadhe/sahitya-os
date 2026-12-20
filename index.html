@@ -520,6 +520,11 @@ html.ws-open .wrap{padding-bottom:calc(62vh + 40px)}
 .trks{display:grid;gap:12px;margin:4px 0 18px}.trk{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}.trkh{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;font-size:14.5px}.trkh span{color:var(--muted);font-size:13px}
 .trkbar{height:10px;border-radius:6px;background:rgba(0,0,0,.07);overflow:hidden}.trkbar i{display:block;height:100%;border-radius:6px;background:#6b6b6b}.trk small{font-size:12px;color:var(--muted);min-width:34px;text-align:right}
 .trk.lg-hi .trkbar i{background:#5b2a6e}.trk.lg-mr .trkbar i{background:#8a3b12}.trk.lg-en .trkbar i{background:#1f4e79}.trk.lg-all .trkh b{font-size:16px}
+button.trk span{background:none;padding:0;border-radius:0}button.trk{width:100%;text-align:left;font:inherit;color:inherit;background:var(--card,#fff);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}button.trk.on{border-color:var(--ink2)}.trkgo{grid-column:1/-1;font-style:normal;font-size:12.5px;color:var(--muted)}
+.trklist{margin:-4px 0 6px;padding:8px 2px 4px}.trklist .chips{margin:0 0 8px}.trkday{margin:12px 0 4px;font:500 13px var(--sans);color:var(--muted)}
+.trkit{display:flex;justify-content:space-between;gap:10px;padding:8px 0 8px 10px;border-bottom:1px solid var(--line);border-left:3px solid #999}.trkit.lg-hi{border-left-color:#5b2a6e}.trkit.lg-mr{border-left-color:#8a3b12}.trkit.lg-en{border-left-color:#1f4e79}
+.trkit a{color:inherit;text-decoration:none;min-width:0}.trkit a b{display:block;font-weight:500;font-size:15px;line-height:1.35}.trkit a span{display:block;font-size:12.5px;color:var(--muted)}
+.trkm{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none;font-size:12px}.trkm i{font-style:normal;padding:1px 6px;border-radius:5px;background:var(--wash)}.trkm i.k-kept{background:#e5efe2}.trkm i.k-gone{background:#f2e6e3}.trkm small{color:var(--muted)}
 </style>
 <header class="cover">
  <div class="cin">
@@ -2294,10 +2299,10 @@ function trackerHTML(map){
   const T = {hi: [0, 0], mr: [0, 0], en: [0, 0]};
   for (const r of map.values()){ if (isVidR(r)) continue; const t = T[lgOfR(r)]; t[0]++; if (DONE(r)) t[1]++; }
   const all = Object.values(T).reduce((a, t) => [a[0] + t[0], a[1] + t[1]], [0, 0]);
-  const row = (k, name, t) => { const p = t[0] ? t[1] / t[0] * 100 : 0; return `<div class="trk lg-${k}"><div class="trkh"><b>${esc(name)}</b><span>${esc(tt(`${fnum(t[1])} / ${fnum(t[0])} · ${fnum(t[0] - t[1])} राहिले`, `${t[1]} / ${t[0]} · ${t[0] - t[1]} left`))}</span></div><div class="trkbar"><i style="width:${Math.max(p, t[1] ? 0.6 : 0).toFixed(2)}%"></i></div><small>${esc(p < 1 && t[1] ? p.toFixed(1) : String(Math.round(p)))}%</small></div>`; };
+  const row = (k, name, t) => { const p = t[0] ? t[1] / t[0] * 100 : 0; const on = val('trkK', '') === k; return `<button type="button" class="trk lg-${k}${on ? ' on' : ''}" data-a="trkOpen" data-k="${k}" aria-expanded="${on}"><div class="trkh"><b>${esc(name)}</b><span>${esc(tt(`${fnum(t[1])} / ${fnum(t[0])} · ${fnum(t[0] - t[1])} राहिले`, `${t[1]} / ${t[0]} · ${t[0] - t[1]} left`))}</span></div><div class="trkbar"><i style="width:${Math.max(p, t[1] ? 0.6 : 0).toFixed(2)}%"></i></div><small>${esc(p < 1 && t[1] ? p.toFixed(1) : String(Math.round(p)))}%</small><em class="trkgo">${esc(on ? tt('▴ बंद', '▴ close') : tt('वाचलेले पाहा ▾', 'see what you covered ▾'))}</em></button>${on ? trkList(map, k) : ''}`; };
   return `<h3 class="dsec">${esc(tt('वाचनाचा हिशोब', 'Reading tracker'))}</h3><section class="trks">
     ${row('all', tt('सगळे मिळून', 'Everything'), all)}${row('hi', tt('हिंदी-उर्दू', 'Hindi-Urdu'), T.hi)}${row('mr', tt('मराठी', 'Marathi'), T.mr)}${row('en', 'English', T.en)}
-    <p class="note small">${esc(tt('आणलेले सगळे लेख (व्हिडिओ सोडून). वाचलेले, वहीत ठेवलेले किंवा सोडून दिलेले = पूर्ण.', 'Every post fetched (videos aside). Read, kept or let go = covered.'))}</p></section>`;
+    <p class="note small">${esc(tt('आणलेले सगळे लेख (व्हिडिओ सोडून). वाचलेले, वहीत ठेवलेले किंवा सोडून दिलेले = पूर्ण. ओळीवर टॅप करा: कोणते, केव्हा ते दिसेल.', 'Every post fetched (videos aside). Read, kept or let go = covered. Tap a row to see which, and when.'))}</p></section>`;
 }
 const lgOfR = r => { const l = String(r.lang || '').split('-')[0]; return l === 'en' ? 'en' : l === 'mr' ? 'mr' : 'hi'; };
 const DTABS = [['today', 'आजचं', 'Today'], ['hi', 'हिंदी-उर्दू', 'Hindi-Urdu'], ['mr', 'मराठी', 'Marathi'], ['en', 'English', 'English'], ['src', 'स्रोत', 'Sources']];
@@ -2341,6 +2346,32 @@ ROUTES.discover = () => {
   setTimeout(() => { S.today = null; try { if (route().name === 'discover') paint(); } catch (e) {} atMidnight(); }, Math.min(next - n, 2147483000));
 })();
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.today && S.today.day !== ymd(Date.now())){ S.today = null; try { if (route().name === 'discover') paint(); } catch (e) {} } });
+
+/* the covered list under a tracker row: newest first, by day; what happened to each (opened / kept / let go); undo */
+const TRK_KIND = r => r.status === 'kept' ? 'kept' : r.status === 'dismissed' ? 'gone' : 'read';
+const trkWhen = r => String([r.decidedAt, r.readAt].filter(Boolean).sort().pop() || '');
+function trkList(map, k){
+  const f = val('trkF', 'all'), lim = +val('trkN', 40) || 40;
+  const all = [...map.values()].filter(r => !isVidR(r) && DONE(r) && (k === 'all' || lgOfR(r) === k));
+  const cnt = {all: all.length, read: 0, kept: 0, gone: 0}; all.forEach(r => cnt[TRK_KIND(r)]++);
+  const xs = all.filter(r => f === 'all' || TRK_KIND(r) === f).sort((a, b) => trkWhen(b).localeCompare(trkWhen(a)));
+  const L = {read: tt('उघडून वाचला', 'opened'), kept: tt('वहीत ठेवला', 'kept'), gone: tt('सोडून दिला', 'let go')};
+  const chip = (v, t) => `<button type="button" class="chip${f === v ? ' on' : ''}" data-a="trkF" data-k="${v}">${esc(t)} <b>${fnum(cnt[v])}</b></button>`;
+  const today = ymd(Date.now()), yest = ymd(Date.now() - 864e5);
+  const dayName = d => !d ? tt('तारीख नाही', 'no date') : d === today ? tt('आज', 'Today') : d === yest ? tt('काल', 'Yesterday') : fdate(d);
+  let last = null, rows = '';
+  for (const r of xs.slice(0, lim)){
+    const w = trkWhen(r), d = w ? ymd(w) : '';
+    if (d !== last){ rows += `<h4 class="trkday">${esc(dayName(d))}</h4>`; last = d; }
+    const tm = w ? new Date(w).toLocaleTimeString(S.lang === 'en' ? 'en-IN' : 'mr-IN', {hour: 'numeric', minute: '2-digit'}) : '';
+    const href = rdCan(r) ? '#rd-' + r.id : safeUrl(r.url);
+    rows += `<div class="trkit lg-${lgOfR(r)}"><a href="${esc(href)}"${rdCan(r) ? '' : ' target="_blank" rel="noopener"'}><b>${esc(r.title || r.url)}</b><span>${esc(srcName(r.source))}${r.date ? ' · ' + esc(String(r.date).slice(0, 10)) : ''}</span></a>
+      <div class="trkm"><i class="k-${TRK_KIND(r)}">${esc(L[TRK_KIND(r)])}</i>${tm ? `<small>${esc(tm)}</small>` : ''}${btn('trkUndo', tt('न वाचलेला करा', 'mark unread'), 'lnk', `data-id="${esc(r.id)}"`)}</div></div>`;
+  }
+  return `<div class="trklist"><div class="chips">${chip('all', tt('सगळे', 'All'))}${chip('read', L.read)}${chip('kept', L.kept)}${chip('gone', L.gone)}</div>
+    ${xs.length ? rows : `<p class="empty">${esc(tt('अजून काही नाही.', 'Nothing yet.'))}</p>`}
+    ${xs.length > lim ? `<div class="row">${btn('trkMore', tt(`आणखी ${fnum(Math.min(40, xs.length - lim))} (एकूण ${fnum(xs.length)})`, `${Math.min(40, xs.length - lim)} more (of ${xs.length})`), 'ghost')}</div>` : ''}</div>`;
+}
 
 /* ---- 34-tube.js ---- */
 /* ================= YouTube University ================= */
@@ -4019,6 +4050,14 @@ ACT.yfAdd = b => {
   radarSetMany(yfIds(r.id), {status: 'kept', keptAs: v.id, decidedAt: nowISO()});
   openToast(tt('तुमच्या यादीत घेतला: उतारा, नोंदी, अवतरणं तिथे.', 'In your list: transcript, notes and quotations go there.'), 'video-' + v.id);
 };
+
+ACT.trkOpen = b => { D.trkK = val('trkK', '') === b.dataset.k ? '' : b.dataset.k; D.trkF = 'all'; D.trkN = 40; paint(); };
+ACT.trkF = b => { D.trkF = b.dataset.k; D.trkN = 40; paint(); };
+ACT.trkMore = () => { D.trkN = (+val('trkN', 40) || 40) + 40; paint(); };
+ACT.trkUndo = b => { const id = b.dataset.id, r = radarMap().get(id); if (!r) return;
+  const before = {readAt: r.readAt || null, status: r.status || 'new', decidedAt: r.decidedAt || null};
+  radarSet(id, {readAt: null, status: r.status === 'kept' || r.status === 'dismissed' ? 'new' : r.status, decidedAt: null});
+  toast(tt('न वाचलेला केला; पुन्हा नव्या लेखांत.', 'Marked unread; back among new posts.'), {label: tt('परत', 'Undo'), fn: () => radarSet(id, before)}); };
 
 /* ---- 42-actions-c.js ---- */
 /* ================= actions: workshop, prosody bench, craft, words, voice, atlas ================= */
