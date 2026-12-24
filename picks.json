@@ -481,35 +481,54 @@
    "1565499628": "Jeff Buckley",
    "1565125597": "Toni Morrison",
    "1565115326": "Hannah Arendt",
-   "1565115175": "Edith Sitwell"
+   "1565115175": "Edith Sitwell",
+   "1565115036": "Albert Camus",
+   "1564513801": "Charles Bukowski",
+   "1564513502": "Joan Didion",
+   "1564341583": "Henry Miller",
+   "1564341062": "Albert Schweitzer",
+   "1564340898": "Jiddu Krishnamurti",
+   "1563320599": "Vincent van Gogh",
+   "1563234901": "Richard Feynman",
+   "1563162001": "Gerhard Richter",
+   "1563161701": "Vivienne Westwood",
+   "1563161402": "Michelangelo Antonioni",
+   "1562609701": "Noam Chomsky"
   },
   "back": "going",
-  "cursor": "1565115175",
+  "cursor": "1562609701",
   "today": {
-   "id": "1666921400",
-   "name": "Jack Kerouac",
-   "url": "https://www.nitch.com/notes/1666921400",
+   "id": "1663027196",
+   "name": "Brassaï",
+   "url": "https://www.nitch.com/notes/1663027196",
    "imgs": [
-    "https://www.nitch.com/content/notes/1666921400-0.jpg",
-    "https://www.nitch.com/content/notes/1666921400-1.jpg",
-    "https://www.nitch.com/content/notes/1666921400-2.jpg",
-    "https://www.nitch.com/content/notes/1666921400-3.jpg",
-    "https://www.nitch.com/content/notes/1666921400-4.jpg",
-    "https://www.nitch.com/content/notes/1666921400-5.jpg",
-    "https://www.nitch.com/content/notes/1666921400-6.jpg",
-    "https://www.nitch.com/content/notes/1666921400-7.jpg",
-    "https://www.nitch.com/content/notes/1666921400-8.jpg",
-    "https://www.nitch.com/content/notes/1666921400-9.jpg"
+    "https://www.nitch.com/content/notes/1663027196-0.jpg",
+    "https://www.nitch.com/content/notes/1663027196-1.jpg",
+    "https://www.nitch.com/content/notes/1663027196-2.jpg",
+    "https://www.nitch.com/content/notes/1663027196-3.jpg",
+    "https://www.nitch.com/content/notes/1663027196-4.jpg",
+    "https://www.nitch.com/content/notes/1663027196-5.jpg",
+    "https://www.nitch.com/content/notes/1663027196-6.jpg",
+    "https://www.nitch.com/content/notes/1663027196-7.jpg",
+    "https://www.nitch.com/content/notes/1663027196-8.jpg",
+    "https://www.nitch.com/content/notes/1663027196-9.jpg"
    ]
   }
  },
  "poetry": {
-  "date": "2026-12-23",
-  "url": "https://www.poetryfoundation.org/poems/57833/mistletoe",
-  "title": "Mistletoe",
-  "poet": "Walter de La Mare",
-  "html": "<span>Sitting under the mistletoe</span><br><span>(Pale-green, fairy mistletoe),</span><br><span>One last candle burning low,</span><br><span>All the sleepy dancers gone,</span><br><span>Just one candle burning on,</span><br><span>Shadows lurking everywhere:</span><br><span>Some one came, and kissed me there.</span><br><br><span>Tired I was; my head would go</span><br><span>Nodding under the mistletoe</span><br><span>(Pale-green, fairy mistletoe),</span><br><span>No footsteps came, no voice, but only,</span><br><span>Just as I sat there, sleepy, lonely,</span><br><span>Stooped in the still and shadowy air</span><br><span>Lips unseen—and kissed me there.</span>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/collections/101692/christmas-poems\">Read more Yutetide poems in our Christmas collection.</a></p></em></p>",
+  "date": "2026-12-24",
+  "url": "https://www.poetryfoundation.org/poetrymagazine/poems/52593/advent-56d231303d41f",
+  "title": "Advent",
+  "poet": "Rae Armantrout",
+  "html": "<span>In front of the craft shop,<br>a small nativity,<br>mother, baby, sheep<br>made of white<br>and blue balloons.</span><span><br><br>                  *</span><span><br><br>Sky<br>           god<br>                      girl.<br><br>Pick out the one<br>that doesn’t belong.</span><span><br><br></span><span>                  </span><span>*</span><span><br><br>Some thing<br><br>close to nothing<br>                               flat<br>from which,<br><br>fatherless,<br>everything has come.</span><span><br></span>",
   "list": [
+   {
+    "date": "2026-12-24",
+    "url": "https://www.poetryfoundation.org/poetrymagazine/poems/52593/advent-56d231303d41f",
+    "title": "Advent",
+    "poet": "Rae Armantrout",
+    "html": "<span>In front of the craft shop,<br>a small nativity,<br>mother, baby, sheep<br>made of white<br>and blue balloons.</span><span><br><br>                  *</span><span><br><br>Sky<br>           god<br>                      girl.<br><br>Pick out the one<br>that doesn’t belong.</span><span><br><br></span><span>                  </span><span>*</span><span><br><br>Some thing<br><br>close to nothing<br>                               flat<br>from which,<br><br>fatherless,<br>everything has come.</span><span><br></span>"
+   },
    {
     "date": "2026-12-23",
     "url": "https://www.poetryfoundation.org/poems/57833/mistletoe",
@@ -600,13 +619,6 @@
     "title": "I Will Not Save the World",
     "poet": "Jerome Rothenberg",
     "html": "<p>I like to cross<br>\nthese borders. They take place<br>\nbetween the dead &amp; dead.<br>\nI make my mind up<br>\nto be honest<br>\nonly I fail to meet<br>\ntheir expectations.<br>\nI will not save the world.<br>\nThe power in my blood<br>\nruns through my shoe.<br>\nI have never known fatigue<br>\nbut know it now. I whistle<br>\n&amp; the dog sits still<br>\n&amp; ponders.<br>\nNobody else is resting<br>\nor in love.<br>\nThe taste of death is in my mouth.<br>\nI suck it like an arm<br>\nuntil it breaks me.<br>\nIt is the fate of animals<br>\n&amp; birds<br>\nthe small lives left behind.<br>\nThe children in the woods<br>\nrun by like children.<br>\nI hide under a blanket<br>\nsick with counting.<br>\nTwo &amp; two are five<br>\nbut two times two<br>\nis always four.<br>\nCall me tomorrow<br>\n—says the voice—<br>\n&amp; I will call you back.<br>\n<em>I am a net for all<br>\nvoracious fish</em>                           (E. Södergran)<br>\n&amp; long for hell.</p>\n<h3>Editor's Note</h3>\n<p><em><p>Jerome Rothenberg was born on this day in 1931. <a href=\"https://www.poetryfoundation.org/audio/75063/now-is-the-time-a-discussion-of-jerome-rothenbergs-a-paradise-of-poets\">Listen to a discussion of this poem in this episode of <i>Poem Talk</i>.</a></p></em></p>"
-   },
-   {
-    "date": "2026-12-10",
-    "url": "https://www.poetryfoundation.org/poems/56459/glass-was-the-street-in-tinsel-peril-1518",
-    "title": "\"Glass was the Street - in Tinsel Peril\" (1518)",
-    "poet": "Emily Dickinson",
-    "html": "<p>Glass was the Street - in Tinsel Peril<br>\nTree and Traveller stood.<br>\nFilled was the Air with merry venture<br>\nHearty with Boys the Road.<br>\n<br>\nShot the lithe Sleds like Shod vibrations<br>\nEmphacized and gone<br>\nIt is the Past’s supreme italic<br>\nMakes the Present mean -</p>\n<h3>Editor's Note</h3>\n<p><em><p>Emily Dickinson was born on this day in 1830. <a href=\"https://www.poetryfoundation.org/articles/70260/emily-dickinson-101\">Read more in this poem sampler.</a></p></em></p>"
    }
   ]
  },
