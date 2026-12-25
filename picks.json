@@ -1,6 +1,6 @@
 {
  "nitch": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "notes": {
    "1787762075": "Dolly Parton",
    "1786630496": "Glen Hansard",
@@ -541,25 +541,37 @@
    "1555528502": "Salvador Dali",
    "1555516172": "Ethan Hawke",
    "1555515762": "Bruce Lee",
-   "1555031402": "Frida Kahlo"
+   "1555031402": "Frida Kahlo",
+   "1554916201": "C.S. Lewis",
+   "1554754732": "Harry Dean Stanton",
+   "1554754065": "Martha Graham",
+   "1554575306": "Leonard Bernstein",
+   "1554304502": "Paul Newman",
+   "1554170102": "George Carlin",
+   "1554046502": "Jack Kerouac",
+   "1553893202": "Robert Frost",
+   "1553798102": "Sylvia Plath",
+   "1553613259": "Marcel Duchamp",
+   "1553533271": "Shel Silverstein",
+   "1553355451": "Albert Einstein"
   },
   "back": "going",
-  "cursor": "1555031402",
+  "cursor": "1553355451",
   "today": {
-   "id": "1639154740",
-   "name": "Stan Brakhage",
-   "url": "https://www.nitch.com/notes/1639154740",
+   "id": "1612145751",
+   "name": "Wong Kar-wai",
+   "url": "https://www.nitch.com/notes/1612145751",
    "imgs": [
-    "https://www.nitch.com/content/notes/1639154740-0.jpg",
-    "https://www.nitch.com/content/notes/1639154740-1.jpg",
-    "https://www.nitch.com/content/notes/1639154740-2.jpg",
-    "https://www.nitch.com/content/notes/1639154740-3.jpg",
-    "https://www.nitch.com/content/notes/1639154740-4.jpg",
-    "https://www.nitch.com/content/notes/1639154740-5.jpg",
-    "https://www.nitch.com/content/notes/1639154740-6.jpg",
-    "https://www.nitch.com/content/notes/1639154740-7.jpg",
-    "https://www.nitch.com/content/notes/1639154740-8.jpg",
-    "https://www.nitch.com/content/notes/1639154740-9.jpg"
+    "https://www.nitch.com/content/notes/1612145751-0.jpg",
+    "https://www.nitch.com/content/notes/1612145751-1.jpg",
+    "https://www.nitch.com/content/notes/1612145751-2.jpg",
+    "https://www.nitch.com/content/notes/1612145751-3.jpg",
+    "https://www.nitch.com/content/notes/1612145751-4.jpg",
+    "https://www.nitch.com/content/notes/1612145751-5.jpg",
+    "https://www.nitch.com/content/notes/1612145751-6.jpg",
+    "https://www.nitch.com/content/notes/1612145751-7.jpg",
+    "https://www.nitch.com/content/notes/1612145751-8.jpg",
+    "https://www.nitch.com/content/notes/1612145751-9.jpg"
    ]
   }
  },
@@ -678,271 +690,271 @@
    "https://metrograph.com/the-day-she-arrives-he-returns/"
   ]
  },
- "made": "2026-12-25",
+ "made": "2026-12-26",
  "vishwakosh": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "pool": [
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/28849/",
-    "title": "हवाई सुरक्षा तोफखाना (Air Defence Artillery)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/36540/",
+    "title": "वाईझमन इन्स्टिट्यूट ऑफ सायन्स (Weizmann Institute of Science)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/28891/",
-    "title": "वृक्षवलयमापन पद्धत (Dendrochronology/Tree-Ring Dating)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/36908/",
+    "title": "सन्नती-कनगनहल्ली (Sannati – Kanaganhalli)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/28904/",
-    "title": "पंचतन्मात्रा (Panchatanmatra)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/35490/",
+    "title": "कुलकर्णी, अशोक पुरुषोत्तम ( Kulkarni, Ashok Purushottam)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/28799/",
-    "title": "श्रेणिसमाजवाद (Guild Socialism)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/37901/",
+    "title": "हरी भाऊ तोरणे (Haribhau Torane)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/28785/",
-    "title": "व्यक्तिवाद (Individualism)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/36486/",
+    "title": "सेंटर फॉर मायक्रोबायोलॉजी अँड बायोटेक्नॉलॉजी रिसर्च अँड ट्रेनिंग इन्स्टिट्यूट (Center For Microbiology and Biotechnology Research and Training Institute )"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/39420/",
-    "title": "युरेनियम शृंखला कालमापन पद्धती (Uranium Series Dating)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/26674/",
+    "title": "हृषीकेश मुळगावकर (Hrishikesh Mulgaonkar)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/39418/",
-    "title": "पुराचुंबकीय कालमापन पद्धती (Palaeomagnetic Dating)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/26586/",
+    "title": "बॅफिन उपसागर (Baffin Bay)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/39416/",
-    "title": "हिमवाहित मृत्तिकास्तर कालमापन (Varve Dating)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/14753/",
+    "title": "लॅफर वक्र (Laffer Curve)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/39412/",
-    "title": "अरगॉन-अरगॉन कालमापन पद्धती (Argon-Argon Dating Methods)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/26692/",
+    "title": "फ्रँक हाइनमन नाइट (Frank Hyneman Knight)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/40757/",
-    "title": "भीमराव बळवंत कुलकर्णी (Bhimrao Balwant Kulkarni)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/26686/",
+    "title": "गिफेन वस्तू (Giffen Goods)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/28972/",
-    "title": "पंचाग्निविद्या (Panchagni Vidya)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/66563/",
+    "title": "वित्तीय जबाबदारी आणि अंदाजपत्रक व्यवस्थापन कायदा – २००३ (Fiscal Responsibility and Budget Management Act, 2003)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/28903/",
-    "title": "कार्बन-१४ कालमापन पद्धती (रेडिओकार्बन) (Radiocarbon or Carbon-14 Dating)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/66539/",
+    "title": "रेगनोमिक्स (Reaganomics)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/28311/",
-    "title": "विष्णू प्रभाकर (Vishnu Prabhakar)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/66535/",
+    "title": "वासुदेव मुलाटे (Vasudev Mulate)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/28902/",
-    "title": "कालमापन पद्धती (पुरातत्त्वीय) (Dating in Archaeology)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/66528/",
+    "title": "परिचर्या माहितीशास्त्र प्रतिकृती [Nursing Informatics Model]"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/28960/",
-    "title": "वीरासन (Virasana)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/66544/",
+    "title": "ड्यूश बंडेस बँक (Deutsche Bundes Bank)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/19031/",
-    "title": "किण्वन (Fermentation)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/36581/",
+    "title": "टीनबर्गेन, निकोलस ( Tinbergen, Nikolaas)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/22111/",
-    "title": "ओरँगउटान (Orangutan)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/37998/",
+    "title": "मुक्ता शंकरराव सर्वगोड (Mukta Shankarrao Sarvgod)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/24757/",
-    "title": "ओक (Oak)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/36577/",
+    "title": "क्रॅमर पॉल जॅक्सन (Kramer, Paul Jackson)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/22304/",
-    "title": "उभयचर वर्ग (Amphibia)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/36573/",
+    "title": "इसाउ, कॅथरिन (Esau, Katherine)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/22364/",
-    "title": "इन्फ्ल्यूएंझा (Influenza)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/37930/",
+    "title": "ह्यूलँडाइट (Heulandite)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/15271/",
-    "title": "घोडवेल (Indian kudzu)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/70659/",
+    "title": "व्यक्तिमत्त्वाचा पंचघटक सिद्धांत (Five Factor Model)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/15265/",
-    "title": "घूस (Greater bandicoot rat)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/70650/",
+    "title": "स्व-आदरभाव (Self-Esteem)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/15261/",
-    "title": "घुबड (Owl)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/70612/",
+    "title": "कृष्णाबाई केळवकर (Krishnabai Kelvakar)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/15257/",
-    "title": "घार (Black kite)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/70597/",
+    "title": "मकरंदगड (Makarandgad)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/15253/",
-    "title": "घायपात (Agave)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/70593/",
+    "title": "वैराटगड (Vairatgad)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/61116/",
-    "title": "रॉय फोर्ब्स हॅरॉड (Roy Forbes Harrod)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/67663/",
+    "title": "इनाम अली खॉं (Inam Ali Khan)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/61074/",
-    "title": "न्गुगी वा थिअंगो (Ngugi wa Thiong’o)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/67610/",
+    "title": "आयुर्वेदिक भस्मे : प्राचीन काळातील अब्जांश औषधे (Ayurvedic Bhasmas : Nano medicine of ancient times)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/61127/",
-    "title": "हरमन हेलरिगल (Hermann Hellriegel)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/67599/",
+    "title": "वित्तीय समावेशन (Financial Inclusion)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/61114/",
-    "title": "गोविंदजी गोविंदजी (Govindjee Govindjee)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/67502/",
+    "title": "अब्दुल हलीम जाफर खाँ (Abdul Halim Jaffer Khan)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/61110/",
-    "title": "युलिस्स गायोन (Ulysse Gayon)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/67582/",
+    "title": "अब्जांशपायस (Nanoemulsions)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/41913/",
-    "title": "लेव्हायथन (Leviathan)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/37784/",
+    "title": "बोल्झानो, बर्नार्ड (Bolzano, Barnard)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/41943/",
-    "title": "जागतिक तापमानवाढ (Global Warming)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/35681/",
+    "title": "बॉस्कोविच रॉजरियुस जोसिफस (Boscovich, Rogerius Josephus)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/41891/",
-    "title": "बाजार यंत्रणेचे अपयश (Market Failure)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/37608/",
+    "title": "स्टार्कवेदर, गॅरी कीथ (Starkweather, Gary Keith)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/41872/",
-    "title": "गर्भनिरोधन : नैसर्गिक पद्धती (Natural birth control)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/37561/",
+    "title": "श्लाईख, योर्ग (Schlaich Jorg)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/41908/",
-    "title": "हिमदंश (Frostbite)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/37452/",
+    "title": "बेनेरीतो रूथ र. (Benerito, Ruth R.)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/21215/",
-    "title": "कोहळा (Ash gourd)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/67290/",
+    "title": "द योग इन्स्टिट्यूट (The Yoga Institute)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/21202/",
-    "title": "कोलेस्टेरॉल (Cholesterol)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/67318/",
+    "title": "अधिकोषण आयोग, १९७२ (Banking Commission, 1972)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/19891/",
-    "title": "कृषी प्रदूषण (Agricultural pollution)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/67313/",
+    "title": "क्रियायोग (योगोदा सत्संग सोसायटी) (Kriya Yoga – Yogoda Satsanga Society)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/19790/",
-    "title": "कुपोषण (Malnutrition)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/67295/",
+    "title": "फेसबुक (Facebook)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/19201/",
-    "title": "कीटकाहारी गण (Order insectivora)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/67233/",
+    "title": "भूशास्त्रीय नकाशा (Geologic map)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/43780/",
-    "title": "राजेंद्र केशवलाल शाह (Rajendra Keshavlal Shah)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/44315/",
+    "title": "रामराज्य परिषद (Ramrajya Parishad)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/43798/",
-    "title": "बंदीप्रत्यक्षीकरण (Habeas corpus)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/44316/",
+    "title": "परिचर्या : व्यवसायिक संकल्पना (Nursing : Occupational Concept)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/43831/",
-    "title": "सत्य"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/44321/",
+    "title": "विशाल हरयाणा पार्टी ( Vishal Haryana Party)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/43801/",
-    "title": "सत्तांतरोत्तर पदपुरस्कार पद्धती (Spoils system)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/44248/",
+    "title": "फ्रांथीस्को गोया (Francisco Goya)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/43807/",
-    "title": "अस्मिता"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/44210/",
+    "title": "मनोज कुमार (Manoj Kumar)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/30020/",
-    "title": "झार (tzar/czar)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/49513/",
+    "title": "जेज्वीट / जेझुइट (Jesuit)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/30026/",
-    "title": "झालवाड संस्थान (Jhalawar State)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/33787/",
+    "title": "ट्विटर (Twitter)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/30013/",
-    "title": "की राजनारायणन (Ki Rajnarayanan)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/49506/",
+    "title": "ईस्टर्न ऑर्थोडॉक्स चर्च (Eastern Orthodox Church)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/30051/",
-    "title": "डीमीटर (Demeter)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/49386/",
+    "title": "मानवाच्या अभ्यासपद्धती (Methodology for Human Science)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/30086/",
-    "title": "सर धनजीशा कूपर (Sir Dhanjisha Cooper)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/49469/",
+    "title": "भारतीय चष्मेवाला पक्षी (Indian white-eye)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/54461/",
-    "title": "उपेंद्र भंज (Upendra Bhanja)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/35046/",
+    "title": "वायुजीवशास्त्र (Aerobiology)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/54458/",
-    "title": "ज्योतिप्रसाद आगरवाला (Jyotiprasad Agarwala)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/35050/",
+    "title": "फणसाड अभयारण्य (Phanasad Wildlife Sanctuary)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/54479/",
-    "title": "कर्करोग : लक्षणे (Cancer symptoms)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/35034/",
+    "title": "नॅप्थॅलीन (Naphthalene)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/54424/",
-    "title": "रॉस एल्. प्रेन्टिस (Ross L. Prentice)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/7247/",
+    "title": "रुबिस्को (RuBisCO)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/54384/",
-    "title": "बेंजामिन पिअरी पाल (Benjamin Peary Pal)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/35015/",
+    "title": "ओतनबिंदू (Pour point)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/27329/",
-    "title": "प्रमाण (Valid knowledge)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/29072/",
+    "title": "जगन्नाथ प्रसाद दास (Jagannath Prasad Das)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/27026/",
-    "title": "गाडगे महाराज (Gadge Maharaj)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/29146/",
+    "title": "नारा कालखंडातील साहित्य (literature of nara period)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/27355/",
-    "title": "मिशल कॅलेकी (Michal Kalecki)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/29186/",
+    "title": "सेनेगल नदी (Senegal River)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/26943/",
-    "title": "जहालमतवाद (Radicalism)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/29155/",
+    "title": "संस्तारक (Sanstarak)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/26954/",
-    "title": "नाझीवाद (Nazism)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/29160/",
+    "title": "योझेफ पाउल गोबेल्स (Joseph Goebbels)"
    }
   ],
   "links": [
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/28849/",
-    "title": "हवाई सुरक्षा तोफखाना (Air Defence Artillery)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/36540/",
+    "title": "वाईझमन इन्स्टिट्यूट ऑफ सायन्स (Weizmann Institute of Science)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/28891/",
-    "title": "वृक्षवलयमापन पद्धत (Dendrochronology/Tree-Ring Dating)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/36908/",
+    "title": "सन्नती-कनगनहल्ली (Sannati – Kanaganhalli)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/28904/",
-    "title": "पंचतन्मात्रा (Panchatanmatra)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/35490/",
+    "title": "कुलकर्णी, अशोक पुरुषोत्तम ( Kulkarni, Ashok Purushottam)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/28799/",
-    "title": "श्रेणिसमाजवाद (Guild Socialism)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/37901/",
+    "title": "हरी भाऊ तोरणे (Haribhau Torane)"
    },
    {
-    "url": "https://marathivishwakosh.maharashtra.gov.in/28785/",
-    "title": "व्यक्तिवाद (Individualism)"
+    "url": "https://marathivishwakosh.maharashtra.gov.in/36486/",
+    "title": "सेंटर फॉर मायक्रोबायोलॉजी अँड बायोटेक्नॉलॉजी रिसर्च अँड ट्रेनिंग इन्स्टिट्यूट (Center For Microbiology and Biotechnology Research and Training Institute )"
    }
   ]
  }
