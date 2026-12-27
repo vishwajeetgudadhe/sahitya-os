@@ -1,6 +1,6 @@
 {
  "nitch": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "notes": {
    "1787762075": "Dolly Parton",
    "1786630496": "Glen Hansard",
@@ -649,25 +649,37 @@
    "1538571301": "Rainer Maria Rilke",
    "1538502002": "Amy Winehouse",
    "1538428202": "Albert Camus",
-   "1538337902": "Yoko Ono"
+   "1538337902": "Yoko Ono",
+   "1538109602": "Simone de Beauvoir",
+   "1537914601": "Hedy Lamarr",
+   "1537791601": "Bill Murray",
+   "1537483501": "Hayao Miyazaki",
+   "1537338002": "Claude Monet",
+   "1537227302": "Stevie Nicks",
+   "1536943501": "Frank Lloyd Wright",
+   "1536787501": "Philippe Petit",
+   "1536693902": "T.S. Eliot",
+   "1536584401": "Zadie Smith",
+   "1536324601": "Maya Angelou",
+   "1536239173": "Leonard Cohen"
   },
   "back": "going",
-  "cursor": "1538337902",
+  "cursor": "1536239173",
   "today": {
-   "id": "1563161402",
-   "name": "Michelangelo Antonioni",
-   "url": "https://www.nitch.com/notes/1563161402",
+   "id": "1583180701",
+   "name": "Bernie Sanders",
+   "url": "https://www.nitch.com/notes/1583180701",
    "imgs": [
-    "https://www.nitch.com/content/notes/1563161402-0.jpg",
-    "https://www.nitch.com/content/notes/1563161402-1.jpg",
-    "https://www.nitch.com/content/notes/1563161402-2.jpg",
-    "https://www.nitch.com/content/notes/1563161402-3.jpg",
-    "https://www.nitch.com/content/notes/1563161402-4.jpg",
-    "https://www.nitch.com/content/notes/1563161402-5.jpg",
-    "https://www.nitch.com/content/notes/1563161402-6.jpg",
-    "https://www.nitch.com/content/notes/1563161402-7.jpg",
-    "https://www.nitch.com/content/notes/1563161402-8.jpg",
-    "https://www.nitch.com/content/notes/1563161402-9.jpg"
+    "https://www.nitch.com/content/notes/1583180701-0.jpg",
+    "https://www.nitch.com/content/notes/1583180701-1.jpg",
+    "https://www.nitch.com/content/notes/1583180701-2.jpg",
+    "https://www.nitch.com/content/notes/1583180701-3.jpg",
+    "https://www.nitch.com/content/notes/1583180701-4.jpg",
+    "https://www.nitch.com/content/notes/1583180701-5.jpg",
+    "https://www.nitch.com/content/notes/1583180701-6.jpg",
+    "https://www.nitch.com/content/notes/1583180701-7.jpg",
+    "https://www.nitch.com/content/notes/1583180701-8.jpg",
+    "https://www.nitch.com/content/notes/1583180701-9.jpg"
    ]
   }
  },
@@ -786,7 +798,7 @@
    "https://metrograph.com/the-day-she-arrives-he-returns/"
   ]
  },
- "made": "2026-12-27",
+ "made": "2026-12-28",
  "vishwakosh": {
   "date": "2026-12-26",
   "pool": [
