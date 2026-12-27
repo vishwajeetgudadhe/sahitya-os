@@ -625,35 +625,54 @@
    "1541812202": "John Steinbeck",
    "1541604001": "Haruki Murakami",
    "1541258401": "Hunter S. Thompson",
-   "1541171402": "John Hurt"
+   "1541171402": "John Hurt",
+   "1541082301": "James Dean",
+   "1540930202": "Vladimir Nabokov",
+   "1540912202": "Tim Burton",
+   "1540827602": "Carson McCullers",
+   "1540734601": "Jorge Luis Borges",
+   "1540647901": "Oscar Wilde",
+   "1540475402": "George Orwell",
+   "1540312801": "Gertrude Stein",
+   "1540215001": "Aldous Huxley",
+   "1540154402": "David Lynch",
+   "1539789602": "Rick Rubin",
+   "1539725701": "David Bowie"
   },
   "back": "going",
-  "cursor": "1541171402",
+  "cursor": "1539725701",
   "today": {
-   "id": "1566841202",
-   "name": "Jane Goodall",
-   "url": "https://www.nitch.com/notes/1566841202",
+   "id": "1565115326",
+   "name": "Hannah Arendt",
+   "url": "https://www.nitch.com/notes/1565115326",
    "imgs": [
-    "https://www.nitch.com/content/notes/1566841202-0.jpg",
-    "https://www.nitch.com/content/notes/1566841202-1.jpg",
-    "https://www.nitch.com/content/notes/1566841202-2.jpg",
-    "https://www.nitch.com/content/notes/1566841202-3.jpg",
-    "https://www.nitch.com/content/notes/1566841202-4.jpg",
-    "https://www.nitch.com/content/notes/1566841202-5.jpg",
-    "https://www.nitch.com/content/notes/1566841202-6.jpg",
-    "https://www.nitch.com/content/notes/1566841202-7.jpg",
-    "https://www.nitch.com/content/notes/1566841202-8.jpg",
-    "https://www.nitch.com/content/notes/1566841202-9.jpg"
+    "https://www.nitch.com/content/notes/1565115326-0.jpg",
+    "https://www.nitch.com/content/notes/1565115326-1.jpg",
+    "https://www.nitch.com/content/notes/1565115326-2.jpg",
+    "https://www.nitch.com/content/notes/1565115326-3.jpg",
+    "https://www.nitch.com/content/notes/1565115326-4.jpg",
+    "https://www.nitch.com/content/notes/1565115326-5.jpg",
+    "https://www.nitch.com/content/notes/1565115326-6.jpg",
+    "https://www.nitch.com/content/notes/1565115326-7.jpg",
+    "https://www.nitch.com/content/notes/1565115326-8.jpg",
+    "https://www.nitch.com/content/notes/1565115326-9.jpg"
    ]
   }
  },
  "poetry": {
-  "date": "2026-12-26",
-  "url": "https://www.poetryfoundation.org/poems/148497/prayer-5bf301676d2e1",
-  "title": "Prayer",
-  "poet": "Jean Toomer",
-  "html": "<p>My body is opaque to the soul.<br>Driven of the spirit, long have I sought to temper it unto the spirit’s longing,<br>But my mind, too, is opaque to the soul.<br>O Spirits of whom my soul is but a little finger,<br>Direct it to the lid of its flesh-eye.<br>I am weak with much giving.<br>I am weak the desire to give more.<br>(How strong a thing is the little finger!)<br>So weak that I have confused the body with the soul,<br>And the body with its little finger.<br>(How frail is the little finger.)<br>My voice could not carry to you did you dwell in stars,<br>O spirits of whom my soul is but a little finger . .</p>\n<h3>Editor's Note</h3>\n<p><em><p>Jean Toomer was born on this day in 1894.</p></em></p>",
+  "date": "2026-12-27",
+  "url": "https://www.poetryfoundation.org/poetrymagazine/poems/1837019/sabbath-cumloden-deer-park",
+  "title": "Sabbath, Cumloden Deer Park",
+  "poet": "G.C. Waldrep",
+  "html": "<p>Like a wind going in the tops of the sessile oak, the holm oak,<br>the living harp, the dead harp. Debt’s fingers<br>sparkle as they play, as if they wore rings. They wear nothing.<br>I’m watching, I’m listening for the curse they remove from the air.<br>The air that spoke to us kindly, or allowed kind words<br>to move, from mouth to ear, from ear to the amen of tarrying.</p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/poetrymagazine/articles/69770/one-whole-voice\">Read G.C. Waldrep on poetry and faith in the February 2012 issue of <i>Poetry</i>.</a></p></em></p>",
   "list": [
+   {
+    "date": "2026-12-27",
+    "url": "https://www.poetryfoundation.org/poetrymagazine/poems/1837019/sabbath-cumloden-deer-park",
+    "title": "Sabbath, Cumloden Deer Park",
+    "poet": "G.C. Waldrep",
+    "html": "<p>Like a wind going in the tops of the sessile oak, the holm oak,<br>the living harp, the dead harp. Debt’s fingers<br>sparkle as they play, as if they wore rings. They wear nothing.<br>I’m watching, I’m listening for the curse they remove from the air.<br>The air that spoke to us kindly, or allowed kind words<br>to move, from mouth to ear, from ear to the amen of tarrying.</p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/poetrymagazine/articles/69770/one-whole-voice\">Read G.C. Waldrep on poetry and faith in the February 2012 issue of <i>Poetry</i>.</a></p></em></p>"
+   },
    {
     "date": "2026-12-26",
     "url": "https://www.poetryfoundation.org/poems/148497/prayer-5bf301676d2e1",
@@ -744,13 +763,6 @@
     "title": "Early December in Croton-on-Hudson",
     "poet": "Louise Glück",
     "html": "<p>Spiked sun. The Hudson’s<br>\nWhittled down by ice.<br>\nI hear the bone dice<br>\nOf blown gravel clicking. Bone-<br>\npale, the recent snow<br>\nFastens like fur to the river.<br>\nStandstill. We were leaving to deliver<br>\nChristmas presents when the tire blew<br>\nLast year. Above the dead valves pines pared<br>\nDown by a storm stood, limbs bared . . .<br>\nI want you.</p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/collections/144637/winter-poems\">Read more winter poems in our collection.</a></p></em></p>"
-   },
-   {
-    "date": "2026-12-13",
-    "url": "https://www.poetryfoundation.org/poetrymagazine/poems/1836969/so-much",
-    "title": "So Much",
-    "poet": "Felícia Fuster",
-    "html": "<p>This is my landscape:&nbsp;<br>good tidings and sunrises.&nbsp;<br><br>My cabinets are&nbsp;<br>all full of songs and of blades.<br>They’re pigeons these bones of mine.</p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/poetrymagazine/articles/1836981/on-translating-felicia-fuster\">Read Marialena Carr's translator's note on this poem in the current issue of <i>Poetry</i>.</a></p></em></p>"
    }
   ]
  },
