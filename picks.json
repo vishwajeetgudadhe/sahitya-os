@@ -673,35 +673,54 @@
    "1535489101": "Hermann Hesse",
    "1535374502": "Hunter S. Thompson",
    "1535056201": "Winona Ryder",
-   "1535017202": "William S. Burroughs"
+   "1535017202": "William S. Burroughs",
+   "1534857902": "Charles Bukowski",
+   "1534796102": "Alexander McQueen",
+   "1534724981": "Nina Simone",
+   "1534467602": "Nikola Tesla",
+   "1534362601": "Leo Tolstoy",
+   "1534133102": "Tennessee Williams",
+   "1534008002": "John Steinbeck",
+   "1533837602": "Joan Didion",
+   "1533810901": "Simone Weil",
+   "1533810302": "Bob Dylan",
+   "1533588002": "Carl Jung",
+   "1533434102": "Barack Obama"
   },
   "back": "going",
-  "cursor": "1535017202",
+  "cursor": "1533434102",
   "today": {
-   "id": "1580253602",
-   "name": "Primo Levi",
-   "url": "https://www.nitch.com/notes/1580253602",
+   "id": "1577298602",
+   "name": "Bill Murray",
+   "url": "https://www.nitch.com/notes/1577298602",
    "imgs": [
-    "https://www.nitch.com/content/notes/1580253602-0.jpg",
-    "https://www.nitch.com/content/notes/1580253602-1.jpg",
-    "https://www.nitch.com/content/notes/1580253602-2.jpg",
-    "https://www.nitch.com/content/notes/1580253602-3.jpg",
-    "https://www.nitch.com/content/notes/1580253602-4.jpg",
-    "https://www.nitch.com/content/notes/1580253602-5.jpg",
-    "https://www.nitch.com/content/notes/1580253602-6.jpg",
-    "https://www.nitch.com/content/notes/1580253602-7.jpg",
-    "https://www.nitch.com/content/notes/1580253602-8.jpg",
-    "https://www.nitch.com/content/notes/1580253602-9.jpg"
+    "https://www.nitch.com/content/notes/1577298602-0.jpg",
+    "https://www.nitch.com/content/notes/1577298602-1.jpg",
+    "https://www.nitch.com/content/notes/1577298602-2.jpg",
+    "https://www.nitch.com/content/notes/1577298602-3.jpg",
+    "https://www.nitch.com/content/notes/1577298602-4.jpg",
+    "https://www.nitch.com/content/notes/1577298602-5.jpg",
+    "https://www.nitch.com/content/notes/1577298602-6.jpg",
+    "https://www.nitch.com/content/notes/1577298602-7.jpg",
+    "https://www.nitch.com/content/notes/1577298602-8.jpg",
+    "https://www.nitch.com/content/notes/1577298602-9.jpg"
    ]
   }
  },
  "poetry": {
-  "date": "2026-12-27",
-  "url": "https://www.poetryfoundation.org/poetrymagazine/poems/1837019/sabbath-cumloden-deer-park",
-  "title": "Sabbath, Cumloden Deer Park",
-  "poet": "G.C. Waldrep",
-  "html": "<p>Like a wind going in the tops of the sessile oak, the holm oak,<br>the living harp, the dead harp. Debt’s fingers<br>sparkle as they play, as if they wore rings. They wear nothing.<br>I’m watching, I’m listening for the curse they remove from the air.<br>The air that spoke to us kindly, or allowed kind words<br>to move, from mouth to ear, from ear to the amen of tarrying.</p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/poetrymagazine/articles/69770/one-whole-voice\">Read G.C. Waldrep on poetry and faith in the February 2012 issue of <i>Poetry</i>.</a></p></em></p>",
+  "date": "2026-12-28",
+  "url": "https://www.poetryfoundation.org/poems/52283/let-us-gather-in-a-flourishing-way",
+  "title": "[Let Us Gather in a Flourishing Way]",
+  "poet": "Juan Felipe Herrera",
+  "html": "<p>Let us gather in a flourishing way<br>\nwith sunluz grains abriendo los cantos<br>\nque cargamos cada día   <br>\nen el young pasto nuestro cuerpo<br>\npara regalar y dar feliz perlas pearls<br>\nof corn flowing árboles de vida en las cuatro esquinas<br>\nlet us gather in a flourishing way<br>\ncontentos llenos de fuerza to vida<br>\ngiving nacimientos to fragrant ríos   <br>\ndulces frescos verdes turquoise strong<br>\ncarne de nuestros hijos rainbows<br>\nlet us gather in a flourishing way<br>\nen la luz y en la carne of our heart to toil<br>\ntranquilos in fields of blossoms<br>\njuntos to stretch los brazos<br>\ntranquilos with the rain en la mañana<br>\ntemprana estrella on our forehead<br>\ncielo de calor and wisdom to meet us<br>\nwhere we toil siempre<br>\nin the garden of our struggle and joy<br>\nlet us offer our hearts a saludar our águila rising<br>\nfreedom<br>\na celebrar woven brazos branches ramas<br>\npiedras nopales plumas piercing bursting<br>\nfigs and aguacates<br>\nripe mariposa fields and mares claros<br>\nof our face<br>\nto breathe todos en el camino blessing<br>\nseeds to give to grow maiztlán<br>\nen las manos de nuestro amor</p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/articles/70252/juan-felipe-herrera-selections\">Read more of Juan Felipe Herrera's poems in this poem sampler.</a></p></em></p>",
   "list": [
+   {
+    "date": "2026-12-28",
+    "url": "https://www.poetryfoundation.org/poems/52283/let-us-gather-in-a-flourishing-way",
+    "title": "[Let Us Gather in a Flourishing Way]",
+    "poet": "Juan Felipe Herrera",
+    "html": "<p>Let us gather in a flourishing way<br>\nwith sunluz grains abriendo los cantos<br>\nque cargamos cada día   <br>\nen el young pasto nuestro cuerpo<br>\npara regalar y dar feliz perlas pearls<br>\nof corn flowing árboles de vida en las cuatro esquinas<br>\nlet us gather in a flourishing way<br>\ncontentos llenos de fuerza to vida<br>\ngiving nacimientos to fragrant ríos   <br>\ndulces frescos verdes turquoise strong<br>\ncarne de nuestros hijos rainbows<br>\nlet us gather in a flourishing way<br>\nen la luz y en la carne of our heart to toil<br>\ntranquilos in fields of blossoms<br>\njuntos to stretch los brazos<br>\ntranquilos with the rain en la mañana<br>\ntemprana estrella on our forehead<br>\ncielo de calor and wisdom to meet us<br>\nwhere we toil siempre<br>\nin the garden of our struggle and joy<br>\nlet us offer our hearts a saludar our águila rising<br>\nfreedom<br>\na celebrar woven brazos branches ramas<br>\npiedras nopales plumas piercing bursting<br>\nfigs and aguacates<br>\nripe mariposa fields and mares claros<br>\nof our face<br>\nto breathe todos en el camino blessing<br>\nseeds to give to grow maiztlán<br>\nen las manos de nuestro amor</p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/articles/70252/juan-felipe-herrera-selections\">Read more of Juan Felipe Herrera's poems in this poem sampler.</a></p></em></p>"
+   },
    {
     "date": "2026-12-27",
     "url": "https://www.poetryfoundation.org/poetrymagazine/poems/1837019/sabbath-cumloden-deer-park",
@@ -792,13 +811,6 @@
     "title": "Cousin of the Bride",
     "poet": "Safia Elhillo",
     "html": "<p>Twenty-nine hours of air travel&nbsp;<br>My hair pinned up into rollers<br>to arrive inside this crush of jewel colors<br>deep sandalwood perfume&nbsp;<br>Everyone is following the news out&nbsp;<br>of the United States and wants to know&nbsp;<br>when I plan on leaving&nbsp;<br>Against the soft meat of their upper arms&nbsp;<br>I am again a child, unsure how&nbsp;<br>to assert myself so I only nod&nbsp;<br>as they discuss among themselves&nbsp;<br>what it is that I should do&nbsp;<br>It isn’t safe, they remind me<br>as if there is somewhere that is<br>Glamorous, stateless, knotting turquoise fabric&nbsp;<br>around my hips, clasping necklaces older&nbsp;<br>than I am around my throat&nbsp;<br>Silk of the tobe sliding over my shoulders<br>secured with tiny pins&nbsp;<br>I am allowed now the henna reserved for married women<br>dark and wet around my ankles&nbsp;<br>No one will ask it to me directly but when&nbsp;<br>will I have children&nbsp;<br>To give me heft, cross me over&nbsp;<br>from my overgrown girlhood&nbsp;<br>I’ve known them all my life and no one&nbsp;<br>remembers how old I am<br>The cousins too numerous to keep track&nbsp;<br>How’s school, one uncle asks me<br>The travel ban returns, my grandmother’s passport&nbsp;<br>comes from the embassy unstamped<br>My friends have started&nbsp;<br>to leave the country<br>I don’t feel old enough to decide, to know&nbsp;<br>where else to go&nbsp;<br>The last time my mother lived in the country of her birth&nbsp;<br>she was a decade younger than I am now&nbsp;<br>The pin at my shoulder unclasps<br>draws a smallest bead of blood&nbsp;<br>Where are my adults and where&nbsp;<br>are my instructions&nbsp;<br>Glass applicator against my pulse points&nbsp;<br>dark woman’s fragrance along my wrists&nbsp;<br>Epilogue for the obedient child, too sensitive&nbsp;<br>to drag the pencil through my waterline&nbsp;<br>She’s crying again, someone crows&nbsp;<br>School is fine, I finally answer&nbsp;</p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/poetrymagazine/articles/149571/good-muslim-bad-muslim\">Read Safia Elhillo's essay \"Good Muslim/Bad Muslim\" on the fear of performing her identity incorrectly.</a></p></em></p>"
-   },
-   {
-    "date": "2026-12-14",
-    "url": "https://www.poetryfoundation.org/poems/49606/early-december-in-croton-on-hudson",
-    "title": "Early December in Croton-on-Hudson",
-    "poet": "Louise Glück",
-    "html": "<p>Spiked sun. The Hudson’s<br>\nWhittled down by ice.<br>\nI hear the bone dice<br>\nOf blown gravel clicking. Bone-<br>\npale, the recent snow<br>\nFastens like fur to the river.<br>\nStandstill. We were leaving to deliver<br>\nChristmas presents when the tire blew<br>\nLast year. Above the dead valves pines pared<br>\nDown by a storm stood, limbs bared . . .<br>\nI want you.</p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/collections/144637/winter-poems\">Read more winter poems in our collection.</a></p></em></p>"
    }
   ]
  },
