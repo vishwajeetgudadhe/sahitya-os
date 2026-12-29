@@ -4,6 +4,34 @@
  "note": "Snapshot of Claude's discovery inbox for Sahitya OS. The app merges it with what you decide and add on the device.",
  "items": [
   {
+   "id": "zws8txj",
+   "url": "https://www.youtube.com/watch?v=CtzO-NVw680",
+   "title": "क्या मुसलमान शरीयत नहीं मानेंगे? | Obaidullah Azmi | UCC | Muslim Personal Law | Shariat law #kathan",
+   "author": "Kathan | कथन",
+   "source": "yt-hindi",
+   "skind": "video",
+   "lang": "hi",
+   "date": "2026-12-29",
+   "desc": "",
+   "people": [],
+   "found": "2026-12-29T03:01:40Z",
+   "by": "claude"
+  },
+  {
+   "id": "zravvwo",
+   "url": "https://www.youtube.com/watch?v=uIQnIwsULaU",
+   "title": "Urdu खत्म नहीं हो रही, उसका नया दौर शुरू हो रहा है! | Salim Arif | Sahitya Tak",
+   "author": "Sahitya Tak",
+   "source": "yt-hindi",
+   "skind": "video",
+   "lang": "hi",
+   "date": "2026-12-29",
+   "desc": "",
+   "people": [],
+   "found": "2026-12-29T03:01:40Z",
+   "by": "claude"
+  },
+  {
    "id": "zy1npky",
    "url": "https://www.youtube.com/watch?v=R3gXQXsi0GA",
    "title": "Ghaas To Mujh Jaisi Hai | Kishwar Naheed | Pratidin Ek Kavita",
@@ -250388,7 +250416,7 @@
   "UCzq10XrEF3aA3JZlf_Eg2OQ"
  ],
  "lastRun": {
-  "rekhta": "2026-12-28",
+  "rekhta": "2026-12-29",
   "samalochan": "2026-12-29",
   "sadaneera": "2026-12-29",
   "nayapath": "2026-12-29",
