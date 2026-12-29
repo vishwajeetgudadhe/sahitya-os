@@ -918,6 +918,92 @@ button,.btn,.chip,.cat,.sb,.seg,.seg button,.seg2,.dtab,input,textarea,select,.l
 .ptslide{scroll-padding-inline:16px}
 .wrstat[hidden]{display:none}
 
+/* ================= आजची उजळणी: flashcards (29 Dec 2026) =================
+   a printed index card on ivory: one word or one line, big Tiro type, a thin inner rule; four answers below */
+.fchead h1{margin-bottom:4px}
+.fcdots{display:flex;align-items:center;gap:6px;margin:12px 0 14px;flex-wrap:wrap}
+.fcdots i{width:24px;height:4px;border-radius:2px;background:rgba(29,36,32,.14)}
+.fcdots i.on{background:var(--brass)}
+.fcdots i.cur{background:rgba(47,93,74,.42)}
+.fcstreak{margin-left:auto;font:600 12.5px/1 var(--sans);color:var(--brass)}
+.fccard{position:relative;display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:290px;padding:28px 22px 22px;background:#fffdf6;border:1px solid var(--line);border-radius:4px;box-shadow:var(--lift);overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+.fccard::before{content:'';position:absolute;inset:7px;border:1px solid rgba(29,36,32,.07);border-radius:2px;pointer-events:none}
+.fccard[data-a]{cursor:pointer}
+.fccard.back{animation:fcin .22s ease-out}
+@keyframes fcin{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fccard.back{animation:none}}
+.fccard.wait{align-items:center;min-height:200px}
+.fctag{margin:0;font:600 11.5px/1.35 var(--sans);letter-spacing:.05em;color:var(--ink3);text-align:center}
+.fcw{margin:6px 0 0;font:400 46px/1.15 var(--serif);color:var(--ink);text-align:center}
+.fcctx{margin:0;font:400 17px/1.6 var(--serif);color:var(--ink2);text-align:center}
+.fcctx b{color:var(--ink);font-weight:600}
+.fchint{margin:10px 0 0;text-align:center;font:500 13px/1.3 var(--sans);color:var(--ink3)}
+.fcmean{margin:4px 0;font:400 21px/1.5 var(--serif);color:var(--ink);text-align:center}
+.fcmean.big{font-size:24px;line-height:1.45}
+.fcnote{margin:0;text-align:center;font:500 13.5px/1.45 var(--sans);color:var(--ink2)}
+.fcex{margin:0;text-align:center;font:italic 400 16.5px/1.5 var(--serif);color:var(--ink2)}
+.fcpass{margin:0;font:400 21px/1.8 var(--serif);color:var(--ink)}
+.fcsrc{margin:2px 0 0;font:500 13px/1.4 var(--sans);color:var(--ink3);text-align:right}
+.fcblank{display:inline-block;min-width:4.4em;height:1.05em;margin:0 .22em;border-bottom:2px solid var(--brass);vertical-align:-.12em}
+.fchl{background:rgba(47,93,74,.13);color:var(--ink);padding:0 .14em;border-radius:2px;box-shadow:inset 0 -2px 0 var(--brass)}
+.fcgr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 2px}
+.fcgr button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 4px;min-height:60px}
+.fcgr button b{font:600 15.5px/1.1 var(--sans)}
+.fcgr button small{font:500 11.5px/1.15 var(--sans);opacity:.78}
+.fcch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 2px}
+.fcch.one{grid-template-columns:1fr}
+.fcch button{min-height:62px;padding:10px 8px;font:400 21px/1.25 var(--serif);background:#fffdf7;border:1px solid var(--line2);color:var(--ink);overflow-wrap:anywhere}
+.fcch.one button{font:600 15.5px/1.2 var(--sans)}
+.fcch button.ok{background:#e3ede5;border-color:#2f5d4a;color:#1f4536}
+.fcch button.no{background:#f4e3dc;border-color:#a3402c;color:#7a2e1f;text-decoration:line-through;text-decoration-thickness:1px}
+.fcch button:disabled{opacity:1;cursor:default}
+.fcch button:disabled:not(.ok):not(.no){opacity:.45}
+.fcres{margin:12px 0 0;font:500 15px/1.4 var(--sans);color:#2f5d4a;text-align:center}
+.fcres.no{color:#8a3b2a}
+.fcres b{font-size:19px;font-weight:600}
+.fcnav{justify-content:center;margin-top:10px;gap:10px}
+.fcnav .btn{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px}
+.fcoff{margin:8px 0 0;text-align:center}
+.fcoff .quiet{font-size:12.5px;color:var(--ink3);min-height:36px}
+.fcdone{padding:24px 20px;text-align:center;background:#fffdf6;border:1px solid var(--line);border-radius:4px;box-shadow:var(--lift)}
+.fcdone p{margin:4px 0}
+.fcbig{margin:0 0 6px!important;font:400 28px/1.2 var(--serif);display:flex;align-items:center;justify-content:center;gap:8px}
+.fcbig .bi{width:26px;height:26px;color:var(--brass)}
+.fcdone .row{justify-content:center;margin-top:12px}
+.fcempty{padding:26px 20px;text-align:center;border:1px dashed var(--line2);border-radius:4px}
+.fcempty .serif{font-size:22px;margin:0 0 6px}
+.fcline{margin-top:18px;padding:18px 18px 16px;background:#fffdf6;border:1px solid var(--line);border-radius:4px}
+.fcline h2{margin:0 0 8px}
+.fclw{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+.fclw b{font:400 28px/1.2 var(--serif)}
+.fclw .quiet{margin-left:auto;min-height:36px}
+.fcline textarea{width:100%;box-sizing:border-box;font:400 19px/1.5 var(--serif);min-height:66px}
+.fcmy{margin:4px 0;padding:6px 0 6px 14px;border-left:3px solid var(--brass);font-size:20px;line-height:1.55}
+.fcset .fcrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.fcset .fcrow>.note{min-width:52px}
+.fcwhole{margin:10px 0 0;padding:8px 12px;border:1px solid var(--line);border-radius:3px;background:#fffdf7}
+.fcwhole summary{font:600 13.5px/1.3 var(--sans);color:var(--ink2);cursor:pointer}
+.fcwhole p{margin:8px 0 2px;font-size:18px;line-height:1.7}
+.fcgr .pri small{opacity:.85}
+.fch3{margin:16px 0 4px;font-size:16px}
+.fcold{margin-top:8px}
+.fclines .fcl1{padding:10px 0;border-bottom:1px solid var(--line)}
+.fclines .fcl1 p.serif{margin:0;font-size:18px;line-height:1.55}
+.fclines .fcl1 .note{margin:4px 0 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fclines .fcl1 .quiet{min-height:32px;padding:0 6px}
+/* on Home */
+.fctile{display:flex;align-items:center;gap:12px;margin:16px 0 4px;padding:14px;background:#fffdf6;border:1px solid var(--line);border-radius:4px;color:var(--ink);text-decoration:none;box-shadow:var(--lift)}
+.fctile .fcti{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:3px;background:rgba(47,93,74,.1);color:var(--brass)}
+.fctile .fcti .bi{width:22px;height:22px}
+.fctile .fctx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.fctile .fctx b{font:400 19px/1.2 var(--serif)}
+.fctile .fctx small{font:500 13px/1.3 var(--sans);color:var(--ink3)}
+.fctile .bi.end{color:var(--ink3);width:18px;height:18px;flex:none}
+.fcmini{display:flex;gap:3px;flex:none}
+.fcmini i{width:6px;height:6px;border-radius:50%;background:rgba(29,36,32,.16)}
+.fcmini i.on{background:var(--brass)}
+.fctile.fin .fcti{background:#e3ede5}
+
 </style>
 <header class="topbar">
  <a class="brand" href="#today"><span class="bw">साहित्य</span><span class="bd" id="tag">भेटींची वही</span></a>
@@ -1059,7 +1145,7 @@ const RT = Object.fromEntries(RTYPES.map(r => [r[0], {cls: r[1], m: r[2], e: r[3
 const rtName = k => k.startsWith('link:') ? roleName(k.slice(5)) : RT[k] ? tt(RT[k].m, RT[k].e) : k;
 const CLS = {src: ['स्रोतांनी नोंदलेलं', 'documented by a source'], critic: ['कोणाच्या तरी मते', 'according to someone'], you: ['तुम्ही जोडलेलं', 'yours'], ai: ['यंत्राची सूचना', 'machine suggestion']};
 const DANGERS = [['influence', 'मोठ्या लेखकांच्या अतिप्रभावाखाली जाणं', 'becoming too influenced by great writers'], ['shallow', 'वैचारिक उथळपणा', 'becoming intellectually shallow'], ['predictable', 'राजकीयदृष्ट्या अपेक्षित होणं', 'becoming politically predictable'], ['hoarding', 'ज्ञान साठत जाणं, मूळ लेखन न होणं', 'accumulating knowledge without producing original work']];
-const KINDS = ['enc', 'ent', 'dos', 'tr', 'trail', 'exp', 'vid', 'work', 'word', 'craft', 'read', 'person', 'copy', 'voices', 'motif', 'wjour', 'concept', 'ilink', 'asrch', 'rpos'];
+const KINDS = ['enc', 'ent', 'dos', 'tr', 'trail', 'exp', 'vid', 'work', 'word', 'craft', 'read', 'person', 'copy', 'voices', 'motif', 'wjour', 'concept', 'ilink', 'asrch', 'rpos', 'fc'];
 
 /* ================= store ================= */
 const S = {real: new Map(), demo: null, pending: new Map(), failed: new Map(), retryT: 0, retryDelay: 15000, mode: 'starting', db: null, uid: null, col: {}, metaRef: null, remoteUp: new Map(), uploaded: {}, synced: {}, writing: new Set(), dirty: new Map(), err: null, loading: false, slow: false, revoked: false, assets: null, sample: null, sampleImg: false, sampleOff: false, downloads: null, dict: null, ver: 0, localCount: 0, busy: new Set(), radar: new Map(), radarOn: false, radarErr: null, canAdmin: false, user: null, cfgT: 0};
@@ -1435,7 +1521,7 @@ function route(){
   try { h = decodeURIComponent((location.hash || '').slice(1)); } catch (e) {}
   const m = /^(enc|ent|dos|tr|trail|video|work|vet|ctrail|rd|pp|cp|vo|mood|wr|pz)-([A-Za-z0-9_-]+)$/.exec(h);
   if (m) return {name: m[1], arg: m[2], key: h};
-  const n = ['today', 'library', 'bin', 'writers', 'surprise', 'home', 'archive', 'return', 'discover', 'tube', 'social', 'reading', 'graph', 'trails', 'atlas', 'entities', 'workshop', 'ghazal', 'craft', 'lab', 'words', 'voice', 'dossiers', 'charter', 'data', 'close', 'arts', 'shelf', 'lives', 'mags', 'essays', 'know', 'phil', 'people', 'daily', 'find', 'copies', 'cpnew', 'unread', 'recall', 'ideas', 'style', 'voices', 'motifs', 'refs', 'authors', 'wjour'].includes(h) ? h : 'today';
+  const n = ['today', 'cards', 'library', 'bin', 'writers', 'surprise', 'home', 'archive', 'return', 'discover', 'tube', 'social', 'reading', 'graph', 'trails', 'atlas', 'entities', 'workshop', 'ghazal', 'craft', 'lab', 'words', 'voice', 'dossiers', 'charter', 'data', 'close', 'arts', 'shelf', 'lives', 'mags', 'essays', 'know', 'phil', 'people', 'daily', 'find', 'copies', 'cpnew', 'unread', 'recall', 'ideas', 'style', 'voices', 'motifs', 'refs', 'authors', 'wjour'].includes(h) ? h : 'today';
   return {name: n === 'data' ? 'charter' : n, arg: n === 'data' ? 'data' : null, key: n};
 }
 /* five tabs at the bottom (29 Dec 2026): today, the inbox, watch & listen, writers, and the library (reading, writing and the notebook) */
@@ -9195,6 +9281,521 @@ FIELD_HOOK.push(el => { if (/^pzQ/.test(el.id)){ S.pzN = 30; paint(); } });
     return `<div class="hsec"><h2>${esc(tt('लेखक', 'Writers'))}</h2><a class="more" href="#writers">${esc(tt('सगळे', 'All'))}${bookIcon('chev')}</a></div><div class="ptslide">${out.join('')}</div>`;
   };
 }
+
+/* ---- 49zc-cards.js ---- */
+/* ================= आजची उजळणी: flashcards from what you saved (29 Dec 2026) =================
+   Two drills you chose: word ↔ meaning (both ways) and "guess the poet's word" in the lines you clipped; then one line of
+   your own with a word from today's cards. Five cards a day unless you change it.
+   Cards come from this phone (शब्दसंपदा, your clippings, बिंबांची वही, and Bimbkosh if the phone shares its storage) and
+   from your Google Docs, read back through the Google script (version 14 or later; reading never changes a Doc).
+   The schedule and your lines live in one notebook record (kind 'fc'), which goes into exports; what came from the Docs is
+   kept on the phone as a cache and can always be read again. */
+const FC_ID = 'fcstate', FC_IV = [0, 2, 4, 8, 16, 35, 80, 180, 365], FC_LINECATS = ['poem', 'quote', 'sentence', 'conversation', 'character'];
+const FC = {docs: null, docsP: null, mean: null, deck: null, key: '', pull: {busy: false, n: 0, of: 0, err: ''}, old: +lsGet('fc.old') || 0, building: false, bkIdx: undefined, view: null, linesAll: false, none: '', pullT: 0, tk: new Map()};
+const fcGet = () => items().get(FC_ID) || {id: FC_ID, kind: 'fc', v: 1, st: {}, day: null, set: {per: 5, off: {}}, lines: [], streak: {d: '', n: 0}};
+function fcSave(fn){ const x = clone(fcGet()); x.id = FC_ID; x.kind = 'fc'; x.st = x.st || {}; x.set = Object.assign({per: 5, off: {}}, x.set); x.lines = x.lines || []; x.streak = x.streak || {d: '', n: 0}; fn(x); save(x); }
+const fcPer = () => { const p = +((fcGet().set || {}).per); return [5, 10, 20].includes(p) ? p : 5; };
+const fcOff = () => (fcGet().set || {}).off || {};
+
+/* ---------- words: the meaning a card shows, looked up once and remembered on the phone ---------- */
+async function fcDocsLoad(){ if (FC.docs) return FC.docs; if (!FC.docsP) FC.docsP = ready.then(() => IDB.getMedia('fc.docs.v1')).then(x => { FC.docs = x && x.docs ? x : null; if (!FC.mean) return fcMeanLoad(); }).catch(() => null).then(() => FC.docs); return FC.docsP; }
+async function fcMeanLoad(){ if (FC.mean) return FC.mean; let m = null; try { await ready; m = await IDB.getMedia('fc.mean.v1'); } catch (e) {} FC.mean = FC.mean || (m && typeof m === 'object' ? m : {}); return FC.mean; }
+let fcMeanT = 0; const fcMeanSave = () => { clearTimeout(fcMeanT); fcMeanT = setTimeout(() => { try { IDB.putMedia('fc.mean.v1', FC.mean || {}); } catch (e) {} }, 800); };
+const fcWait = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), new Promise(r => setTimeout(() => r(null), ms))]);
+async function fcBkIdx(){
+  if (FC.bkIdx !== undefined) return FC.bkIdx;
+  FC.bkIdx = null;
+  try {
+    const j = await bkGet('idx.json'); if (!j || !Array.isArray(j.w)) return null;
+    const map = new Map(), mi = {};
+    j.w.forEach((row, si) => { const fi = j.subs[si][0], f = j.fams[fi]; row.forEach(x => { const m = mi[fi] || 0; if (!map.has(x[0])) map.set(x[0], [f[0], m, f[2]]); mi[fi] = m + 1; }); });
+    FC.bkIdx = map;
+  } catch (e) {}
+  return FC.bkIdx;
+}
+async function fcBkMean(w){ const ix = await fcBkIdx(), h = ix && ix.get(w); if (!h) return null; const m = await bkGet('m/' + h[0] + '.json'), r = m && m[h[1]]; return r && r[0] ? {mean: String(r[0]), ex: String(r[1] || ''), syn: String(r[2] || ''), fam: h[2]} : null; }
+async function fcMeaning(c){
+  await fcMeanLoad();
+  if (FC.mean[c.k]) return FC.mean[c.k];
+  const s = scriptOf(c.w), hiur = c.lang === 'hi' || c.lang === 'ur'; let r = null;
+  if (s === 'Deva' && !hiur) r = await fcWait(fcBkMean(c.w), 6000);
+  if (!r){
+    const L = c.lang && c.lang !== 'und' ? c.lang : s === 'Arab' ? 'ur' : s === 'Latn' ? 'en' : 'mr', st = {w: c.w, s, L, res: {}};
+    try {
+      if (s === 'Deva'){ const [wn, sk, pl] = await Promise.all([fcWait(wnFind(L === 'mr' ? mrForms(c.w) : hiForms(c.w), L === 'mr' ? 'm' : 'h'), 6000), L === 'mr' ? fcWait(skFind(mrForms(c.w)), 6000) : null, fcWait(plattsFind(hiForms(c.w), 'Deva'), 6000)]); st.res = {wn, sk, pl}; }
+      else if (s === 'Arab') st.res.pl = await fcWait(plattsFind([c.w], 'Arab'), 6000);
+      else if (s === 'Latn') st.res.en = await fcWait(enFind(c.w), 6000);
+      const g = bestGloss(st); if (g) r = {mean: g};
+    } catch (e) {}
+  }
+  if (!r && s === 'Deva' && hiur) r = await fcWait(fcBkMean(c.w), 6000);
+  if (r && r.mean){ FC.mean[c.k] = r; fcMeanSave(); }
+  return r;
+}
+const fcMeanOf = c => c.mean || (FC.mean && FC.mean[c.k] && FC.mean[c.k].mean) || '';
+
+/* ---------- what the Docs hold, by the name of each Doc ---------- */
+function fcDocClass(d){
+  const n = String(d.name || ''), app = n.indexOf('साहित्य OS · ') === 0 ? 'so' : n.indexOf('बिंबकोश · ') === 0 ? 'bk' : '', sec = app ? n.replace(/^(साहित्य OS|बिंबकोश) · /, '') : n;
+  const lang = /मराठी/.test(sec) ? 'mr' : /ठरायचं/.test(sec) ? '' : /हिंदी/.test(sec) ? 'hi' : /उर्दू/.test(sec) ? 'ur' : /English/.test(sec) ? 'en' : '';
+  if (d.k === 'index' || /अनुक्रमणिका/.test(n)) return {t: 'skip'};
+  if (d.k === 'main') return {t: 'main'};
+  if (/^(शब्दसंपदा|अपरिचित शब्द)/.test(sec)) return {t: 'words', app, lang, sec};
+  if (app === 'so' && ['कविता', 'अवतरणं', 'साहित्यिक उतारे'].includes(sec)) return {t: 'lines', app, sec};
+  if (app === 'so' && sec === 'बिंबांची वही') return {t: 'motifs', app, sec};
+  if (!app && (d.items ? !d.items.some(x => /^[ew]_/.test(x.k)) : true)) return {t: n ? 'plain' : 'unknown'};
+  return {t: 'skip', app, sec};
+}
+/* "word — meaning" (also – - :), the word short */
+function fcWordLine(t){ const m = /^\s*([^—–:\-\n]{1,40}?)\s+[—–-]\s+(.+)$/.exec(String(t || '')) || /^\s*([^:\n]{1,40}?)\s*:\s+(.+)$/.exec(String(t || '')); if (!m) return null; const w = m[1].trim(); if (!w || w.split(/\s+/).length > 4) return null; return [w, m[2].trim().slice(0, 300)]; }
+
+/* ---------- Bimbkosh, when this phone lets the two apps share storage ---------- */
+function fcBkLocal(){
+  const o = {words: [], lex: {}, apar: [], sig: ''};
+  try { const v = JSON.parse(localStorage.getItem('bimbkosh.vahi.v1') || 'null'); if (v && Array.isArray(v.words)){ o.words = v.words.filter(w => typeof w === 'string'); o.lex = v.lex && typeof v.lex === 'object' ? v.lex : {}; } } catch (e) {}
+  try { const k = JSON.parse(localStorage.getItem('bimbkosh.kavya.v1') || 'null'); if (k && Array.isArray(k.apar)) o.apar = k.apar.filter(x => x && typeof x.w === 'string'); } catch (e) {}
+  o.sig = o.words.length + '.' + o.apar.length;
+  return o;
+}
+
+/* ---------- words and passages: tokens, strong words, the hidden word and three look-alikes ---------- */
+const FC_STOP = new Set([...STOP, ...STOPW, ...('च्या ला ने ही सुद्धा मात्र जरा तरी नव्हे तुझा तुझी तुझे तुझ्या माझ्या त्याच्या तिच्या आपल्या कसे काही कोणी कोण जेव्हा इथे तिथे जिथे असते असतो असता असती होतो होती झाले झाला झाली केले केला केली करून देऊन घेऊन म्हणजे म्हणाला म्हणाली सारखा सारखी सारखे पेक्षा साठी कडे कडून पर्यंत मधून वरून खाली आत बाहेर जवळ दूर अशा अशी तशी तसे तसा जसा जशी जसे मग पुन्हा परत नेहमी कधीच काहीच सगळे सगळ्या प्रत्येक इतका इतकी इतके किती तितका एका एकदा तिचा तिची त्यांना त्याला तिला मला तुला आम्हाला आपल्याला त्यांच्या ' +
+  'कि तक यहाँ वहाँ कहाँ जब तब अब कभी सब कुछ कोई किसी अपना अपनी अपने मेरा मेरी मेरे तेरा तेरी तेरे उनका उनकी उनके इसका उसका हुआ हुई हुए होना होता होती होते गया गई गए रहा रही रहे करके लिए बहुत ना मत ऐसा वैसा जैसा वो ये इक मिरा मिरी मिरे तिरा तिरी तिरे जिस जिसे जिन उन्हें इन्हें हम तू मैं कर दिया किया ' +
+  'اور کے کی کا میں ہے ہیں سے کو نے پر یہ وہ بھی تو ہی نہ نہیں تھا تھی تھے جو کہ اک ایک کیا ہو ہوا ہوئی اب جب تب کب سب کچھ کوئی میرا میری مرا مری ترا تری تیرا تیری اپنا اپنی ان اس یہاں وہاں کہاں ہم تم ' +
+  'i me my we our you your he him his she her it its they them their what which who whom these those am were been being have has had do does did but if because until while about against between into through during before after above below from up down out off over under again further then once here there when where why how all any both each few more most other some such nor not only own same than too very can will just should now upon thee thou thy').split(' ')]);
+const fcAks = w => (String(w).match(/[\u0904-\u0939\u0958-\u0961\u0972-\u097F]|[\u0620-\u064A\u066E-\u06D3]|[A-Za-zÀ-ɏ]/g) || []).length;
+function fcToks(text){
+  const out = [], re = /[\p{L}\p{M}\u200c\u200d']+/gu; let m;
+  while ((m = re.exec(text))){ let w = m[0], s = m.index; const a = w.length; w = w.replace(/^'+/, ''); s += a - w.length; w = w.replace(/'+$/, ''); if (w) out.push({w, s, e: s + w.length}); }
+  return out;
+}
+function fcStrong(w){
+  const s = scriptOf(w), k = nkey(w), n = fcAks(w);
+  if (!s || FC_STOP.has(k) || /\d/.test(w)) return false;
+  return s === 'Latn' ? n >= 4 : s === 'Arab' ? n >= 3 : n >= 2 && w.length >= 3;
+}
+function fcCands(text, saved){
+  const toks = fcToks(text), cnt = new Map();
+  toks.forEach(t => cnt.set(nkey(t.w), (cnt.get(nkey(t.w)) || 0) + 1));
+  return toks.map((t, i) => {
+    if (!fcStrong(t.w)) return null;
+    const after = text.slice(t.e, t.e + 4), before = text.slice(Math.max(0, t.s - 3), t.s), latn = scriptOf(t.w) === 'Latn';
+    const lineEnd = /^[\s,.;:!?।॥'"”’)\-—]*(\n|$)/.test(text.slice(t.e, t.e + 6)), first = i === 0 || /[.!?।॥\n]\s*$/.test(before);
+    let sc = Math.min(fcAks(t.w), 6) * (latn ? 0.5 : 1) + (cnt.get(nkey(t.w)) === 1 ? 1 : -4) + (lineEnd ? 0.8 : 0) + (saved && saved.has(nkey(t.w)) ? 2 : 0);
+    if (latn && /^[A-Z]/.test(t.w) && !first) sc -= 3;
+    return Object.assign({sc, i}, t);
+  }).filter(Boolean).sort((a, b) => b.sc - a.sc || a.i - b.i);
+}
+const fcTokM = t => { let r = FC.tk.get(t); if (!r){ r = fcToks(t); if (FC.tk.size > 6000) FC.tk.clear(); FC.tk.set(t, r); } return r; };
+const fcClozeable = t => { t = String(t || ''); if (t.length < 12) return false; const k = fcTokM(t); return k.length >= 4 && k.length <= 600 && k.some(x => fcStrong(x.w)); };
+/* the lines around the hidden word: the line before and after it in a poem, the sentence (or two) in prose */
+function fcWindow(text, tok){
+  let a = 0, b = text.length;
+  if (/\n/.test(text.trim())){
+    const L = []; let p = 0; for (const ln of text.split('\n')){ L.push([p, p + ln.length, ln]); p += ln.length + 1; }
+    const li = L.findIndex(x => tok.s >= x[0] && tok.s <= x[1]); let i0 = li, i1 = li;
+    if (li > 0 && L[li - 1][2].trim()) i0 = li - 1;
+    if (li < L.length - 1 && L[li + 1][2].trim()) i1 = li + 1;
+    if (i0 === li && i1 < L.length - 1 && L[i1 + 1][2].trim() && i1 - i0 < 2) i1++;
+    if (i1 === li && i0 > 0 && L[i0 - 1][2].trim() && i1 - i0 < 2) i0--;
+    a = L[i0][0]; b = L[i1][1];
+  } else {
+    const re = /[^.!?।॥]+[.!?।॥]*["'”’]?\s*/g; let m; const S2 = [];
+    while ((m = re.exec(text))) S2.push([m.index, m.index + m[0].length]);
+    const si = S2.findIndex(x => tok.s >= x[0] && tok.s < x[1]);
+    if (si >= 0){ a = S2[si][0]; b = S2[si][1]; if (b - a < 70){ if (S2[si + 1]) b = S2[si + 1][1]; else if (S2[si - 1]) a = S2[si - 1][0]; } }
+  }
+  let before = text.slice(a, tok.s), after = text.slice(tok.e, b);
+  if (before.length > 170) before = '…' + before.slice(before.length - 160).replace(/^\S*\s/, '');
+  if (after.length > 170) after = after.slice(0, 160).replace(/\s\S*$/, '') + '…';
+  return {before: before.replace(/^\s+/, ''), after: after.replace(/\s+$/, '')};
+}
+function fcLooks(ans, lang, exclude, seed){
+  const s = scriptOf(ans), pool = (FC.deck && FC.deck.pool[s]) || [], a = fcAks(ans), l1 = ans.slice(-1), l2 = ans.slice(-2), rnd = seeded(seed), ak = nkey(ans);
+  const out = [], sc = [];
+  for (const p of pool){ const k = nkey(p.w); if (k === ak || exclude.has(k)) continue; const d = Math.abs(fcAks(p.w) - a); sc.push([p.w, (d <= 1 ? 2 : d <= 2 ? 1 : 0) + (p.w.slice(-2) === l2 ? 1.5 : p.w.slice(-1) === l1 ? 0.8 : 0) + (lang && p.l === lang ? 1 : 0) + rnd() * 1.4]); }
+  sc.sort((x, y) => y[1] - x[1]);
+  for (const [w] of sc){ if (out.length >= 3) break; if (!out.some(o => nkey(o) === nkey(w))) out.push(w); }
+  return out;
+}
+
+/* ---------- the deck: every card the saved material can make ---------- */
+function fcDeck(){
+  let sig = 0, up = ''; for (const x of items().values()) if (x.kind === 'word' || x.kind === 'enc' || x.kind === 'motif'){ sig++; if ((x.up || '') > up) up = x.up || ''; }
+  const bk = fcBkLocal(), key = sig + ':' + up + '|' + (FC.docs ? FC.docs.at : 0) + '|' + bk.sig + '|' + JSON.stringify(fcOff());
+  if (FC.deck && FC.key === key) return FC.deck;
+  const words = new Map();
+  const put = (w, o) => {
+    w = String(w || '').trim(); if (!w || w.length > 60 || !/\p{L}/u.test(w)) return;
+    const k = nkey(w), x = words.get(k) || {k, w, mean: '', note: '', ctx: '', lang: '', srcs: [], created: '', star: 0};
+    for (const f of ['mean', 'note', 'ctx', 'lang', 'created', 'id', 'box', 'due', 'href', 'hn']) if (o[f] && !x[f]) x[f] = o[f];
+    if (o.src && !x.srcs.includes(o.src)) x.srcs.push(o.src); if (o.star) x.star = Math.max(x.star, +o.star || 0);
+    words.set(k, x);
+  };
+  for (const w of all('word')) put(w.w, {mean: clip(w.mean || '', 220), note: w.note, ctx: w.ctx, lang: typeof wordLang === 'function' ? (wordLang(w) === '?' ? w.lang : wordLang(w)) : w.lang, created: w.created, src: 'so', id: w.id, box: w.box, due: w.due, hn: (w.hist || []).length, href: '#words'});
+  for (const w of bk.words){ const lx = bk.lex[w] || {}; put(w, {note: lx.note || '', ctx: lx.where || '', src: 'bk', star: lx.s || 0, lang: 'mr'}); }
+  for (const a of bk.apar) put(a.w, {mean: a.m, ctx: a.where, src: 'apar', created: a.at, lang: 'mr'});
+  const lines = [], seen = new Set(), D = FC.docs;
+  if (D){
+    for (const [id, list] of Object.entries(D.lists || {})) if (Array.isArray(list)){ const bkl = /^bk/.test(id); for (const x of list) if (x && x.w) put(x.w, bkl ? {note: x.m || '', src: 'bk', lang: 'mr'} : {mean: x.m || '', src: 'doc'}); }
+    for (const d of Object.values(D.docs || {})){
+      const c = fcDocClass(d);
+      if (c.t === 'words' || c.t === 'plain') for (const it of d.items || []){ if (c.t === 'words' && !/^w_/.test(it.k)) continue; const p = fcWordLine(it.t); if (p) put(p[0], {mean: p[1], src: c.app === 'bk' ? 'apar' : 'doc', lang: c.lang}); }
+    }
+  }
+  /* passages for "guess the poet's word" */
+  const saved = new Set(words.keys());
+  const cite = e => { const c = cur(e), s = (e.srcs || []).find(x => x && !x.del && x.cite); return clip((s && s.cite) || c.where || '', 140); };
+  for (const e of all('enc')){ if (!FC_LINECATS.includes(e.cat)) continue; const c = cur(e), t = String(c.text || '').trim(); if (!fcClozeable(t)) continue; seen.add(e.id); lines.push({key: e.id, text: t, cite: cite(e), cat: e.cat, href: '#enc-' + e.id, created: e.created, lang: c.lang || '', star: e.star || 0}); }
+  for (const m of all('motif')){ const t = String(m.quote || '').trim(); if (!fcClozeable(t)) continue; seen.add(m.id); lines.push({key: m.id, text: t, cite: clip(m.src || '', 140), cat: 'motif', img: m.name || '', href: '#motifs', created: m.created, lang: ''}); }
+  if (D) for (const d of Object.values(D.docs || {})){
+    const c = fcDocClass(d); if (c.t !== 'lines' && c.t !== 'motifs') continue;
+    const best = new Map();
+    for (const it of d.items || []){ if (!/^e_/.test(it.k)) continue; const base = it.k.replace(/__[0-9a-f]{8}$/, ''), b = best.get(base); if (!b || it.i < b.i) best.set(base, it); }
+    for (const [base, it] of best){
+      const lid = base.replace(/^e_(e_)?/, ''); if (seen.has(lid) || items().get(lid)) continue;
+      let t = String(it.t || ''), cat = c.sec === 'कविता' ? 'poem' : c.sec === 'अवतरणं' ? 'quote' : 'sentence', img = '';
+      if (c.t === 'motifs'){ const ls = t.split('\n'); img = (ls[0] || '').split(' — ')[0]; t = ls[1] || ''; cat = 'motif'; }
+      t = t.trim(); if (!fcClozeable(t)) continue; seen.add(lid);
+      lines.push({key: 'd' + lid, text: t, cite: clip(String(it.s || '').replace(/\s*·\s*सुधारित\s*$/, ''), 140), cat, img, href: '', created: '', lang: ''});
+    }
+  }
+  /* look-alikes for the choices: saved words and strong words from the passages, by script */
+  const pool = {Deva: [], Arab: [], Latn: []}, inPool = new Set();
+  const addP = (w, l) => { const s = scriptOf(w), k = nkey(w); if (!pool[s] || inPool.has(k) || !fcStrong(w) || pool[s].length > 4000) return; inPool.add(k); pool[s].push({w, l: l || ''}); };
+  for (const x of words.values()) addP(x.w, x.lang);
+  for (const L of lines) for (const t of fcTokM(L.text)) addP(t.w, L.lang);
+  const cards = [];
+  for (const x of words.values()){ const base = {k: x.k, w: x.w, mean: x.mean, note: x.note, ctx: x.ctx, lang: x.lang, srcs: x.srcs, created: x.created, star: x.star, href: x.href, box: x.box, due: x.due, hn: x.hn, sid: x.id}; cards.push(Object.assign({id: 'w|' + x.k, t: 'w', fam: x.srcs.length === 1 && (x.srcs[0] === 'bk' || x.srcs[0] === 'apar') ? 'bk' : 'w'}, base)); cards.push(Object.assign({id: 'r|' + x.k, t: 'r', fam: x.srcs.length === 1 && (x.srcs[0] === 'bk' || x.srcs[0] === 'apar') ? 'bk' : 'w'}, base)); }
+  for (const L of lines) cards.push(Object.assign({id: 'c|' + L.key, t: 'c', fam: 'c'}, L));
+  const byId = new Map(cards.map(c => [c.id, c]));
+  FC.deck = {cards, byId, pool, saved, nWords: words.size, nLines: lines.length, nBk: cards.filter(c => c.t === 'w' && c.fam === 'bk').length};
+  FC.key = key;
+  return FC.deck;
+}
+/* a card's schedule: [step, due day, times seen, times forgotten, last day, set aside]; a word practised in the old शब्दस्मरण keeps its step */
+function fcSt(c, st){ st = st || fcGet().st || {}; const s = st[c.id]; if (s) return s; if (c.t === 'w' && c.hn && c.due && c.box) return [Math.min(8, +c.box || 1), c.due, c.hn, 0, '', 0]; return null; }
+function fcNext(s, g){
+  const box0 = s ? +s[0] || 0 : 0; let box, days;
+  if (g === 0){ box = 1; days = 1; } else if (g === 1){ box = Math.max(1, box0); days = Math.max(1, Math.round(FC_IV[box] / 2)); }
+  else if (g === 2){ box = Math.min(8, box0 + 1); days = FC_IV[box]; } else { box = Math.min(8, box0 + 2); days = FC_IV[box]; }
+  return [box, ymd(Date.now() + days * DAY), (s ? +s[2] || 0 : 0) + 1, (s ? +s[3] || 0 : 0) + (g === 0 ? 1 : 0), today(), 0];
+}
+function fcIvLabel(days){
+  if (days <= 1) return tt('उद्या', 'tomorrow');
+  if (days < 7) return tt(`${fnum(days)} दिवसांनी`, `in ${days} days`);
+  if (days < 30){ const w = Math.round(days / 7); return tt(w === 1 ? 'आठवड्याने' : `${fnum(w)} आठवड्यांनी`, w === 1 ? 'in a week' : `in ${w} weeks`); }
+  if (days < 330){ const m = Math.round(days / 30); return tt(m === 1 ? 'महिन्याने' : `${fnum(m)} महिन्यांनी`, m === 1 ? 'in a month' : `in ${m} months`); }
+  return tt('वर्षाने', 'in a year');
+}
+const fcDaysTo = d => { const p = parseYmd(d); return p ? Math.max(1, Math.round((p.getTime() - parseYmd(today()).getTime()) / DAY)) : 1; };
+/* which cards can be shown: a word needs a meaning, and its reverse waits until you know it once */
+function fcReady(c, st){
+  const off = fcOff(); if (off[c.fam]) return false;
+  const s = fcSt(c, st); if (s && s[5]) return false;
+  if (c.t === 'r'){ const f = st['w|' + c.k] || (c.hn && c.due && c.box ? [c.box] : null); if (!f || (+f[0] || 0) < 2) return false; }
+  return true;
+}
+/* today's cards: what is due first (most overdue first), then new ones by how fresh and how marked they are; families take turns */
+async function fcPick(n, exclude){
+  await fcDocsLoad(); await fcMeanLoad();
+  const deck = fcDeck(), st = fcGet().st || {}, t = today(), rnd = seeded('fc:' + t + ':' + exclude.size);
+  const due = [], fresh = [];
+  for (const c of deck.cards){
+    if (exclude.has(c.id) || !fcReady(c, st)) continue;
+    const s = fcSt(c, st);
+    if (s){ if (s[1] <= t) due.push([c, s]); continue; }
+    const age = c.created ? (Date.now() - new Date(c.created).getTime()) / DAY : 999;
+    const pr = (age < 30 ? 3 - age / 15 : 0) + (+c.star || 0) * 0.8 + (c.t === 'r' ? 1.5 : 0) + (c.t === 'c' && (c.cat === 'poem' || c.cat === 'quote') ? 0.6 : 0) + (c.t !== 'c' && (c.mean || c.note) ? 0.6 : 0) + rnd() * 2.2;
+    fresh.push([c, pr]);
+  }
+  due.sort((a, b) => a[1][1].localeCompare(b[1][1]) || (+a[1][0] || 0) - (+b[1][0] || 0));
+  fresh.sort((a, b) => b[1] - a[1]);
+  const nNew = due.length >= n ? Math.min(1, fresh.length) : n - due.length;
+  const takeDue = due.slice(0, Math.max(0, n - Math.min(nNew, fresh.length))).map(x => x[0]);
+  /* new cards: families take turns (word, line, Bimbkosh word…) */
+  const lanes = {}; for (const [c] of fresh) (lanes[c.fam === 'bk' ? 'bk' : c.t === 'c' ? 'c' : 'w'] = lanes[c.fam === 'bk' ? 'bk' : c.t === 'c' ? 'c' : 'w'] || []).push(c);
+  const order = ['w', 'c', 'bk'].filter(k => lanes[k] && lanes[k].length), picked = [];
+  /* a word needs a meaning before it can be a card: look it up now (the dictionaries on this site, then Bimbkosh's) */
+  let guard = 0;
+  for (let i = 0; picked.length < Math.min(nNew, fresh.length) && order.some(k => lanes[k].length) && guard < 80; i = (i + 1) % order.length){
+    const c = lanes[order[i]].shift(); if (!c) continue; guard++;
+    if (picked.some(p => p.k && p.k === c.k)) continue;
+    if (c.t !== 'c' && !c.mean){ const r = await fcMeaning(c); if ((!r || !r.mean) && !c.note) continue; }
+    picked.push(c);
+  }
+  const outDue = [];
+  for (const c of takeDue){ if (c.t !== 'c' && !c.mean){ const r = await fcMeaning(c); if ((!r || !r.mean) && !c.note) continue; } outDue.push(c); }
+  /* due first, the new ones mixed in after the first */
+  const out = outDue.slice(0, 1).concat(picked.slice(0, 1), outDue.slice(1), picked.slice(1));
+  return out.slice(0, n).map(c => c.id);
+}
+async function fcEnsureDay(){
+  const fc = fcGet(), t = today();
+  if (fc.day && fc.day.d === t) return;
+  if (!S.demo && S.mode === 'starting') return;   /* the notebook is still loading */
+  if (FC.building) return; FC.building = true; paint();
+  try { await ready; if (S.mode === 'starting' && !S.demo) return; const ids = await fcPick(fcPer(), new Set()); if (!ids.length){ FC.none = t + '|' + FC.key; return; } if (!(fcGet().day && fcGet().day.d === t)) fcSave(x => { x.day = {d: t, ids, i: 0, res: {}, again: [], line: '', wi: 0, n: ids.length}; }); }
+  catch (e) { console.error(e); }
+  finally { FC.building = false; paint(); }
+}
+const fcDayNow = () => { const d = fcGet().day; return d && d.d === today() ? d : null; };
+
+/* ---------- one card on the screen ---------- */
+function fcSetup(c){
+  if (FC.view && FC.view.id === c.id && FC.view.d === today()) return FC.view;
+  const st = fcGet().st || {}, s = fcSt(c, st), day = fcDayNow() || {}, seen = day.res && day.res[c.id] !== undefined, reps = Math.max(0, (s ? +s[2] || 0 : 0) - (seen ? 1 : 0)), v = {id: c.id, d: today(), flip: false, pick: null};
+  if (c.t === 'r'){ const ex = new Set(); v.answer = c.w; v.choices = [c.w].concat(fcLooks(c.w, c.lang, ex, c.id + reps)); }
+  if (c.t === 'c'){
+    const cs = fcCands(c.text, FC.deck ? FC.deck.saved : null); if (!cs.length) return null;
+    const tok = cs[reps % Math.min(3, cs.length)], win = fcWindow(c.text, tok), ex = new Set(fcToks(win.before + ' ' + win.after).map(x => nkey(x.w)));
+    Object.assign(v, {answer: tok.w, before: win.before, after: win.after, choices: [tok.w].concat(fcLooks(tok.w, c.lang, ex, c.id + reps))});
+  }
+  if (v.choices && scriptOf(v.answer) === 'Latn'){ const cap = /^[A-Z]/.test(v.answer); v.choices = v.choices.map((w, i) => i === 0 ? w : cap ? w.charAt(0).toUpperCase() + w.slice(1) : w.charAt(0).toLowerCase() + w.slice(1)); }
+  if (v.choices){ const r = seeded(c.id + ':' + reps + ':' + (day.i || 0)); v.choices = v.choices.map(x => [r(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]); if (v.choices.length < 2) v.flipOnly = true; }
+  FC.view = v; return v;
+}
+const FC_CATN = {poem: ['कवीचा शब्द ओळखा · कविता', "Guess the poet's word · poem"], quote: ['कवीचा शब्द ओळखा · अवतरण', "Guess the poet's word · quote"], motif: ['कवीचा शब्द ओळखा · बिंब', "Guess the poet's word · image"], sentence: ['लेखकाचा शब्द ओळखा · उतारा', "Guess the writer's word · passage"], conversation: ['लेखकाचा शब्द ओळखा · संवाद', "Guess the writer's word · dialogue"], character: ['लेखकाचा शब्द ओळखा · व्यक्तिरेखा', "Guess the writer's word · character"]};
+const FC_LANGN = {mr: ['मराठी', 'Marathi'], hi: ['हिंदी', 'Hindi'], ur: ['उर्दू', 'Urdu'], en: ['इंग्रजी', 'English']};
+const fcSrcName = c => (c.srcs || []).map(s => ({so: tt('शब्दसंपदा', 'Vocabulary'), bk: tt('बिंबकोश', 'Bimbkosh'), apar: tt('अपरिचित शब्द', 'Unfamiliar words'), doc: 'Google Doc'})[s]).filter(Boolean).join(' · ');
+const fcBlank = () => `<span class="fcblank" aria-label="${esc(tt('गाळलेला शब्द', 'missing word'))}"></span>`;
+const fcMark = (ctx, w) => { const e = esc(ctx), we = esc(w); return we && e.includes(we) ? e.split(we).join(`<b>${we}</b>`) : e; };
+const fcHide = (ctx, w) => { const e = esc(ctx), we = esc(w); return we && e.includes(we) ? e.split(we).join(fcBlank()) : ''; };
+function fcGradeRow(c){
+  const s = fcSt(c);
+  return `<div class="fcgr" role="group" aria-label="${esc(tt('किती सहज आठवलं?', 'How easily did it come?'))}">${[[0, 'पुन्हा', 'Again'], [1, 'कठीण', 'Hard'], [2, 'जमलं', 'Good'], [3, 'सहज', 'Easy']].map(([g, m, e]) => `<button type="button" data-a="fcGrade" data-g="${g}" class="${g === 2 ? 'pri' : ''}"><b>${esc(tt(m, e))}</b><small>${esc(g === 0 ? tt('आज पुन्हा', 'again today') : fcIvLabel(fcDaysTo(fcNext(s, g)[1])))}</small></button>`).join('')}</div>`;
+}
+function fcCardHTML(c){
+  const v = fcSetup(c); if (!v) return '';
+  const L = c.lang && FC_LANGN[c.lang] ? tt(FC_LANGN[c.lang][0], FC_LANGN[c.lang][1]) : '', mean = fcMeanOf(c), extra = FC.mean && FC.mean[c.k];
+  const offB = `<p class="fcoff"><button type="button" class="quiet" data-a="fcSetAside">${esc(tt('हे कार्ड पुन्हा नको', 'Don’t show this card again'))}</button></p>`;
+  if (c.t === 'w'){
+    const tag = [tt('शब्द', 'Word'), L, fcSrcName(c)].filter(Boolean).join(' · ');
+    if (!v.flip) return `<div class="fccard" data-a="fcFlip" role="button" tabindex="0" aria-label="${esc(tt('अर्थ दाखवा', 'Show the meaning'))}"><p class="fctag">${esc(tag)}</p><p class="fcw serif" dir="auto"${langAttr(c.lang)}>${esc(c.w)}</p>${c.ctx ? `<p class="fcctx serif" dir="auto"${langAttr(c.lang)}>${fcMark(clip(c.ctx, 220), c.w)}</p>` : ''}<p class="fchint">${esc(tt('आधी अर्थ आठवा, मग टॅप करा', 'Recall the meaning, then tap'))}</p></div>`;
+    return `<div class="fccard back"><p class="fctag">${esc(tag)}</p><p class="fcw serif"${langAttr(c.lang)}>${esc(c.w)}</p><p class="fcmean serif">${esc(mean || c.note || tt('(अर्थ लिहिलेला नाही)', '(no meaning written)'))}</p>${c.note && mean ? `<p class="fcnote">${esc(tt('तुमची टीप: ', 'Your note: ') + c.note)}</p>` : ''}${extra && extra.ex ? `<p class="fcex serif">“${esc(clip(extra.ex, 200))}”</p>` : ''}${extra && extra.syn ? `<p class="fcnote">${esc(tt('जवळचे शब्द: ', 'Near words: ') + clip(extra.syn, 120))}</p>` : ''}${c.ctx ? `<p class="fcctx serif">${fcMark(clip(c.ctx, 220), c.w)}</p>` : ''}</div>${fcGradeRow(c)}${offB}`;
+  }
+  const answered = v.pick !== null && v.pick !== undefined, ok = answered && !v.reveal && v.pick === v.answer;
+  const chs = v.flipOnly ? (answered ? '' : `<div class="fcch one"><button type="button" data-a="fcPick" data-k="${esc(v.answer)}" data-reveal="1">${esc(tt('उत्तर दाखवा', 'Show the answer'))}</button></div>`)
+    : `<div class="fcch" role="group" aria-label="${esc(tt('चार पर्याय', 'Four choices'))}">${v.choices.map(w => `<button type="button" data-a="fcPick" data-k="${esc(w)}" class="serif${answered && w === v.answer ? ' ok' : answered && w === v.pick ? ' no' : ''}"${answered ? ' disabled' : ''}${langAttr(c.lang)}>${esc(w)}</button>`).join('')}</div>`;
+  const res = answered ? `<p class="fcres${ok || v.reveal ? '' : ' no'}" role="status">${ok ? esc(tt('बरोबर! ', 'Right! ')) : v.reveal ? '' : esc(tt('हा शब्द: ', 'The word: '))}<b class="serif">${ok ? '' : esc(v.answer)}</b>${esc(' · ' + fcIvLabel(fcDaysTo((fcGet().st[c.id] || fcNext(null, ok ? 2 : 0))[1])) + ' ' + tt('पुन्हा', 'again'))}</p>
+      ${answered && c.t === 'c' && !c.href ? `<details class="fcwhole"><summary>${esc(tt('संपूर्ण उतारा', 'The whole passage'))}</summary><p class="serif" dir="auto">${esc(c.text).replace(/\n/g, '<br>')}</p></details>` : ''}
+      <div class="row fcnav">${c.href ? `<a class="ghost btn" href="${esc(c.href)}">${esc(c.t === 'c' ? tt('संपूर्ण वाचा', 'Read it whole') : tt('शब्द उघडा', 'Open the word'))}</a>` : ''}<button type="button" class="pri" data-a="fcNextCard" data-primary>${esc(tt('पुढे', 'Next'))}</button></div>` : '';
+  if (c.t === 'r'){
+    const hid = c.ctx ? fcHide(clip(c.ctx, 220), c.w) : '';
+    return `<div class="fccard${answered ? ' back' : ''}"><p class="fctag">${esc([tt('अर्थावरून शब्द', 'Word from its meaning'), L].filter(Boolean).join(' · '))}</p><p class="fcmean big serif">${esc(mean || c.note)}</p>${hid ? `<p class="fcctx serif"${langAttr(c.lang)}>${answered ? fcMark(clip(c.ctx, 220), c.w) : hid}</p>` : ''}</div>${chs}${res}${answered ? '' : offB}`;
+  }
+  const tag = (FC_CATN[c.cat] || FC_CATN.sentence)[UI === 'en' ? 1 : 0];
+  const gap = answered ? `<mark class="fchl">${esc(v.answer)}</mark>` : fcBlank();
+  const pass = esc(v.before).replace(/\n/g, '<br>') + gap + esc(v.after).replace(/\n/g, '<br>');
+  return `<div class="fccard${answered ? ' back' : ''}"><p class="fctag">${esc(tag)}${c.img ? ' · ' + esc(c.img) : ''}</p><p class="fcpass serif" dir="auto"${langAttr(c.lang)}>${pass}</p>${c.cite ? `<p class="fcsrc">— ${esc(c.cite)}</p>` : ''}</div>${chs}${res}${answered ? '' : offB}`;
+}
+
+/* ---------- grading and moving on ---------- */
+function fcApply(c, g){
+  fcSave(x => {
+    const s = fcSt(c, x.st), d = x.day && x.day.d === today() ? x.day : null, again = d && (d.again || []).includes(c.id);
+    /* a card forgotten earlier today comes back once; however it goes the second time, it is due again tomorrow */
+    x.st[c.id] = again ? [1, ymd(Date.now() + DAY), (s ? +s[2] || 0 : 0) + 1, (s ? +s[3] || 0 : 0) + (g === 0 ? 1 : 0), today(), 0] : fcNext(s, g);
+    if (d){ d.res = d.res || {}; if (d.res[c.id] === undefined) d.res[c.id] = g; if (g === 0 && !again){ d.again = (d.again || []).concat([c.id]); d.ids = d.ids.concat([c.id]); } }
+  });
+}
+function fcFinish(x){ const d = x.day; if (!d || d.fin) return; d.fin = 1; const y = ymd(Date.now() - DAY); x.streak = x.streak.d === today() ? x.streak : {d: today(), n: x.streak.d === y ? (+x.streak.n || 0) + 1 : 1}; }
+function fcAdvance(){
+  FC.view = null;
+  let done = false;
+  fcSave(x => { const d = x.day; if (!d || d.d !== today()) return; d.i = Math.min((d.i || 0) + 1, d.ids.length); if (d.i >= d.ids.length && !d.fin){ fcFinish(x); done = true; } });
+  if (done) setTimeout(() => { const el = document.getElementById('fcLineBox'); if (el) el.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 120);
+  scrollTo({top: 0, behavior: 'smooth'});
+}
+ACT.fcFlip = () => { const d = fcDayNow(); if (!d || !FC.view) return; FC.view.flip = true; paint(); };
+ACT.fcGrade = b => { const d = fcDayNow(), c = d && FC.deck && FC.deck.byId.get(d.ids[d.i]); if (!c) return; fcApply(c, +b.dataset.g); fcAdvance(); };
+ACT.fcPick = b => {
+  const d = fcDayNow(), c = d && FC.deck && FC.deck.byId.get(d.ids[d.i]), v = FC.view; if (!c || !v || (v.pick !== null && v.pick !== undefined)) return;
+  v.pick = b.dataset.reveal ? v.answer : b.dataset.k; v.reveal = !!b.dataset.reveal;
+  fcApply(c, v.reveal ? 1 : v.pick === v.answer ? 2 : 0); FC.view = Object.assign({}, v); FC.view.id = c.id; paint();
+};
+ACT.fcNextCard = () => fcAdvance();
+ACT.fcSetAside = () => {
+  const d = fcDayNow(), id = d && d.ids[d.i]; if (!id) return;
+  const prev = (fcGet().st || {})[id] || null;
+  fcSave(x => { const s = x.st[id] || [0, today(), 0, 0, '', 0]; s[5] = 1; x.st[id] = s; });
+  toast(tt('हे कार्ड आता दिसणार नाही.', 'This card won’t come back.'), {label: tt('परत आणा', 'Undo'), fn: () => fcSave(x => { if (prev) x.st[id] = prev; else delete x.st[id]; })});
+  fcAdvance();
+};
+ACT.fcMore = async b => {
+  if (FC.building) return; FC.building = true; paint();
+  try { const d = fcDayNow(); if (!d) return; const ids = await fcPick(5, new Set(d.ids)); if (!ids.length){ toast(tt('आज आणखी कार्डं नाहीत. उद्या नवी येतील.', 'No more cards today. New ones tomorrow.')); return; } fcSave(x => { x.day.ids = x.day.ids.concat(ids); x.day.extra = (x.day.extra || 0) + ids.length; delete x.day.fin; }); }
+  finally { FC.building = false; paint(); }
+};
+ACT.fcPer = b => {
+  const n = +b.dataset.n; if (![5, 10, 20].includes(n)) return;
+  fcSave(x => { x.set.per = n; const d = x.day; if (d && d.d === today() && !d.fin && d.ids.length > n){ d.ids = d.ids.slice(0, Math.max(n, d.i || 0)); if ((d.i || 0) >= d.ids.length) fcFinish(x); } });
+  const d = fcDayNow(); if (d && !d.fin && d.ids.length < n) fcTopUp(n - d.ids.length);
+};
+async function fcTopUp(k){ if (FC.building) return; FC.building = true; paint(); try { const d = fcDayNow(); if (!d) return; const ids = await fcPick(k, new Set(d.ids)); if (ids.length) fcSave(x => { x.day.ids = x.day.ids.concat(ids); }); } finally { FC.building = false; paint(); } }
+ACT.fcFam = b => { const f = b.dataset.f; fcSave(x => { x.set.off = Object.assign({}, x.set.off); if (x.set.off[f]) delete x.set.off[f]; else x.set.off[f] = 1; }); FC.key = ''; };
+
+/* ---------- one line of your own, with a word from today's cards ---------- */
+function fcLineWords(){
+  const d = fcDayNow(); if (!d || !FC.deck) return [];
+  const ws = [], seen = new Set(), add = w => { const k = nkey(w); if (w && !seen.has(k)){ seen.add(k); ws.push(w); } };
+  const cs = d.ids.map(id => FC.deck.byId.get(id)).filter(Boolean);
+  cs.filter(c => c.t !== 'c' && c.fam === 'bk').forEach(c => add(c.w));
+  cs.filter(c => c.t === 'c' && c.img).forEach(c => add(c.img));
+  cs.filter(c => c.t !== 'c').forEach(c => add(c.w));
+  cs.filter(c => c.t === 'c').forEach(c => { const v = fcCands(c.text, FC.deck.saved); if (v[0]) add(v[0].w); });
+  return ws;
+}
+function fcLineHTML(){
+  const d = fcDayNow(); if (!d || !d.fin) return '';
+  const ws = fcLineWords(); if (!ws.length) return '';
+  const w = ws[(d.wi || 0) % ws.length], mine = (fcGet().lines || []).find(l => l.d === today());
+  if (d.line === 'done' && mine) return `<section class="fcline" id="fcLineBox"><h2>${esc(tt('आजची ओळ', "Today's line"))}</h2><blockquote class="fcmy serif">${esc(mine.t).replace(/\n/g, '<br>')}</blockquote><p class="note small">${esc(tt('शब्द: ', 'Word: ') + mine.w)}${gdOn() ? ' · ' + esc(tt('Google Doc मध्येही जाते', 'also goes to your Google Doc')) : ''}</p><div class="row">${btn('fcLineWork', tt('कार्यशाळेत पुढे लिहा', 'Keep writing in the workshop'), 'ghost', `data-id="${esc(mine.id)}"`)}</div></section>`;
+  if (d.line === 'skip') return '';
+  return `<section class="fcline" id="fcLineBox"><h2>${esc(tt('आजची ओळ', "Today's line"))}</h2>
+    <p class="fclw"><span class="note">${esc(tt('आजच्या कार्डांतला शब्द', 'A word from today’s cards'))}</span><b class="serif">${esc(w)}</b>${ws.length > 1 ? btn('fcLineWord', tt('दुसरा शब्द', 'Another word'), 'quiet') : ''}</p>
+    <p class="note">${esc(tt('या शब्दाने एक ओळ लिहा. टाइप करा किंवा कीबोर्डवरचा माइक वापरा; एकच ओळ पुरे.', 'Write one line with this word. Type, or use the keyboard’s microphone; one line is enough.'))}</p>
+    ${area('fcLine', tt('तुमची ओळ…', 'Your line…'), '', 2, 'class="serif" autocomplete="off"')}
+    <div class="row" style="margin-top:8px">${btn('fcLineSave', tt('ओळ जपा', 'Keep the line'), 'pri', `data-w="${esc(w)}"`)}${btn('fcLineSkip', tt('आज नको', 'Not today'), 'ghost')}</div></section>`;
+}
+ACT.fcLineWord = () => fcSave(x => { if (x.day) x.day.wi = (x.day.wi || 0) + 1; });
+ACT.fcLineSkip = () => fcSave(x => { if (x.day) x.day.line = 'skip'; });
+ACT.fcLineSave = b => {
+  const t = String(val('fcLine', '')).trim().slice(0, 2000), w = String(b.dataset.w || '').slice(0, 80);
+  if (!t) return toast(tt('आधी एक ओळ लिहा.', 'Write a line first.'));
+  const id = mkid('ln'); let n = 0;
+  fcSave(x => { x.lines.unshift({id, t, w, d: today(), at: nowISO()}); n = x.lines.length - 1; if (x.day) x.day.line = 'done'; });
+  clr('fcLine');
+  try { if (!S.demo && gdOn()){ gdPut(GD.app, [{id: 'ln_' + id, replace: true, clip: true, sec: 'आजच्या ओळी', n, text: t, src: [w, fdate(new Date())].filter(Boolean).join(' · ')}]); gdSoon(GD.app, 600); S.gdTell = Date.now(); } } catch (e) {}
+  toast(tt('ओळ जपली.', 'Line kept.'));
+};
+ACT.fcLineWork = b => {
+  const l = (fcGet().lines || []).find(x => x.id === b.dataset.id); if (!l) return;
+  const w = blank('work'); w.title = l.w || tt('आजची ओळ', "Today's line"); w.form = 'freeverse'; w.lang = scriptOf(l.t) === 'Arab' ? 'ur' : 'mr';
+  w.prompt = tt('आजची ओळ: ', "Today's line: ") + (l.w || ''); w.drafts = [{at: l.at || nowISO(), text: l.t, note: tt('उजळणीतून', 'from the flashcards'), lang: w.lang}];
+  save(w); location.hash = 'work-' + w.id;
+};
+ACT.fcLinesAll = () => { FC.linesAll = !FC.linesAll; paint(); };
+function fcLinesHTML(){
+  const L = fcGet().lines || []; if (!L.length) return '';
+  const show = FC.linesAll ? L : L.slice(0, 5);
+  return `<section class="sec fclines"><h2>${esc(tt('माझ्या ओळी', 'My lines'))} <small class="note">${fnum(L.length)}</small></h2>${show.map(l => `<div class="fcl1"><p class="serif">${esc(l.t).replace(/\n/g, '<br>')}</p><p class="note small">${esc([l.w, fdate(l.at || l.d)].filter(Boolean).join(' · '))} ${btn('fcLineWork', tt('कार्यशाळेत', 'To the workshop'), 'quiet', `data-id="${esc(l.id)}"`)}</p></div>`).join('')}${L.length > 5 ? btn('fcLinesAll', FC.linesAll ? tt('कमी दाखवा', 'Show fewer') : tt(`सगळ्या ओळी (${fnum(L.length)})`, `All lines (${L.length})`), 'ghost') : ''}</section>`;
+}
+
+/* ---------- reading the Google Docs back ---------- */
+async function fcPost(o){ const r = await fetch(lsGet(GD.urlK), {method: 'POST', headers: {'content-type': 'text/plain;charset=utf-8'}, body: JSON.stringify(Object.assign({secret: lsGet(GD.secK)}, o))}); return r.json(); }
+async function fcPull(manual){
+  if (S.demo || !gdOn() || FC.pull.busy || navigator.onLine === false) return;
+  FC.pull = {busy: true, n: 0, of: 0, err: ''}; paint();
+  try {
+    await fcDocsLoad();
+    const L = await fcPost({read: 'list'});
+    if (L && L.err === 'secret') throw new Error('secret');
+    if (!L || !Array.isArray(L.docs)){ FC.old = (L && +L.version) || 1; lsSet('fc.old', String(FC.old)); lsSet('fc.oldAt', String(Date.now())); throw new Error('old'); }
+    FC.old = 0; lsSet('fc.old', ''); lsSet('fc.oldAt', '');
+    const cache = FC.docs ? Object.assign({}, FC.docs, {docs: Object.assign({}, FC.docs.docs)}) : {docs: {}, lists: {}, at: 0};
+    const listed = new Set(L.docs.map(d => d.id));
+    Object.keys(cache.docs).forEach(id => { if (!listed.has(id)) delete cache.docs[id]; });
+    const want = L.docs.filter(d => {
+      const c = fcDocClass(d), have = cache.docs[d.id];
+      if (c.t === 'skip' || c.t === 'main') return false;
+      if (!have) return true;
+      if (c.t === 'plain' || c.t === 'unknown') return d.n !== 0 ? have.n !== d.n : Date.now() - (have.at || 0) > 3 * DAY;
+      return d.n < 0 || have.n !== d.n;
+    });
+    FC.pull.of = want.length; paint();
+    for (const d of want){
+      try { const j = await fcPost({read: 'doc', id: d.id}); if (j && j.ok) cache.docs[d.id] = {id: d.id, name: j.name, k: j.k || d.k, n: j.n, items: (j.items || []).slice(0, 6000), at: Date.now()}; } catch (e) {}
+      FC.pull.n++; paint();
+    }
+    try { const W = await fcPost({read: 'words'}); if (W && W.ok && W.lists) cache.lists = W.lists; } catch (e) {}
+    cache.at = Date.now(); FC.docs = cache; FC.key = '';
+    await IDB.putMedia('fc.docs.v1', cache);
+    lsSet('fc.pullAt', String(Date.now()));
+    if (manual) toast(tt('Google Doc मधून आणलं.', 'Brought in from your Google Docs.'));
+  } catch (e) { FC.pull.err = String(e && e.message || e); if (manual && FC.pull.err !== 'old') toast(tt('Google Doc पर्यंत पोहोचता आलं नाही.', 'Could not reach your Google Docs.')); }
+  finally { FC.pull.busy = false; paint(); }
+}
+ACT.fcPullNow = () => fcPull(true);
+function fcPullSoon(){
+  if (S.demo || !gdOn() || FC.pull.busy || FC.pullT) return;
+  const last = +lsGet('fc.pullAt') || 0, oldAt = +lsGet('fc.oldAt') || 0;
+  if (oldAt && Date.now() - oldAt < 3 * DAY && Date.now() - last > 0 && last < oldAt) return;
+  if (Date.now() - last > 12 * 3600e3) FC.pullT = setTimeout(() => { FC.pullT = 0; fcPull(false); }, 2500);
+}
+function fcDocStat(){
+  if (!gdOn()) return `<p class="note">${esc(tt('Google Doc अजून जोडलेलं नाही. ‘वही → डेटा’ मध्ये पत्ता आणि पासवर्ड दिला की तुमच्या Docs मधले शब्द (बिंबकोशचे सुद्धा) आणि उतारे इथे कार्डं होतात.', 'Your Google Doc is not connected yet. Once the address and password are in ‘Library → Data’, the words (Bimbkosh’s too) and passages in your Docs become cards here.'))} <a href="#data">${esc(tt('डेटा', 'Data'))} →</a></p>`;
+  if (FC.pull.busy) return `<p class="note" role="status">${esc(tt(`Google Doc मधून आणतोय… ${fnum(FC.pull.n)} / ${fnum(FC.pull.of)}`, `Reading your Google Docs… ${FC.pull.n} / ${FC.pull.of}`))}</p>`;
+  if (FC.old) return `<div class="card warn fcold"><p><b>${esc(tt('Google script एकदा बदलायची आहे', 'Your Google script needs one update'))}</b></p><p class="note">${esc(tt(`तुमची script आवृत्ती ${fnum(FC.old)} आहे; Docs मधून कार्डं आणायला आवृत्ती १४ हवी. नवा Code.gs चिकटवा (SECRET ची ओळ तुमचीच ठेवा), मग Deploy → Manage deployments → ✎ → Version: New version → Deploy. पत्ता तोच राहतो.`, `Your script is version ${FC.old}; reading cards from the Docs needs version 14. Paste the new Code.gs (keep your own SECRET line), then Deploy → Manage deployments → ✎ → Version: New version → Deploy. The address stays the same.`))}</p>${btn('fcPullNow', tt('बदलली; पुन्हा तपासा', 'Updated; check again'), 'ghost')}</div>`;
+  const D = FC.docs, n = D ? Object.keys(D.docs || {}).length : 0;
+  return `<p class="note">${D ? esc(tt(`Google Doc मधून: ${fnum(n)} Docs · शेवटचं आणलं ${fdate(new Date(D.at))}`, `From your Google Docs: ${n} Docs · last read ${fdate(new Date(D.at))}`)) : esc(tt('Google Doc मधून अजून आणलं नाही.', 'Nothing read from your Google Docs yet.'))}${FC.pull.err && FC.pull.err !== 'old' ? ' · ' + esc(tt('शेवटचा प्रयत्न जमला नाही', 'the last try failed')) : ''}</p>${btn('fcPullNow', tt('Google Doc मधून आत्ता आणा', 'Read my Google Docs now'), 'ghost')}`;
+}
+
+/* ---------- the page ---------- */
+function fcHead(){
+  const d = fcDayNow(), fc = fcGet(), sk = fc.streak && (fc.streak.d === today() || fc.streak.d === ymd(Date.now() - DAY)) ? +fc.streak.n || 0 : 0;
+  const tot = d ? d.ids.length : fcPer(), at = d ? Math.min(d.i || 0, d.ids.length) : 0;
+  return `<div class="fchead"><h1>${esc(tt('आजची उजळणी', "Today's flashcards"))}</h1>
+    <p class="note">${esc(tt('तुम्ही जपलेले शब्द आणि ओळी, रोज थोडे. आठवलं तर कार्ड लांब जातं; विसरलं तर लवकर परत येतं.', 'The words and lines you kept, a few each day. Remembered cards go far; forgotten ones come back soon.'))}</p>
+    <div class="fcdots" aria-label="${esc(tt(`${fnum(tot)} पैकी ${fnum(at)}`, `${at} of ${tot}`))}">${Array.from({length: tot}, (_, i) => `<i class="${i < at ? 'on' : i === at && d && !d.fin ? 'cur' : ''}"></i>`).join('')}${sk > 1 ? `<span class="fcstreak">${esc(tt(`सलग ${fnum(sk)} दिवस`, `${sk} days in a row`))}</span>` : ''}</div></div>`;
+}
+function fcBody(){
+  const deck = fcDeck(), d = fcDayNow();
+  if (!d){
+    if (!deck.cards.length && !FC.pull.busy) return `<div class="fcempty"><p class="serif">${esc(tt('अजून कार्डं नाहीत.', 'No cards yet.'))}</p><p class="note">${esc(tt('वाचताना शब्दावर टॅप करून तो शब्दसंपदेत जपा, आवडलेल्या ओळी नोंदीत जपा; किंवा Google Doc मधले शब्द आणि उतारे आणा.', 'Tap a word while reading and keep it in your vocabulary, keep the lines you love as entries, or bring in the words and passages from your Google Docs.'))}</p></div>`;
+    if (FC.none === today() + '|' + FC.key && !FC.building) return `<div class="fcempty"><p class="serif">${esc(tt('आज दाखवण्यासारखी कार्डं नाहीत.', 'No cards to show today.'))}</p><p class="note">${esc(tt('खालच्या ‘कार्डं’ मधले प्रकार चालू आहेत ना ते पाहा; किंवा नवे शब्द आणि ओळी जपा.', 'Check that the kinds under ‘Cards’ below are switched on, or keep new words and lines.'))}</p></div>`;
+    if (!FC.building) setTimeout(fcEnsureDay, 30);
+    return `<div class="fccard wait" role="status"><p class="note">${esc(tt('आजची कार्डं तयार करतोय…', 'Getting today’s cards ready…'))}</p></div>`;
+  }
+  if (FC.building && d.i >= d.ids.length) return `<div class="fccard wait" role="status"><p class="note">${esc(tt('आणखी कार्डं आणतोय…', 'Fetching more cards…'))}</p></div>`;
+  /* skip cards whose source has gone */
+  while (d.i < d.ids.length && !deck.byId.get(d.ids[d.i])){ fcSave(x => { x.day.i = (x.day.i || 0) + 1; }); return ''; }
+  if (d.i >= d.ids.length){
+    if (!d.fin) setTimeout(() => fcSave(x => fcFinish(x)), 0);
+    const vals = Object.values(d.res || {}), good = vals.filter(g => g >= 1).length, again = vals.filter(g => g === 0).length;
+    const st = fcGet().st || {}, tm = ymd(Date.now() + DAY), dueTm = Object.values(st).filter(s => s && !s[5] && s[1] <= tm).length;
+    return `<div class="fcdone"><p class="fcbig serif">${esc(tt('आजचं झालं', 'Done for today'))} ${bookIcon('check')}</p><p>${esc(tt(`${fnum(vals.length)} कार्डं · ${fnum(good)} आठवली${again ? ` · ${fnum(again)} उद्या पुन्हा` : ''}`, `${vals.length} cards · ${good} remembered${again ? ` · ${again} again tomorrow` : ''}`))}</p>${dueTm ? `<p class="note">${esc(tt(`उद्या ${fnum(Math.min(dueTm, fcPer()))} कार्डं परत येतील.`, `${Math.min(dueTm, fcPer())} cards come back tomorrow.`))}</p>` : ''}<div class="row">${btn('fcMore', tt('आणखी ५', '5 more'), 'ghost')}</div></div>`;
+  }
+  const c = deck.byId.get(d.ids[d.i]);
+  if (c.t === 'c' && !fcSetup(c)){ fcSave(x => { x.day.i = (x.day.i || 0) + 1; }); return ''; }
+  return fcCardHTML(c);
+}
+function fcSettings(){
+  const deck = fcDeck(), off = fcOff(), per = fcPer(), st = fcGet().st || {};
+  const learning = Object.values(st).filter(s => s && !s[5] && s[0] >= 1 && s[0] < 6).length, firm = Object.values(st).filter(s => s && !s[5] && s[0] >= 6).length;
+  const chip = (on, a, label, data) => `<button type="button" class="chip${on ? ' on' : ''}" data-a="${a}" ${data} aria-pressed="${on ? 'true' : 'false'}">${esc(label)}</button>`;
+  return `<section class="sec fcset"><h2>${esc(tt('तुमची उजळणी', 'Your flashcards'))}</h2>
+    <div class="fcrow"><span class="note">${esc(tt('रोज', 'Each day'))}</span>${[5, 10, 20].map(n => chip(per === n, 'fcPer', tt(`${fnum(n)} कार्डं`, `${n} cards`), `data-n="${n}"`)).join('')}</div>
+    <div class="fcrow"><span class="note">${esc(tt('कार्डं', 'Cards'))}</span>${chip(!off.w, 'fcFam', tt(`शब्द ↔ अर्थ · ${fnum(deck.nWords - deck.nBk)}`, `Word ↔ meaning · ${deck.nWords - deck.nBk}`), 'data-f="w"')}${chip(!off.c, 'fcFam', tt(`कवीचा शब्द · ${fnum(deck.nLines)}`, `Poet’s word · ${deck.nLines}`), 'data-f="c"')}${deck.nBk ? chip(!off.bk, 'fcFam', tt(`बिंबकोशचे शब्द · ${fnum(deck.nBk)}`, `Bimbkosh words · ${deck.nBk}`), 'data-f="bk"') : ''}</div>
+    <p class="note small">${esc(tt(`शिकत आहात ${fnum(learning)} · पक्की झालेली ${fnum(firm)} (दोन महिन्यांच्या पुढे)`, `Learning ${learning} · firm ${firm} (beyond two months)`))}</p>
+    <h3 class="fch3">${esc(tt('Google Doc मधून', 'From your Google Docs'))}</h3>${fcDocStat()}</section>`;
+}
+function fcPage(sub){
+  if (!FC.docs && !FC.docsP) fcDocsLoad().then(() => paint());
+  fcPullSoon();
+  return [['sub', sub ? subnav() : ''], ['fch', fcHead()], ['fcc', fcBody()], ['fcl', fcLineHTML()], ['fcs', fcSettings()], ['fcw', fcLinesHTML()]];
+}
+ROUTES.cards = () => fcPage(false);
+ROUTES.recall = () => fcPage(true);
+TABOF.cards = 'today';
+{ const r = SUB.workshop && SUB.workshop.find(x => x[0] === 'recall'); if (r){ r[1] = 'उजळणी'; r[2] = 'Flashcards'; } const s = typeof STUDY_TOOLS !== 'undefined' && STUDY_TOOLS.find(x => x[0] === 'recall'); if (s){ s[1] = 'उजळणी'; s[2] = 'Flashcards'; } }
+
+/* ---------- on Home: today's cards, under the daily five ---------- */
+function fcTile(){
+  let deck; try { deck = fcDeck(); } catch (e) { return ''; }
+  if (!deck.cards.length) return '';
+  const d = fcDayNow(), fc = fcGet(), tot = d ? d.ids.length : Math.min(fcPer(), deck.cards.length), at = d ? Math.min(d.i || 0, d.ids.length) : 0, fin = d && d.fin;
+  const sub = fin ? (d.line === 'done' || d.line === 'skip' ? tt('झालं. उद्या नवी कार्डं.', 'Done. New cards tomorrow.') : tt('झालं. आता आजची एक ओळ?', 'Done. Now one line of your own?')) : at ? tt(`${fnum(tot)} पैकी ${fnum(at)} झाली`, `${at} of ${tot} done`) : tt(`${fnum(tot)} कार्डं · शब्द आणि ओळी · दोन मिनिटं`, `${tot} cards · words and lines · two minutes`);
+  return `<a class="fctile${fin ? ' fin' : ''}" href="#cards"><span class="fcti">${bookIcon(fin ? 'check' : 'again')}</span><span class="fctx"><b>${esc(tt('आजची उजळणी', "Today's flashcards"))}</b><small>${esc(sub)}</small></span><span class="fcmini" aria-hidden="true">${Array.from({length: Math.min(tot, 10)}, (_, i) => `<i class="${i < at ? 'on' : ''}"></i>`).join('')}</span>${bookIcon('chev', 'end')}</a>`;
+}
+{
+  const td0 = ROUTES.today;
+  ROUTES.today = () => { const out = td0(), i = out.findIndex(x => x[0] === 'h5'); out.splice(i >= 0 ? i + 1 : 1, 0, ['hcards', fcTile()]); fcPullSoon(); return out; };
+  const lb0 = ROUTES.library;
+  ROUTES.library = () => { const out = lb0(), i = out.findIndex(x => x[0] === 'lt'); if (i >= 0) out[i] = ['lt', out[i][1].replace(/(<h2 class="libsec">[^<]*<\/h2>)/, `$1<a class="librow" href="#cards"><span class="lic">${bookIcon('again')}</span><span><b>${esc(tt('आजची उजळणी', "Today's flashcards"))}</b><small>${esc(tt('शब्द ↔ अर्थ, कवीचा शब्द, आणि एक ओळ', 'Word ↔ meaning, the poet’s word, and one line'))}</small></span>${bookIcon('chev', 'end')}</a>`)]; return out; };
+}
+/* load what came from the Docs once the notebook is ready, so Home can count the cards */
+ready.then(() => setTimeout(() => { fcDocsLoad().then(() => { FC.key = ''; const r = route(); if (['today', 'cards', 'recall'].includes(r.name)) paint(); }); }, 1200));
 
 /* ---- 50-io.js ---- */
 /* ================= export and import ================= */
