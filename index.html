@@ -1004,6 +1004,9 @@ button,.btn,.chip,.cat,.sb,.seg,.seg button,.seg2,.dtab,input,textarea,select,.l
 .fcmini i.on{background:var(--brass)}
 .fctile.fin .fcti{background:#e3ede5}
 
+/* swipe back: a small arrow follows the thumb from the left edge (29 Dec 2026) */
+.swback{position:fixed;left:6px;top:50%;z-index:9999;width:42px;height:42px;margin-top:-21px;border-radius:50%;display:grid;place-items:center;background:var(--s1,#fff);color:var(--ink,#222);box-shadow:0 4px 16px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .12s,transform .12s}
+
 </style>
 <header class="topbar">
  <a class="brand" href="#today"><span class="bw">साहित्य</span><span class="bd" id="tag">भेटींची वही</span></a>
@@ -9796,6 +9799,87 @@ function fcTile(){
 }
 /* load what came from the Docs once the notebook is ready, so Home can count the cards */
 ready.then(() => setTimeout(() => { fcDocsLoad().then(() => { FC.key = ''; const r = route(); if (['today', 'cards', 'recall'].includes(r.name)) paint(); }); }, 1200));
+
+/* ---- 49zd-gestures.js ---- */
+/* ================= two small habits of an iPhone app (29 Dec 2026), shared by Sahitya OS and Bimbkosh =================
+   1. Swipe right from the left edge to go back (only when opened from the Home Screen; in Safari its own swipe does it).
+   2. Enter in a one-line box presses that box's button (paragraph boxes keep Enter for a new line).
+   Each app sets window.APP_BACK to its own "go back" (close the open sheet or panel first, then the previous page). */
+(function(){
+  /* ---------- Enter presses the button ---------- */
+  const SKIP_TYPES = /^(checkbox|radio|button|submit|reset|range|color|file|hidden)$/i;
+  const NOT_ACTION = /\b(chip|quiet|ib|x|close|danger|tab)\b/;
+  const RISKY = /del|erase|remove|wipe|bin|clear|reset|forget/i;
+  function looksLikeAction(b){
+    if (b.disabled || b.hidden || b.closest('[hidden]') || b.getAttribute('aria-pressed') != null) return false;
+    if (!(b.offsetWidth || b.offsetHeight || b.getClientRects().length)) return false;
+    const cls = ' ' + (b.className || '') + ' ', act = (b.dataset && (b.dataset.a || '')) + ' ' + (b.id || '');
+    if (NOT_ACTION.test(cls) && !/\b(solid|pri|ink|main)\b/.test(cls)) return false;
+    return !RISKY.test(act);
+  }
+  function enterTarget(el){
+    const want = el.dataset && el.dataset.enter;
+    if (want !== undefined){ if (!want) return null; let t = document.getElementById(want); if (!t && /^[#.\[]/.test(want)) try { t = document.querySelector(want); } catch (err) {} return t || {leave: true}; }   /* an app's own data-enter: leave it alone */
+    let box = el.parentElement;
+    for (let depth = 0; box && depth < 3; depth++, box = box.parentElement){
+      const after = [...box.querySelectorAll('button, a.btn, [role=button]')].filter(b => (el.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) && looksLikeAction(b));
+      /* stop before another input takes over: a later input with its own button belongs to it */
+      const nextInput = [...box.querySelectorAll('input, textarea, select')].find(x => x !== el && (el.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING));
+      const mine = nextInput ? after.filter(b => b.compareDocumentPosition(nextInput) & Node.DOCUMENT_POSITION_FOLLOWING) : after;
+      const pick = mine.find(b => /\b(solid|pri|ink|main)\b/.test(b.className || '') || b.hasAttribute('data-primary')) || mine[0];
+      if (pick) return pick;
+      if (nextInput && nextInput.tagName === 'INPUT' && !SKIP_TYPES.test(nextInput.type || '')) return {focusNext: nextInput};
+      if (box.matches && box.matches('section, aside, .panel, .card, .sec, .hub, form, main, #view')) break;
+    }
+    return null;
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 || e.defaultPrevented || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
+    const el = e.target; if (!el || el.tagName !== 'INPUT' || SKIP_TYPES.test(el.type || '')) return;
+    if (el.form) return;                 /* a real form sends itself */
+    const t = enterTarget(el); if (t && t.leave) return;
+    e.preventDefault();
+    if (t && t.focusNext){ t.focusNext.focus(); return; }
+    if (t){ t.click(); return; }
+    el.blur();                           /* nothing to press: at least put the keyboard away */
+  });
+
+  /* ---------- swipe right from the left edge: back ---------- */
+  const standalone = () => navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  const EDGE = 26, MIN = 72;
+  let x0 = 0, y0 = 0, t0 = 0, on = false, mark = null;
+  const show = dx => {
+    if (!mark){ mark = document.createElement('div'); mark.className = 'swback'; mark.setAttribute('aria-hidden', 'true'); mark.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'; document.body.appendChild(mark); }
+    mark.style.opacity = String(Math.min(1, dx / MIN)); mark.style.transform = `translateX(${Math.min(dx, 110) * 0.45}px)`;
+  };
+  const hide = () => { if (mark){ mark.style.opacity = '0'; mark.style.transform = 'translateX(0)'; } };
+  const inScroller = el => { for (let n = el; n && n !== document.body; n = n.parentElement){ if (n.scrollWidth > n.clientWidth + 2){ const ox = getComputedStyle(n).overflowX; if ((ox === 'auto' || ox === 'scroll') && n.scrollLeft > 0) return true; } } return false; };
+  addEventListener('touchstart', e => {
+    on = false; if (!standalone() || e.touches.length !== 1 || typeof window.APP_BACK !== 'function') return;
+    const t = e.touches[0]; if (t.clientX > EDGE || inScroller(e.target)) return;
+    x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); on = true;
+  }, {passive: true});
+  addEventListener('touchmove', e => {
+    if (!on) return; const t = e.touches[0], dx = t.clientX - x0, dy = Math.abs(t.clientY - y0);
+    if (dy > 36 && dy > dx){ on = false; hide(); return; }
+    if (dx > 10) show(dx);
+  }, {passive: true});
+  addEventListener('touchend', e => {
+    if (!on) return; on = false; const t = e.changedTouches[0], dx = t.clientX - x0, dy = Math.abs(t.clientY - y0); hide();
+    if (dx >= MIN && dy < dx * 0.6 && Date.now() - t0 < 1000){ try { window.APP_BACK(); } catch (err) { console.error(err); } }
+  }, {passive: true});
+  addEventListener('touchcancel', () => { on = false; hide(); }, {passive: true});
+  window.__gestures = {enterTarget, standalone};
+})();
+
+/* Sahitya OS's back: a dialog, the word sheet or a picture first; then the previous page; Home stays put */
+window.APP_BACK = () => {
+  if (S.dlgClose){ S.dlgClose(); return; }
+  if (S.ws){ wsClose(); return; }
+  const im = $('#shimg'); if (im && !im.hidden){ ACT.shX(); return; }
+  const r = route(); if (r.name === 'today' && !/^#?[a-z]/.test(location.hash.replace('#today', ''))) return;
+  if (history.length > 1) history.back(); else location.hash = 'today';
+};
 
 /* ---- 50-io.js ---- */
 /* ================= export and import ================= */
