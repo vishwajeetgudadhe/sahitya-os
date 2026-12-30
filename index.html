@@ -1029,6 +1029,65 @@ button,.btn,.chip,.cat,.sb,.seg,.seg button,.seg2,.dtab,input,textarea,select,.l
 .gts{width:100%;border-collapse:collapse;margin:4px 0 16px;font-size:16px;line-height:1.55}.gts th{text-align:left;color:var(--ink2);font-size:14px;padding:6px 8px 6px 0;border-bottom:1px solid var(--line2)}.gts td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
 .gtag{font:600 12px/1 var(--sans);font-style:normal;color:var(--ink2);background:var(--s2);border-radius:999px;padding:3px 8px;margin:0 3px;white-space:nowrap}
 
+/* ================= finding your way (31 Dec 2026): the frame of a page, six in the bottom bar, the map, the swipe ================= */
+#nav.tabbar{grid-template-columns:repeat(6,1fr);padding-left:max(2px,env(safe-area-inset-left));padding-right:max(2px,env(safe-area-inset-right))}
+#nav.tabbar a{font-size:12px}
+.typing #nav.tabbar{display:none}
+.pgh{display:flex;align-items:flex-start;gap:12px;margin:0 0 6px}
+.pght{flex:1 1 auto;min-width:0}.pgh h1{margin:0;line-height:1.2}
+.pgk{all:unset;position:relative;cursor:pointer;display:inline-flex;align-items:center;gap:1px;min-height:22px;font:500 13.5px/1.4 var(--sans);color:var(--ink2)}
+.pgk::after{content:"";position:absolute;inset:-12px -18px -14px -8px}
+.pgk .bi{width:15px;height:15px;transform:rotate(90deg);stroke-width:2}
+.pgi{all:unset;box-sizing:border-box;position:relative;cursor:pointer;flex:none;width:34px;height:34px;margin-top:6px;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--line2);font:400 18px/1 var(--serif);color:var(--ink2)}
+.pgi::after{content:"";position:absolute;inset:-6px}
+.pgi[aria-expanded=true]{background:var(--s3);border-color:var(--s3);color:var(--ink)}
+.pgk:focus-visible,.pgi:focus-visible,.abb:focus-visible,.abx:focus-visible,.kmh:focus-visible,.kmc:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.abt{margin:0 0 14px}
+.abw{margin:0;font:400 16px/1.66 var(--sans);color:var(--ink2);max-width:68ch}
+.abr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:2px;max-width:68ch}
+.abb,.abx{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:7px;font:600 15px/1.2 var(--sans);color:var(--brass)}
+.abb .bi{width:19px;height:19px}.abx{font-weight:500;color:var(--ink3)}
+.abs{margin:2px 0 8px;padding:14px 18px 15px;background:var(--s1);border:1px solid var(--line);border-radius:6px;max-width:68ch}
+.abs ol{margin:0;padding-left:20px;display:grid;gap:7px;font:400 15.5px/1.58 var(--sans);color:var(--ink)}
+.abs li::marker{color:var(--brass);font-weight:600}
+.abe{margin:12px 0 0;padding-top:11px;border-top:1px solid var(--line);font:400 15.5px/1.6 var(--sans);color:var(--ink)}
+.abe b{display:block;font-weight:600;font-size:13.5px;color:var(--brass)}
+.r-abn{margin-top:34px}
+.librow{align-items:flex-start;padding:12px 4px 13px}.librow .lic{margin-top:1px}.librow .bi.end,.librow .ln{align-self:center}
+.librow>span:not(.lic):not(.ln){flex:1 1 auto;min-width:0}
+.librow small{font:400 14.5px/1.48 var(--sans);color:var(--ink2);margin-top:1px}
+.secn{margin:-4px 0 4px}
+.jmp{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:20;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:9px 16px;background:var(--bar);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.jmp::-webkit-scrollbar{display:none}.jmp .chip{flex:none;min-height:40px}
+.kmrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 6px;padding:2px 16px 4px}.kmrow::-webkit-scrollbar{display:none}
+.kmc{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px 0 12px;border-radius:6px;background:var(--s2);border:1px solid var(--line);font:500 15px/1 var(--sans);color:var(--ink);white-space:nowrap}
+.kmc .bi{width:19px;height:19px;color:var(--ink2)}
+.bigfind{box-sizing:border-box;display:flex;align-items:center;gap:12px;min-height:52px;padding:0 18px;margin:10px 0 14px;border-radius:6px;background:#fffdf7;border:1px solid var(--line2);color:var(--ink2);text-decoration:none;font:400 16px/1.25 var(--sans)}
+.altabs{margin:0 0 10px}.altabs .chip{min-height:42px}.altabs .chip[aria-pressed=true]{background:var(--s3);border-color:var(--s3);color:var(--ink)}
+.rmap{margin:24px 0 0}.rmap h2{margin:0;font:400 21px/1.3 var(--serif)}.rmap .secn{margin:0 0 8px}
+.rcells{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rcell{box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:48px;min-width:0;padding:6px 10px;border-radius:6px;background:var(--s1);border:1px solid var(--line);font:500 14.5px/1.28 var(--sans);color:var(--ink);text-decoration:none}
+.rcell .bi{width:19px;height:19px;color:var(--ink3)}
+.rcell[aria-current]{border-color:var(--brass);color:var(--brass);background:rgba(47,93,74,.07)}.rcell[aria-current] .bi{color:var(--brass)}
+.kaam{margin:8px 0 0;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 76px)}
+.kmh{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:13px;min-height:66px;padding:10px 14px 10px 12px;border-radius:6px;background:var(--s1);border:1px solid var(--line)}
+.kmh .lic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--s2);color:var(--ink2);flex:none}
+.kmh>span:not(.lic){flex:1 1 auto;min-width:0}
+.kmh b{display:block;font:500 17px/1.3 var(--sans)}.kmh small{display:block;font:400 14.5px/1.45 var(--sans);color:var(--ink2)}
+.kmh .end{width:18px;height:18px;color:var(--ink3);transition:transform .15s}.kmh[aria-expanded=true] .end{transform:rotate(90deg)}
+.kaam .librows{margin:2px 0 14px 14px}
+.howto{margin:26px 0 0;padding:16px 18px;border-radius:6px;background:var(--s2)}.howto h3{margin:0 0 8px;font:400 18px/1.3 var(--serif)}
+.howto ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font:400 15px/1.55 var(--sans);color:var(--ink)}
+.swpill{position:fixed;top:46%;z-index:140;pointer-events:none;max-width:64vw;box-sizing:border-box;padding:13px 18px;border-radius:6px;background:var(--s1);color:var(--ink);border:1px solid var(--line2);box-shadow:0 8px 26px rgba(29,36,32,.2);font:600 16px/1.3 var(--sans);white-space:pre;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .16s,background .12s,color .12s}
+.swpill.next{right:12px}.swpill.prev{left:12px}
+.swpill.on{background:var(--brass);border-color:var(--brass);color:var(--brassink)}
+.swpill.none{font-weight:500;color:var(--ink3)}
+.v-home{grid-template-areas:'sub sub' 'abh abh' 'cap side' 'reg side' 'abn abn'}.v-home>.r-sub{grid-area:sub}.v-home>.r-abh{grid-area:abh}.v-home>.r-abn{grid-area:abn}
+.v-ghazal>.r-abh,.v-ghazal>.r-abn{grid-column:1/-1}
+@media (max-width:980px){.v-home{grid-template-areas:'sub' 'abh' 'cap' 'side' 'reg' 'abn'}}
+@media (min-width:701px){.rcells{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){.swpill,.kmh .end{transition:none}}
+
 </style>
 <header class="topbar">
  <a class="brand" href="#today"><span class="bw">साहित्य</span><span class="bd" id="tag">भेटींची वही</span></a>
@@ -1546,12 +1605,12 @@ function route(){
   try { h = decodeURIComponent((location.hash || '').slice(1)); } catch (e) {}
   const m = /^(enc|ent|dos|tr|trail|video|work|vet|ctrail|rd|pp|cp|vo|mood|wr|pz|th|gd)-([A-Za-z0-9_-]+)$/.exec(h);
   if (m) return {name: m[1], arg: m[2], key: h};
-  const n = ['today', 'cards', 'library', 'bin', 'writers', 'surprise', 'home', 'archive', 'return', 'discover', 'tube', 'social', 'reading', 'graph', 'trails', 'atlas', 'entities', 'workshop', 'ghazal', 'craft', 'lab', 'words', 'voice', 'dossiers', 'charter', 'data', 'close', 'arts', 'shelf', 'lives', 'mags', 'essays', 'know', 'phil', 'thinker', 'quiet', 'guide', 'people', 'daily', 'find', 'copies', 'cpnew', 'unread', 'recall', 'ideas', 'style', 'voices', 'motifs', 'refs', 'authors', 'wjour'].includes(h) ? h : 'today';
+  const n = ['today', 'cards', 'library', 'bin', 'writers', 'surprise', 'home', 'archive', 'return', 'discover', 'tube', 'social', 'reading', 'graph', 'trails', 'atlas', 'entities', 'workshop', 'ghazal', 'craft', 'lab', 'words', 'voice', 'dossiers', 'charter', 'data', 'close', 'arts', 'shelf', 'lives', 'mags', 'essays', 'know', 'phil', 'thinker', 'quiet', 'guide', 'people', 'daily', 'find', 'copies', 'cpnew', 'unread', 'recall', 'ideas', 'style', 'voices', 'motifs', 'refs', 'authors', 'wjour', 'all'].includes(h) ? h : 'today';
   return {name: n === 'data' ? 'charter' : n, arg: n === 'data' ? 'data' : null, key: n};
 }
 /* five tabs at the bottom (29 Dec 2026): today, the inbox, watch & listen, writers, and the library (reading, writing and the notebook) */
-const NAV = [['today', 'आज', 'Today', 'today'], ['discover', 'आवक', 'Inbox', 'inbox'], ['tube', 'ऐका-पाहा', 'Watch', 'play'], ['writers', 'लेखक', 'Writers', 'person'], ['library', 'वही', 'Library', 'book']];
-const TABOF = {today: 'today', discover: 'discover', tube: 'tube', atlas: 'writers', writers: 'writers', wr: 'writers', pz: 'writers', close: 'library', workshop: 'library', charter: 'library', library: 'library', bin: 'library', mood: 'today', surprise: 'today'};
+const NAV = [['today', 'आज', 'Today', 'today'], ['discover', 'आवक', 'Inbox', 'inbox'], ['tube', 'ऐका-पाहा', 'Watch', 'play'], ['writers', 'लेखक', 'Writers', 'person'], ['library', 'वही', 'Library', 'book'], ['all', 'सगळं', 'All', 'grid']];
+const TABOF = {today: 'today', discover: 'discover', tube: 'tube', atlas: 'writers', writers: 'writers', wr: 'writers', pz: 'writers', close: 'library', workshop: 'library', charter: 'library', library: 'library', bin: 'library', mood: 'today', surprise: 'today', cards: 'library', all: 'all'};
 const SUB = {
   discover: [['discover', 'स्रोत आणि आवक', 'Sources & inbox'], ['find', 'अर्थशोध', 'Search everything'], ['daily', 'रोजचे दुवे', 'Daily links'], ['quiet', 'कमी ऐकलेलं', 'Quiet news'], ['social', 'समकालीन रडार', 'Contemporary radar']],
   close: [['close', 'आठवड्याचा कवी', 'Poet of the week'], ['copies', 'जतन प्रती', 'Kept copies'], ['unread', 'अपूर्ण वाचन', 'Unfinished'], ['refs', 'न वाचलेले संदर्भ', 'References to read'], ['voices', 'अनेक आवाज', 'Many voices'], ['shelf', 'माझं कपाट', 'My shelf'], ['reading', 'वाचनयादी', 'Reading list'], ['essays', 'काव्यशास्त्र व समीक्षा', 'Poetics & criticism'], ['know', 'इतिहास व विज्ञान', 'History & science'], ['dossiers', 'मतांतरे', 'Debates']],
@@ -1797,7 +1856,23 @@ const BOOK_ICONS = {
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   out: '<path d="M14 4.5h5.5V10M19.5 4.5 11 13M18 14v4.3a1.3 1.3 0 0 1-1.3 1.2H5.7a1.3 1.3 0 0 1-1.2-1.2V7.3A1.3 1.3 0 0 1 5.7 6H10"/>',
   dots: '<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>',
-  gear: '<circle cx="12" cy="12" r="3.1"/><path d="M12 3.5v2.3M12 18.2v2.3M3.5 12h2.3M18.2 12h2.3M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6"/>'
+  gear: '<circle cx="12" cy="12" r="3.1"/><path d="M12 3.5v2.3M12 18.2v2.3M3.5 12h2.3M18.2 12h2.3M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6"/>',
+  /* the rest of the set, as in Bimbkosh (31 Dec 2026) */
+  layers: '<path d="m12 4 8 4.2-8 4.2-8-4.2z"/><path d="m4.4 12.3 7.6 4 7.6-4M4.4 16.2l7.6 4 7.6-4"/>',
+  dice: '<rect x="4.5" y="4.5" width="15" height="15" rx="3.4"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01"/>',
+  scissors: '<circle cx="6.6" cy="7" r="2.4"/><circle cx="6.6" cy="17" r="2.4"/><path d="M8.6 8.4 19.5 17M8.6 15.6 19.5 7"/>',
+  leaf: '<path d="M6 18.4C4.4 10.6 9.6 5 19.5 5c.5 9.6-5.2 14.900-11.900 13.700"/><path d="M4.500 20.500c1.900-4.600 4.900-7.800 9-9.700"/>',
+  globe: '<circle cx="12" cy="12" r="8.2"/><path d="M3.800 12h16.400M12 3.800c2.500 2.400 3.700 5.100 3.700 8.200s-1.200 5.800-3.700 8.200c-2.500-2.400-3.700-5.100-3.700-8.200s1.200-5.800 3.700-8.200z"/>',
+  ruler: '<path d="M4 15.500 15.500 4l4.500 4.500L8.500 20z"/><path d="m8 11.500 2 2M11 8.500l2 2M14 5.500l2 2"/>',
+  heart: '<path d="M12 19.200S4.500 14.900 4.500 9.600A4 4 0 0 1 12 7.600a4 4 0 0 1 7.500 2c0 5.300-7.500 9.600-7.500 9.600z"/>',
+  speech: '<path d="M5.700 5.500h12.600A1.700 1.700 0 0 1 20 7.200v7a1.700 1.700 0 0 1-1.700 1.700H11.500L7 19.500v-3.600H5.700A1.700 1.700 0 0 1 4 14.200v-7a1.700 1.700 0 0 1 1.700-1.700z"/>',
+  sprout: '<path d="M12 20v-8"/><path d="M12 12.600c-.100-3.700-2.700-6-7.200-6 .100 4 2.700 6.200 7.200 6zM12 10.600c.100-3.300 2.700-5.300 7.200-5.300-.100 3.700-2.700 5.600-7.200 5.300z"/>',
+  list: '<path d="m4.300 7 1.500 1.500 2.800-3M4.300 16.300l1.500 1.500 2.800-3M11.800 7.300h8M11.800 16.600h8"/>',
+  scale: '<path d="M12 5v14.500M8.300 19.500h7.400M5.500 7.300h13"/><path d="m5.500 7.300-2.400 5.600h4.800zM18.500 7.300l-2.400 5.600h4.800z"/>',
+  sound: '<path d="M4.500 10v4h3.200l4.300 3.600V6.400L7.700 10z"/><path d="M15.300 9.200a4 4 0 0 1 0 5.600M17.900 6.800a7.400 7.400 0 0 1 0 10.400"/>',
+  pin: '<path d="M12 20.500s6.400-5.800 6.400-10.600a6.400 6.400 0 0 0-12.800 0c0 4.800 6.400 10.600 6.400 10.600z"/><circle cx="12" cy="9.900" r="2.200"/>',
+  calendar: '<rect x="4.200" y="5.800" width="15.600" height="13.700" rx="2.200"/><path d="M4.200 10.200h15.600M8.500 3.900v3.600M15.500 3.900v3.600"/>',
+  bolt: '<path d="M13 3.800 6 13.400h5.200L10.700 20.200 18 10.400h-5.300z"/>'
 };
 function bookIcon(n, cls){ return `<svg class="bi${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${BOOK_ICONS[n] || ''}</svg>`; }
 /* the scenes: drawn by hand, a few lines each */
@@ -5334,7 +5409,7 @@ function poetBlock(P, big){
 ROUTES.close = () => {
   const L = crAll(), w = crWeek(), mine = crMine(), finished = L.filter(P => P.poems.length && P.poems.every((x, i) => (mine[P.id + '_' + i] || {}).done)).length, busy = S.busy.has('crMore');
   return [['sub', subnav('workshop', 'close')], ['cr', `<section><h2>${esc(tt('सूक्ष्म वाचन: आठवड्याचा कवी', 'Close reading: poet of the week'))}</h2>
-  <p class="note" style="max-width:75ch">${esc(tt(`दर आठवड्याला एक कवी आणि त्यांच्या पाच गाजलेल्या कविता. यादीत ${fnum(L.length)} कवी, ${fnum(finished)} पूर्ण. भाषा आलटून पालटून येतात; यादी संपली की यंत्र किंवा तुम्ही नवे कवी जोडता. कविता इथे छापलेल्या नाहीत: दुव्यावरून किंवा पुस्तकातून वाचा. कवीचं चरित्र ‘ग्रंथालय → चरित्रं’ मध्ये असू शकतं.`, `Each week one poet and five acclaimed poems. ${L.length} poets on the list, ${finished} finished. Languages take turns; when the list runs out, the machine or you add more. The poems are not printed here: read them from the link or the book. The poet’s life may be under Library → Lives.`))}</p>
+  <p class="note" style="max-width:75ch">${esc(tt(`यादीत ${fnum(L.length)} कवी, ${fnum(finished)} पूर्ण. कविता इथे छापलेल्या नाहीत: दुव्यावरून किंवा पुस्तकातून वाचा. नवा कवी खाली जोडता येतो.`, `${L.length} poets on the list, ${finished} finished. The poems are not printed here: read them from the link or the book. You can add a poet below.`))}</p>
   <details class="subgrp"${OPEN['sg:crm'] ? ' open' : ''} data-sg="crm"><summary><h3 class="subhead">${esc(tt('पद्धत: सात प्रश्न', 'The method: seven questions'))}</h3></summary><ol>${CR_STEPS.map(s => `<li>${esc(LT(s))}</li>`).join('')}</ol></details>
   ${w ? `<div class="sp"><h3>${esc(tt('या आठवड्याचा कवी', 'This week’s poet'))}</h3><span class="row">${btn('crStep', '←', 'ghost', 'data-d="-1" aria-label="' + esc(tt('आधीचा कवी', 'Previous poet')) + '"')}${btn('crStep', tt('पुढचा कवी', 'Next poet') + ' →', 'ghost', 'data-d="1"')}</span></div>${poetBlock(w, true)}` : ''}
   <h3>${esc(tt('सगळे कवी', 'All the poets'))}</h3>
@@ -5590,7 +5665,7 @@ function phCard(p, big){
 ROUTES.phil = () => {
   const L = phAll(), w = phWeek(), ex = val('phE', 'all'), mine = phMine(), done = L.filter(p => (mine[p.id] || {}).done).length;
   const shown = L.filter(p => ex === 'all' || eraOf(p) === ex);
-  return [['sub', subnav('atlas', 'phil')], ['phh', `<h1>${esc(tt('तत्त्वज्ञ', 'Philosophers'))}</h1>${prin('connect', tt(`${fnum(L.length)} तत्त्वज्ञ, ${fnum(PH.length)} परंपरांतून: भारतीय, चिनी, अरबी-फारसी, ग्रीक, युरोपीय, आणि वसाहतोत्तर. दर आठवड्याला एक, परंपरा आलटून पालटून; सोबत बाळगायला एक प्रश्न. ${fnum(done)} पूर्ण.`, `${L.length} philosophers from ${PH.length} traditions: Indian, Chinese, Arabic and Persian, Greek, European and decolonial. One a week, the traditions taking turns, with a question to carry. ${done} done.`))}<p class="note"><a href="#thinker">${esc(tt('आठवड्याचा विचारवंत: पूर्ण ओळख', 'Thinker of the week: a full introduction'))} →</a></p>`],
+  return [['sub', subnav('atlas', 'phil')], ['phh', `<h1>${esc(tt('तत्त्वज्ञ', 'Philosophers'))}</h1><p class="note small">${esc(tt(`${fnum(L.length)} तत्त्वज्ञ · ${fnum(PH.length)} परंपरा · ${fnum(done)} पूर्ण`, `${L.length} philosophers · ${PH.length} traditions · ${done} done`))}</p><p class="note"><a href="#thinker">${esc(tt('आठवड्याचा विचारवंत: पूर्ण ओळख', 'Thinker of the week: a full introduction'))} →</a></p>`],
     ['phw', w ? `<div class="sp"><h2 style="margin:0">${esc(tt('या आठवड्याचा तत्त्वज्ञ', 'This week’s philosopher'))}</h2><span class="row">${btn('phStep', '←', 'ghost', 'data-d="-1" aria-label="' + esc(tt('आधीचा', 'Previous')) + '"')}${btn('phStep', tt('पुढचा', 'Next') + ' →', 'ghost', 'data-d="1"')}</span></div>${phCard(w, true)}` : ''],
     ['phl', `<h2 class="sec">${esc(tt('सगळे तत्त्वज्ञ', 'All the philosophers'))}</h2>
     <div class="chips" role="group" style="margin-bottom:8px">${[['all', 'सगळे काळ', 'Every age']].concat(ERA.map(e => e.slice(0, 3))).map(([k, m, e]) => `<button type="button" class="cat" data-a="phE" data-k="${k}" aria-pressed="${ex === k}">${esc(tt(m, e))} ${fnum(k === 'all' ? L.length : L.filter(p => eraOf(p) === k).length)}</button>`).join('')}</div>
@@ -7917,7 +7992,7 @@ async function gdFlush(app){
     gdSoon(app, 60000);
   } finally {
     if (app === GD.app && S.gdTell && Date.now() - S.gdTell < 60000 && !gdQ(app).length){ S.gdTell = 0; const L = gdLast(); setTimeout(() => toast(tt('Google Doc मध्ये गेलं ✓', 'Saved to your Google Doc ✓'), L && L.url ? {label: tt('Doc उघडा', 'Open the Doc'), fn: () => window.open(L.url, '_blank', 'noopener')} : undefined), 1800); }
-    GDT['b' + app] = false; if (typeof paint === 'function' && location.hash === '#charter') paint(); }
+    GDT['b' + app] = false; if (typeof paint === 'function' && ['#charter', '#data'].includes(location.hash)) paint(); }
 }
 /* how an item reads in the Doc: sections by kind, newest first within each */
 const GD_SECS = [['कविता', ['poem']], ['अवतरणं', ['quote']], ['साहित्यिक उतारे', ['sentence', 'conversation', 'character']], ['वैचारिक निरीक्षणं', ['idea', 'question']], ['माहिती', ['info']], ['इतर शोध', ['find', 'image', 'film', 'music', 'memory', 'place']], ['शब्दसंपदा', []]];
@@ -8178,9 +8253,8 @@ ROUTES.find = () => {
     <div class="card">${inp('fdQ', tt('उदा. एकटेपणा, "शब्द ही रह जाते हैं", ग़ालिब', 'e.g. loneliness, "a quoted phrase", Ghalib'), '', 'type="search" enterkeyhint="search" autocomplete="off"')}
     <div class="row" style="margin-top:8px;flex-wrap:wrap">${[['all', 'सगळं', 'All'], ['full', 'पूर्ण प्रती', 'Full copies'], ['excerpt', 'उतारे', 'Excerpts'], ['meta', 'लेखांची माहिती', 'Post details']].map(([k, m, e]) => btn('fdScope', tt(m, e), scope === k ? 'ink' : 'ghost', `data-k="${k}"`)).join('')}
     <select id="fdL" aria-label="${esc(tt('भाषा', 'Language'))}"><option value="">${esc(tt('सगळ्या भाषा', 'All languages'))}</option>${[['mr', 'मराठी'], ['hi', 'हिंदी'], ['ur', 'उर्दू'], ['en', 'English']].map(([k, m]) => `<option value="${k}"${lang === k ? ' selected' : ''}>${m}</option>`).join('')}</select>
-    ${S.sample && !S.sampleOff && q.trim() ? btn('fdAI', S.busy.has('fdai') ? tt('विचारतोय…', 'Asking…') : tt('यंत्राकडून जवळचे शब्द', 'Related words from the machine'), 'ai', S.busy.has('fdai') ? 'disabled' : '') : ''}</div>
-    ${themes.length ? `<p class="note small" style="margin:8px 0 0">${esc(tt('विषय', 'Theme'))}: ${themes.map(t => `<b>${esc(t)}</b>`).join(', ')} — ${esc(tt('जवळच्या शब्दांसह', 'with related words'))}</p>` : ''}${S.fdExtra && S.fdExtra.q === q.trim() ? `<p class="note small" style="margin:4px 0 0">${esc(tt('यंत्राचे शब्द', 'Machine’s words'))}: ${S.fdExtra.ws.map(esc).join(', ')}</p>` : ''}</div>`],
-    ['fdr', q.trim() ? `<h2 class="sec">${esc(tt(`${fnum(res.length)} सापडले`, `${res.length} found`))}</h2>${res.slice(0, n).map(row).join('') || `<p class="empty">${esc(tt('काही सापडलं नाही. शब्दाचं दुसरं रूप किंवा दुसरी भाषा वापरून पाहा.', 'Nothing found. Try another form of the word or another language.'))}</p>`}${res.length > n ? btn('fdMore', tt('आणखी दाखवा', 'Show more'), 'ghost') : ''}` : '']];
+    ${S.sample && !S.sampleOff && q.trim() ? btn('fdAI', S.busy.has('fdai') ? tt('विचारतोय…', 'Asking…') : tt('यंत्राकडून जवळचे शब्द', 'Related words from the machine'), 'ai', S.busy.has('fdai') ? 'disabled' : '') : ''}</div></div>`],
+    ['fdr', q.trim() ? `${themes.length ? `<p class="note small" style="margin:8px 0 0">${esc(tt('विषय', 'Theme'))}: ${themes.map(t => `<b>${esc(t)}</b>`).join(', ')} — ${esc(tt('जवळच्या शब्दांसह', 'with related words'))}</p>` : ''}${S.fdExtra && S.fdExtra.q === q.trim() ? `<p class="note small" style="margin:4px 0 0">${esc(tt('यंत्राचे शब्द', 'Machine’s words'))}: ${S.fdExtra.ws.map(esc).join(', ')}</p>` : ''}<h2 class="sec">${esc(tt(`${fnum(res.length)} सापडले`, `${res.length} found`))}</h2>${res.slice(0, n).map(row).join('') || `<p class="empty">${esc(tt('काही सापडलं नाही. शब्दाचं दुसरं रूप किंवा दुसरी भाषा वापरून पाहा.', 'Nothing found. Try another form of the word or another language.'))}</p>`}${res.length > n ? btn('fdMore', tt('आणखी दाखवा', 'Show more'), 'ghost') : ''}` : '']];
 };
 ACT.fdScope = b => { D.fdS = b.dataset.k; S.fdN = 60; paint(); };
 ACT.fdMore = () => { S.fdN = (S.fdN || 60) + 100; paint(); };
@@ -9942,6 +10016,7 @@ ready.then(() => setTimeout(() => { fcDocsLoad().then(() => { FC.key = ''; const
 /* ================= two small habits of an iPhone app (29 Dec 2026), shared by Sahitya OS and Bimbkosh =================
    1. Swipe right from the left edge to go back (only when opened from the Home Screen; in Safari its own swipe does it).
    2. Enter in a one-line box presses that box's button (paragraph boxes keep Enter for a new line).
+   3. Swipe left or right anywhere on the page to take the next or the previous option at the top (31 Dec 2026).
    Each app sets window.APP_BACK to its own "go back" (close the open sheet or panel first, then the previous page). */
 (function(){
   /* ---------- Enter presses the button ---------- */
@@ -10007,6 +10082,50 @@ ready.then(() => setTimeout(() => { fcDocsLoad().then(() => { FC.key = ''; const
     if (dx >= MIN && dy < dx * 0.6 && Date.now() - t0 < 1000){ try { window.APP_BACK(); } catch (err) { console.error(err); } }
   }, {passive: true});
   addEventListener('touchcancel', () => { on = false; hide(); }, {passive: true});
+
+  /* ---------- swipe left or right: the next or the previous option at the top ----------
+     Each app's window.APP_SWIPE(el) says what lies on either side of here: {next, prev: {t: its name, go: do it and return what to slide in, or a promise of it}, last, first}, or null.
+     A small pill at the edge names where the swipe leads; drag back to change your mind. Never starts in a row that scrolls sideways, a slider,
+     a map, the text box you are typing in, or at the very edge (that is "back"). */
+  const GO = 54;
+  let W = null, wx = 0, wy = 0, wt = 0, lock = false, pill = null;
+  const still = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const sideways = el => { for (let n = el; n && n.nodeType === 1 && n !== document.body; n = n.parentElement){ if (n.scrollWidth > n.clientWidth + 4){ const ox = getComputedStyle(n).overflowX; if (ox === 'auto' || ox === 'scroll') return true; } } return false; };
+  const taken = el => {
+    if (el.closest('[data-noswipe],input[type=range],canvas,audio,video,select,[contenteditable=true],[role=slider],dialog[open]')) return true;
+    const a = document.activeElement; if (a && a !== document.body && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.contains(el)) return true;
+    if (window.getSelection && String(getSelection())) return true;
+    return sideways(el);
+  };
+  const label = dx => {
+    const next = dx < 0, o = next ? W.next : W.prev, far = Math.abs(dx), k = Math.min(1, far / GO);
+    if (!pill){ pill = document.createElement('div'); pill.setAttribute('aria-hidden', 'true'); document.body.appendChild(pill); }
+    pill.className = 'swpill ' + (next ? 'next' : 'prev') + (o ? far >= GO ? ' on' : '' : ' none');
+    pill.textContent = o ? (next ? o.t + '  ›' : '‹  ' + o.t) : next ? W.last || '' : W.first || '';
+    pill.style.opacity = pill.textContent ? String(k) : '0'; pill.style.transform = `translate(${(next ? 1 : -1) * (1 - k) * 36}px,-50%)`;
+  };
+  const unlabel = ms => { const p = pill; if (p) setTimeout(() => { if (!W) p.style.opacity = '0'; }, ms || 0); };
+  const slideIn = (list, next) => { if (still() || !list) return; if (list.then){ list.then(x => slideIn(x, next)).catch(() => {}); return; } for (const n of [...list].slice(0, 12)) if (n && n.animate && n.offsetParent) n.animate([{transform: `translateX(${next ? 34 : -34}px)`, opacity: 0.25}, {transform: 'none', opacity: 1}], {duration: 210, easing: 'cubic-bezier(.2,.7,.3,1)'}); };
+  addEventListener('touchstart', e => {
+    if (W) unlabel(); W = null; lock = false; if (e.touches.length !== 1 || typeof window.APP_SWIPE !== 'function') return;
+    const t = e.touches[0], el = e.target; if (!el || !el.closest || t.clientX <= EDGE || t.clientX >= innerWidth - 14 || taken(el)) return;
+    let o = null; try { o = window.APP_SWIPE(el); } catch (err) { console.error(err); }
+    if (!o || !(o.next || o.prev)) return;
+    W = o; wx = t.clientX; wy = t.clientY; wt = Date.now();
+  }, {passive: true});
+  addEventListener('touchmove', e => {
+    if (!W) return; if (e.touches.length !== 1){ W = null; unlabel(); return; }
+    const t = e.touches[0], dx = t.clientX - wx, ax = Math.abs(dx), ay = Math.abs(t.clientY - wy);
+    if (!lock){ if (ax < 10 && ay < 10) return; if (ax <= ay * 1.4){ W = null; return; } lock = true; }
+    else if (ay > 44 && ay > ax * 0.8){ W = null; unlabel(); return; }   /* a thumb scrolling in an arc is still scrolling */
+    label(dx);
+  }, {passive: true});
+  addEventListener('touchend', e => {
+    if (!W) return; const o = W, t = e.changedTouches[0], dx = t.clientX - wx, ax = Math.abs(dx), dt = Date.now() - wt, x = dx < 0 ? o.next : o.prev, was = lock && Math.abs(t.clientY - wy) <= Math.max(30, ax * 0.8); W = null; lock = false;
+    if (was && x && (ax >= GO || (ax >= 34 && dt < 240)) && dt < 1500){ let L = null; try { L = x.go(); } catch (err) { console.error(err); } slideIn(L, dx < 0); unlabel(420); } else unlabel(was && !x ? 500 : 0);
+  }, {passive: true});
+  addEventListener('touchcancel', () => { W = null; lock = false; unlabel(); }, {passive: true});
+
   window.__gestures = {enterTarget, standalone};
 })();
 
@@ -10017,6 +10136,345 @@ window.APP_BACK = () => {
   const im = $('#shimg'); if (im && !im.hidden){ ACT.shX(); return; }
   const r = route(); if (r.name === 'today' && !/^#?[a-z]/.test(location.hash.replace('#today', ''))) return;
   if (history.length > 1) history.back(); else location.hash = 'today';
+};
+
+/* ---- 49ze-about.js ---- */
+/* =================== what every page is for (31 Dec 2026) ===================
+   Each page opens with why it exists, then how to use it, with an example, and where to go next. One table, by page.
+   i: icon · l: one line for lists · w: why · s: steps · e: example · n: pages that come naturally after this one. Each text is [Marathi, English]. */
+const ABOUT = {
+  /* ---------- inbox ---------- */
+  discover: {i: 'inbox', l: ['मराठी, हिंदी-उर्दू आणि इंग्रजी नियतकालिकांतलं नवं लेखन, एकाच जागी.', 'New writing from Marathi, Hindi-Urdu and English magazines, in one place.'],
+    w: ['रोज डझनभर संकेतस्थळं उघडून पाहणं शक्य नसतं, आणि चांगलं लेखन हातातून निसटतं. तुम्ही निवडलेल्या नियतकालिकांतलं नवं लेखन इथे दर चार तासांनी आपोआप गोळा होतं: कविता, कथा, लेख, मुलाखती. ही संपवायची रांग नाही; आज काय वाचायचं ते निवडायची जागा आहे.', 'No one can open dozens of sites a day, and good writing slips past. New work from the magazines you chose is gathered here every four hours: poems, stories, essays, interviews. It is not a queue to finish but a place to choose today’s reading.'],
+    s: [['वरून भाषा निवडा. बोट डावीकडे सरकवलं की पुढची भाषा येते.', 'Pick a language at the top. Swipe left for the next one.'], ['‘वाचा’ ॲपमध्येच उघडतं. ‘वहीत घ्या’ म्हणजे कारणासह जपणं, ‘नंतर’ म्हणजे आज नाही, ‘सोडा’ म्हणजे यादीतून बाजूला.', '‘Read’ opens it here. ‘Keep’ saves it with a reason, ‘Later’ puts it off, ‘Let go’ clears it away.'], ['‘गाळणी’तून फक्त कविता किंवा एकच नियतकालिक पाहता येतं. जुनं काही जात नाही; ते ‘जुने’मध्ये राहतं.', 'The filter shows only poems, or one magazine. Nothing old is lost; it stays under ‘Older’.']],
+    e: ['सकाळी चहासोबत ‘कविता’ ही गाळणी लावा आणि एकच वाचा.', 'With the morning tea, filter to poems and read just one.'], n: ['find', 'unread', 'surprise']},
+  find: {i: 'search', l: ['एक शब्द किंवा विषय लिहा: लेख, जतन प्रती, उतारे, शब्द आणि व्यक्ती, सगळीकडे शोधतं.', 'Type a word or a theme: it looks through posts, copies, passages, words and people.'],
+    w: ['‘स्थलांतरावरची ती कविता कुठे वाचली होती?’ अशा वेळी इथे या. आवकेतले सगळे लेख, जतन प्रतींचा पूर्ण मजकूर, वहीतले उतारे, शब्द आणि व्यक्ती, हे सगळं एकाच वेळी शोधलं जातं. विषय मराठीत लिहिला तरी हिंदी, उर्दू आणि इंग्रजीतले जवळचे शब्दही शोधले जातात.', '‘Where did I read that poem about migration?’ Come here. It searches every post in the inbox, the full text of your copies, your passages, words and people at once. Write a theme in one language and the nearby words in the others are searched too.'],
+    s: [['विषय (एकटेपणा, शहर) किंवा लेखकाचं नाव लिहा.', 'Type a theme (loneliness, the city) or a writer’s name.'], ['नेमका शब्दसमूह हवा असेल तर तो “अवतरणचिन्हांत” लिहा.', 'For an exact phrase, put it in “quotation marks”.'], ['खालून ‘पूर्ण प्रती’ किंवा ‘उतारे’ आणि भाषा निवडून यादी छोटी करा.', 'Narrow it to full copies or passages, and to one language.']],
+    e: ['‘घर’ शोधा, भाषा ‘उर्दू’ ठेवा: एकाच विषयावर दुसऱ्या भाषेत काय लिहिलं गेलंय ते दिसतं.', 'Search ‘home’ with the language set to Urdu, and see one theme through another tongue.'], n: ['authors', 'copies', 'voices']},
+  daily: {i: 'calendar', l: ['रोज सकाळी नवे: विश्वकोशातल्या पाच नोंदी, एक कलाकार, एक इंग्रजी कविता.', 'New each morning: five encyclopaedia entries, an artist, a poem in English.'],
+    w: ['साहित्याबाहेरचं काहीतरी रोज थोडं वाचलं की लिहिताना वेगळ्या जगातले शब्द हाताशी येतात. इथे मराठी विश्वकोशातल्या पाच नोंदी, Nitch वरची एक व्यक्ती, Poetry Foundation ची आजची कविता आणि सिनेमावरचा एक लेख असतो. हे फक्त वाचण्यासाठी आहे; आवकेत काही साठत नाही.', 'A little reading outside literature each day puts words from other worlds within reach. Here are five entries from the Marathi encyclopaedia, one artist from Nitch, today’s poem from the Poetry Foundation and an essay on cinema. It is only for reading; nothing piles up in the inbox.'],
+    s: [['एखादा दुवा निवडा; तो ॲपमध्येच उघडतो.', 'Pick a link; it opens inside the app.'], ['शब्दावर टॅप केलं की अर्थ येतो; ‘ऐका’ही चालतं.', 'Tap a word for its meaning; ‘Listen’ works too.'], ['आवडलेली व्यक्ती ‘व्यक्तींत जोडा’, म्हणजे ती पहिली भेट विसरली जात नाही.', 'Use ‘Add to People’ for an artist you like, so the first meeting is not forgotten.']],
+    e: ['विश्वकोशात ‘भरती-ओहोटी’ची नोंद वाचली, की विरहावरच्या कवितेला एक खरी क्रिया मिळते.', 'Read the entry on tides, and a poem about absence finds a real verb.'], n: ['quiet', 'people', 'surprise']},
+  quiet: {i: 'leaf', l: ['मोठ्या बातम्यांत न दिसणाऱ्या गोष्टी: बर्फ, नद्या, दूरची गावं, शांत vlogs.', 'What the headlines miss: ice, rivers, far villages, quiet vlogs.'],
+    w: ['बातम्या मोठ्या आवाजात येतात, पण कवितेला लागणारं जग बहुतेक वेळा शांत असतं: विरघळणारी जमीन, सुटत चाललेलं गाव, आटलेली नदी. इथे अशा कमी सांगितल्या गेलेल्या गोष्टी आणि शब्दांविना रोजचं जगणं दाखवणारे vlogs आहेत. आवकेत काहीही जात नाही; पाहा आणि सोडून द्या.', 'The news is loud, but the world a poem needs is usually quiet: thawing ground, a village emptying, a river gone dry. Here are such little-told stories, and vlogs of everyday life almost without words. Nothing goes to the inbox; look, and let it go.'],
+    s: [['वरच्या दोन मोठ्या गोष्टी आधी वाचा; प्रत्येकाखाली कवितेसाठी एक प्रश्न आहे.', 'Read the two big stories first; each ends with a question for a poem.'], ['‘ताज्या’ यादीत वरून प्रदेश निवडा: आर्क्टिक, भारत…', 'In the latest list, choose a region: the Arctic, India…'], ['आकडे लिहू नका. एकच झाड, एकच घर, एकच माणूस निवडा.', 'Leave the figures. Choose one tree, one house, one person.']],
+    e: ['गोठलेली जमीन विरघळते तेव्हा काय परत येतं? तिथून सुरू झालेली कविता हवामानाची राहत नाही, आठवणीची होते.', 'When frozen ground thaws, what comes back? A poem that starts there stops being about climate and becomes one about memory.'], n: ['daily', 'workshop', 'motifs']},
+  social: {i: 'globe', l: ['समाजमाध्यमांवर दिसलेलं टिपायला; मूळ स्रोत सापडेपर्यंत ते ‘फक्त शोधासाठी’.', 'Note what you see on social media; until you find the source it stays ‘for discovery only’.'],
+    w: ['समाजमाध्यमांवर चांगली ओळ किंवा नवा वाद आधी दिसतो, पण तिथे नाव, तारीख आणि मजकूर तिन्ही चुकीचे असू शकतात. म्हणून इथलं प्रत्येक टिपण ‘फक्त शोधासाठी’ या शिक्क्यासह राहतं, जोपर्यंत तुम्ही मूळ स्रोत शोधत नाही. ऐकीव गोष्ट आणि तपासलेली गोष्ट वेगळी ठेवायला ही खोली आहे.', 'A fine line or a new quarrel shows up first on social media, where the name, the date and the text can all be wrong. So everything noted here is stamped ‘for discovery only’ until you find its source. This page keeps hearsay apart from what you have checked.'],
+    s: [['दिसलेला मजकूर, कुणाच्या खात्यावर आणि का थांबलात ते लिहा.', 'Write what you saw, on whose account, and why it stopped you.'], ['मूळ पुस्तक, लेख किंवा भाषण सापडलं की ते जोडा.', 'When you find the book, article or speech behind it, add it.'], ['मोठा वाद असेल तर ‘वादपत्र उघडा’, म्हणजे दोन्ही बाजू एका जागी.', 'If it is a real debate, open a dossier, so both sides sit together.']],
+    e: ['‘ही ओळ ग़ालिबची’ असं लिहिलेली पोस्ट: आधी इथे, दीवान तपासल्यावर मगच वहीत.', 'A post says ‘this line is Ghalib’s’: note it here first; it enters the notebook only after you check the Diwan.'], n: ['dossiers', 'refs', 'find']},
+
+  /* ---------- watch and listen ---------- */
+  tube: {i: 'play', l: ['लेखकांच्या मुलाखती, व्याख्यानं, वाचनं; उतारा आणि वेळेच्या खुणांसह अभ्यासाला.', 'Interviews, lectures and readings, with transcripts and time marks to study from.'],
+    w: ['लेखकाचा आवाज ऐकला की त्याच्या ओळी वेगळ्या वाचता येतात. पण व्हिडिओ पाहून संपतो आणि दुसऱ्या दिवशी काही आठवत नाही. इथे निवडक मुलाखती, व्याख्यानं आणि वाचनं आहेत, आणि प्रत्येकासोबत उतारा, वेळेच्या खुणा आणि तुमच्या नोंदी राहतात. पाहणं म्हणजे शिकणं नव्हे; थांबून लिहिणं म्हणजे शिकणं.', 'Once you have heard a writer’s voice you read the lines differently. But a video ends, and by the next day it is gone. Here are chosen interviews, lectures and readings, and each keeps its transcript, time marks and your notes. Watching is not learning; stopping to write is.'],
+    s: [['‘आजचे व्हिडिओ’तून एक निवडा, किंवा खालच्या अभ्यासक्रमातून ज्येष्ठ लेखक.', 'Pick one from today’s videos, or a senior writer from the course below.'], ['‘यादीत घ्या’ म्हणजे तो व्हिडिओ तुमचा: मग उतारा आणि अवतरणं जोडता येतात.', '‘Add to my list’ makes it yours: then you can add a transcript and quotations.'], ['पाहताना थांबा, वेळ आणि एक वाक्य लिहा.', 'Pause as you watch; write the time and one sentence.']],
+    e: ['वीस मिनिटांच्या मुलाखतीतलं एकच वाक्य वहीत आलं, तर ती मुलाखत वाया गेली नाही.', 'If one sentence of a twenty-minute interview reaches your notebook, the interview was not wasted.'], n: ['arts', 'writers', 'dossiers']},
+  arts: {i: 'image', l: ['चित्रं आणि संगीत कवीच्या नजरेने: काय पाहायचं, काय ऐकायचं, आणि त्यातून काय लिहायचं.', 'Paintings and music for a poet: what to look for, what to hear, what to write from it.'],
+    w: ['चित्र शब्दांशिवाय बोलतं आणि संगीत अर्थाशिवाय हलवतं; कवितेला दोन्ही शिकण्यासारखं आहे. इथे निवडक चित्रकार आणि रचना आहेत, आणि प्रत्येकासोबत त्यातून कवीने काय घ्यायचं ते एका ओळीत. चित्राबद्दल लिहायचं नाही; चित्रासारखं लिहायचं.', 'A painting speaks without words and music moves us without meaning; a poem can learn from both. Here are chosen painters and pieces, each with a line on what a poet can take from it. Do not write about the painting; write like it.'],
+    s: [['एक चित्र निवडा आणि दहा मिनिटं फक्त पाहा.', 'Choose one painting and simply look for ten minutes.'], ['‘कवीसाठी’ ही ओळ वाचा, मग लिहायला बसा.', 'Read the ‘For a poet’ line, then sit down to write.'], ['झालं की ‘पाहिलं’ दाबा; पुढच्या वेळी नवं येतं.', 'Mark it ‘Seen’, and next time choose another.']],
+    e: ['रझांचा बिंदू पाहून: एकच शब्द सात ओळींत सात वेळा, प्रत्येक वेळी वेगळ्या वजनाने.', 'After Raza’s bindu: one word, seven times in seven lines, with a different weight each time.'], n: ['craft', 'tube', 'workshop']},
+
+  /* ---------- writers and ideas ---------- */
+  writers: {i: 'person', l: ['प्रत्येक लेखकाचं एक पान: लेख, उतारे, व्हिडिओ आणि तुमच्या टिपा.', 'A page for each writer: posts, passages, videos and your notes.'],
+    w: ['एखाद्या लेखकाबद्दल जे काही आहे ते वेगवेगळ्या जागी विखुरलेलं असतं: एक मुलाखत इथे, एक कविता तिथे, एक टिपण वहीत. या पानावर नाव निवडलं की ते सगळं एकत्र दिसतं. पुरस्कारप्राप्त लेखक, तुमच्या आवकेत भेटणारे लेखक आणि तुम्ही स्वतः जोडलेल्या व्यक्ती, सगळे इथे आहेत.', 'What there is on a writer lies scattered: an interview here, a poem there, a note in the notebook. Choose a name on this page and it all comes together. Prize-winning writers, the writers in your inbox, and the people you have added are all here.'],
+    s: [['नाव शोधा; रोमन अक्षरांतही चालतं (ghalib, tukaram).', 'Search a name, in Roman letters too (ghalib, tukaram).'], ['भाषेनुसार कप्पे पाहा; ‘सगळे’ दाबलं की पूर्ण यादी.', 'Browse the shelves by language; ‘All’ opens the whole list.'], ['खाली ‘आणखी’मध्ये विचारवंत, नकाशा, चरित्रं आणि वाचनमार्ग आहेत.', 'Under ‘More’ at the bottom are the thinkers, the map, the lives and the trails.']],
+    e: ['विनोद कुमार शुक्ल उघडा: त्यांच्यावरचे लेख, त्यांचे उतारे आणि मुलाखत एकाच पानावर.', 'Open Vinod Kumar Shukla: the essays on him, passages by him and an interview, on one page.'], n: ['lives', 'close', 'trails']},
+  thinker: {i: 'star', l: ['दर आठवड्याला एक विचारवंत: मुख्य कल्पना सोप्या भाषेत, आणि बाळगायला एक प्रश्न.', 'One thinker a week: the main ideas in plain words, and a question to carry.'],
+    w: ['मार्क्स, फुले, सिमोन द बोव्हुआर ही नावं आपण वापरतो, पण त्यांचं नेमकं म्हणणं काय होतं ते सांगता येत नाही. इथे वर्षाचे ५२ विचारवंत आहेत, आठवड्याला एक: ओळख, मुख्य कल्पना रोजच्या उदाहरणांसह, त्यांच्यावरची टीका, आणि आठवडाभर मनात ठेवायचा एक प्रश्न. विचार कळला की कवितेत त्याचं भाषण करावं लागत नाही.', 'We use names like Marx, Phule and de Beauvoir without being able to say what they actually argued. Here are 52 thinkers, one a week: who they were, the main ideas with everyday examples, the case against them, and one question to keep in mind. Once an idea is understood, the poem need not make a speech of it.'],
+    s: [['आज फक्त ओळख आणि एक कल्पना वाचा; आठवडा आहे.', 'Today read only the introduction and one idea; you have a week.'], ['प्रश्न सोबत ठेवा आणि दिवसभरात तो कुठे दिसतो ते पाहा.', 'Carry the question and notice where it turns up in your day.'], ['जास्त खोल जायचं असेल तर खालून Claude किंवा ChatGPT ला विचारा.', 'To go deeper, ask Claude or ChatGPT from the buttons below.']],
+    e: ['‘आज हातातली वस्तू कोणी, किती वेळ घालवून बनवली?’ हा प्रश्न चहाच्या कपाला विचारा.', '‘Who made the thing in your hand, and how long did it take?’ Put that question to your teacup.'], n: ['phil', 'dossiers', 'ideas']},
+  people: {i: 'person', l: ['वाचताना पहिल्यांदा भेटलेली माणसं: नाव, कुठे भेटली, आणि त्यांची ओळख.', 'People met for the first time while reading: the name, where, and who they are.'],
+    w: ['लेखात एखादं अनोळखी नाव येतं, ते महत्त्वाचं वाटतं, आणि दोन दिवसांनी ते नाव आठवत नाही. ते इथे लिहा: ॲप त्या व्यक्तीची थोडक्यात ओळख शोधून देतं, आणि ती पहिल्यांदा कुठे भेटली ते तुमच्या शब्दांत राहतं.', 'An unfamiliar name in an essay seems important, and two days later it is gone. Write it here: the app finds a short introduction to the person, and where you first met them stays in your own words.'],
+    s: [['नाव आणि ते कुठे भेटलं ते लिहा.', 'Write the name and where you met it.'], ['‘जतन करा आणि ओळख शोधा’ दाबा.', 'Press ‘Keep and find out who they are’.'], ['पुन्हा भेटले की त्याच पानावर नवी टीप जोडा.', 'When you meet them again, add a note to the same page.']],
+    e: ['एका मुलाखतीत ‘गणेश देवी’ हे नाव आलं: कुठे भेटले ते लिहा, ओळख ॲप आणतं.', 'The name ‘Ganesh Devy’ comes up in an interview: note where; the app brings the introduction.'], n: ['writers', 'ideas', 'refs']},
+  ideas: {i: 'grid', l: ['एक केंद्र आणि त्याच्याभोवतीची नाती: लेखक, लेख, कल्पना एकमेकांशी कसे जोडलेले आहेत.', 'One centre and what surrounds it: how writers, posts and ideas connect.'],
+    w: ['वाचन वाढतं, पण ते वेगवेगळ्या कप्प्यांत राहतं. इथे एक केंद्र निवडा (लेखक, लेख किंवा तुमची स्वतःची कल्पना) आणि त्याला काय काय जोडलेलं आहे ते एका चित्रात पाहा. नवं नातं तुम्ही जोडू शकता; पण ते का, हे लिहावं लागतं, म्हणून नकाशा खोटा होत नाही.', 'Reading grows but stays in separate boxes. Choose a centre here, a writer, a post or an idea of your own, and see in one picture what is tied to it. You can add a link, but you must say why, and that keeps the map honest.'],
+    s: [['केंद्र शोधा, किंवा नवी कल्पना लिहा (उदा. ‘विस्थापन’).', 'Find a centre, or write a new idea (say, ‘displacement’).'], ['गोलावर टॅप केलं की तो नवा केंद्र होतो.', 'Tap a circle and it becomes the new centre.'], ['रंग वाचा: राखाडी नोंदीतून, हिरवा स्रोतावर आधारित, तपकिरी तुमचं, लाल तुटक न तपासलेलं.', 'Read the colours: grey from the record, green from a source, brown your own, dashed red not checked.']],
+    e: ['‘विस्थापन’ केंद्र ठेवा आणि एक कविता, एक चित्रपट, एक आठवण जोडा: कवितेची पार्श्वभूमी तयार होते.', 'Put ‘displacement’ at the centre and tie in a poem, a film and a memory: the ground for a poem is ready.'], n: ['graph', 'trails', 'motifs']},
+  authors: {i: 'search', l: ['तुमच्या संग्रहात कोणत्या लेखकाचं काय आहे; वेगवेगळी नावं आणि लिप्या एकत्र.', 'What you hold by each writer, with every spelling and script of the name together.'],
+    w: ['एकच लेखक ‘Kedarnath Singh’, ‘केदारनाथ सिंह’ आणि ‘के. सिंह’ अशा नावांनी विखुरलेला असतो, म्हणून शोध अर्धाच राहतो. इथे एकदा ती सगळी नावं एकत्र बांधा; मग त्या लेखकाचा शोध जतन होतो आणि नवं काही आलं की एका टिचकीत दिसतं.', 'The same writer is scattered as ‘Kedarnath Singh’, ‘केदारनाथ सिंह’ and ‘K. Singh’, so a search finds only half. Tie the names together here once; the search is saved, and anything new is a tap away.'],
+    s: [['यादीतून लेखक निवडा.', 'Choose a writer from the list.'], ['त्याची इतर नावं आणि लिप्या जोडा.', 'Add the other names and scripts.'], ['पुढच्या वेळी जतन केलेल्या शोधावर टॅप करा.', 'Next time, tap the saved search.']],
+    e: ['‘मुक्तिबोध’ला ‘गजानन माधव मुक्तिबोध’ आणि ‘Muktibodh’ जोडा: लेखांची यादी एकदम वाढते.', 'Join ‘Muktibodh’ to the full name in Devanagari, and the list of posts suddenly grows.'], n: ['find', 'writers', 'lives']},
+  atlas: {i: 'pin', l: ['लेखक, चळवळी आणि नियतकालिकं जगाच्या नकाशावर, त्यांच्यातल्या नात्यांसह.', 'Writers, movements and magazines on a world map, with the ties between them.'],
+    w: ['साहित्याचा इतिहास तारखांनी पाठ होत नाही, पण जागांनी लक्षात राहतो. इथे लेखक, अनुवादक, चळवळी, नियतकालिकं आणि सिनेमा नकाशावर आहेत, आणि त्यांच्यातली नाती रेषांनी. कोण कुणाच्या काळात, किती जवळ किंवा किती दूर लिहीत होतं ते एका नजरेत दिसतं.', 'Literary history does not stick as dates, but it does as places. Here writers, translators, movements, magazines and films sit on a map, with lines for the ties between them. You see at a glance who was writing when, how near and how far.'],
+    s: [['वरून प्रदेश निवडा, मग परंपरा चालू-बंद करा.', 'Choose a region at the top, then switch traditions on or off.'], ['ठिपक्यावर टॅप केलं की त्या व्यक्तीचं पान.', 'Tap a dot for that person’s page.'], ['पोकळ वर्तुळं आधीपासून ठेवलेली आहेत; ‘माझ्या घटकांत घ्या’ दाबलं की ती तुमची होतात.', 'Hollow circles were placed for you; ‘Add to my entities’ makes them yours.']],
+    e: ['पॉल सेलान आणि मुक्तिबोध एकाच काळात लिहीत होते; नकाशावर ते शेजारी नाहीत, पण रेषा काढता येते.', 'Paul Celan and Muktibodh wrote in the same years; they are not neighbours on the map, but you can draw a line.'], n: ['trails', 'lives', 'entities']},
+  phil: {i: 'quill', l: ['१५३ तत्त्वज्ञ परंपरांनुसार; दर आठवड्याला एक, एक प्रश्न आणि कुठून सुरुवात करायची ते.', '153 philosophers by tradition; one a week, with a question and where to begin.'],
+    w: ['तत्त्वज्ञान म्हटलं की ग्रीक आणि जर्मन नावंच समोर येतात. ही यादी बारा परंपरांतली आहे: भारतीय, चिनी, अरबी-फारसी, ग्रीक, युरोपीय आणि वसाहतोत्तर. दर आठवड्याला एक तत्त्वज्ञ येतो, एका ओळीत त्याचा विचार, बाळगायला एक प्रश्न, आणि कुठल्या पुस्तकापासून सुरुवात करायची ते. ‘आठवड्याचा विचारवंत’मध्ये सविस्तर ओळख असते; इथे पूर्ण यादी आणि तुमच्या नोंदी.', 'Say philosophy and only Greek and German names come up. This list spans twelve traditions: Indian, Chinese, Arabic and Persian, Greek, European and postcolonial. Each week brings one philosopher: the thought in a line, a question to carry, and the book to begin with. ‘Thinker of the week’ has the long introduction; here are the full list and your notes.'],
+    s: [['या आठवड्याचा प्रश्न वाचा आणि एका ओळीत उत्तर लिहा.', 'Read this week’s question and answer it in one line.'], ['काळ किंवा परंपरा निवडून यादीत फिरा.', 'Browse the list by period or tradition.'], ['पुस्तक आवडलं तर ‘+ वाचनयादीत’.', 'If a book draws you, add it to the reading list.']],
+    e: ['इब्न रुश्द: ‘भाष्य ही स्वतंत्र निर्मिती असू शकते का?’ अनुवाद करताना हाच प्रश्न सतत येतो.', 'Ibn Rushd: ‘Can a commentary be an original work?’ Every translator meets that question.'], n: ['thinker', 'know', 'reading']},
+  lives: {i: 'feather', l: ['प्रत्येक लेखकाबद्दल पाच महत्त्वाच्या गोष्टी: आयुष्य कसं होतं, लेखन कसं घडलं.', 'Five facts on each writer: how they lived, how the work came about.'],
+    w: ['कविता वाचण्याआधी कवीचं पूर्ण चरित्र वाचायची गरज नसते, पण काही गोष्टी माहीत असल्या की ओळी उघडतात: कुठली नोकरी, कोणता तोटा, कोणता खटला. इथे प्रत्येक लेखकाच्या अशा पाचच गोष्टी आहेत; दोन मिनिटांत वाचून होतात.', 'You need not read a whole biography before a poem, but a few facts open the lines: which job, which loss, which trial. Here are just five such facts for each writer, read in two minutes.'],
+    s: [['भाषेचा कप्पा उघडा आणि लेखक निवडा.', 'Open a language and choose a writer.'], ['पाच गोष्टी वाचा, मग त्यांची एक कविता.', 'Read the five facts, then one poem.'], ['कोणती गोष्ट कवितेत दिसते ते स्वतःला विचारा.', 'Ask yourself which fact shows in the poem.']],
+    e: ['मर्ढेकरांवर अश्लीलतेचा खटला चालला होता हे कळलं की त्यांच्या ओळींतला ताण वेगळा ऐकू येतो.', 'Knowing Mardhekar was tried for obscenity, you hear the tension in his lines differently.'], n: ['close', 'writers', 'atlas']},
+  trails: {i: 'arrow', l: ['एका लेखकापासून दुसऱ्यापर्यंतचे धागे: कोणी कुणाला घडवलं, आणि पुरावा काय.', 'Threads from one writer to the next: who shaped whom, and on what evidence.'],
+    w: ['वाचनाला दिशा नसली की ते विस्कळीत होतं. वाचनमार्ग म्हणजे एका लेखकापासून दुसऱ्याकडे जाणारी वाट: कबीर ते रवींद्रनाथ ते पाउंड. प्रत्येक पावलाला कारण आणि आधार लिहिलेला असतो, म्हणून ‘प्रभाव’ हा शब्द उगाच वापरला जात नाही. एक मार्ग निवडलात की पुढची तीन-चार पुस्तकं आपोआप ठरतात.', 'Reading without a direction scatters. A trail leads from one writer to another: Kabir to Tagore to Pound. Every step has a reason and a source, so ‘influence’ is never claimed lightly. Choose a trail and your next three or four books are decided.'],
+    s: [['तयार मार्गांपैकी एक उघडा आणि बाण वाचा.', 'Open one of the ready trails and read its arrows.'], ['आवडला तर तो तुमच्या मार्गांत घ्या; पुढची पावलं तुम्ही जोडा.', 'Take it into your own trails and add the next steps yourself.'], ['जिथे ‘तुलना’ लिहिलं आहे तिथे पुरावा नाही, फक्त साम्य आहे.', 'Where it says ‘comparison’ there is no evidence, only likeness.']],
+    e: ['मुक्तिबोध → नामवर सिंह → सेलान → तार्कोव्स्की: एक महिन्याचं वाचन आणि एक चित्रपट.', 'Muktibodh → Namvar Singh → Celan → Tarkovsky: a month’s reading, and one film.'], n: ['graph', 'atlas', 'reading']},
+  graph: {i: 'link', l: ['तुमच्या वहीतल्या गोष्टी एकमेकांशी का जोडल्या आहेत, ते कारणासह.', 'Why the things in your notebook are joined, each with its reason.'],
+    w: ['दोन गोष्टी जोडलेल्या आहेत एवढं पुरेसं नसतं; त्या का जोडल्या ते लिहिलं की ते नातं तुमचं होतं. या पानावर एक केंद्र निवडलं की त्याची सगळी नाती कारणासकट वाचता येतात, आणि प्रत्येक नातं कुणी जोडलं तेही: तुम्ही, स्रोताने, समीक्षकाने की यंत्राने.', 'It is not enough that two things are joined; write why, and the link becomes yours. Choose a centre here and read all its ties with their reasons, and who made each one: you, a source, a critic or the machine.'],
+    s: [['खालून केंद्र निवडा: लेखक, नोंद किंवा तुमचा मसुदा.', 'Pick a centre below: a writer, an entry or a draft of yours.'], ['प्रत्येक बाणाखालचं कारण वाचा. कारण आठवत नसेल तर तो बाण काढा.', 'Read the reason under each arrow. If it no longer convinces you, remove it.'], ['नवं नातं जोडताना एक पूर्ण वाक्य लिहा.', 'When you add a tie, write one full sentence.']],
+    e: ['‘तुकारामांची ओळ → माझा ‘घर’ मसुदा: पहिल्या ओळीतलं धन शेवटी उलटं आलं.’', '‘Tukaram’s line → my draft “Home”: the wealth of his first line returns, turned over, in my last.’'], n: ['ideas', 'trails', 'entities']},
+  entities: {i: 'box', l: ['तुमच्या वहीतली सगळी नावं प्रकारांनुसार: लेखक, कृती, चित्रपट, जागा, चळवळी.', 'Every name in your notebook by kind: writers, works, films, places, movements.'],
+    w: ['वहीत नोंदी वाढल्या की कोण, काय, कुठे याची एक शिस्तीची यादी लागते. इथे लेखक, अनुवादक, कृती, चित्रपट, जागा, चळवळी आणि नियतकालिकं वेगवेगळ्या गटांत असतात. एका नावावर टॅप केलं की त्याच्याशी जोडलेल्या सगळ्या नोंदी दिसतात. बाकीची पानं (नकाशा, नाती, मार्ग) याच यादीवर उभी आहेत.', 'As entries grow you need an orderly list of who, what and where. Here writers, translators, works, films, places, movements and magazines sit in their own groups. Tap a name to see every entry tied to it. The other pages, the map, the ties and the trails, all stand on this list.'],
+    s: [['प्रकार पाहा आणि नाव उघडा.', 'Look under a kind and open a name.'], ['नवं नाव जोडताना त्याची भाषाही निवडा.', 'When you add a name, choose its language too.'], ['एकाच व्यक्तीची दोन नावं असतील तर ती एकाच घटकात ठेवा.', 'If a person has two names, keep both in one entry.']],
+    e: ['‘दिलीप चित्रे’ अनुवादक म्हणूनही आहेत आणि कवी म्हणूनही; एकच घटक, दोन्ही नाती.', 'Dilip Chitre is there as a translator and as a poet: one entry, both ties.'], n: ['graph', 'atlas', 'ideas']},
+
+  /* ---------- reading ---------- */
+  close: {i: 'eye', l: ['दर आठवड्याला एक कवी, पाच कविता आणि सात प्रश्न: सावकाश वाचायची सवय.', 'One poet a week, five poems, seven questions: the habit of slow reading.'],
+    w: ['अनेक कवी वरवर माहीत असण्यापेक्षा एक कवी आठवडाभर सोबत असणं जास्त शिकवतं. इथे दर आठवड्याला एक कवी आणि त्यांच्या पाच गाजलेल्या कविता येतात; भाषा आलटून पालटून. प्रत्येक कविता सात प्रश्नांनी वाचायची: काय दिसतं, कोण बोलतंय, वळण कुठे आहे. आठवड्याच्या शेवटी त्यातून एक लेखनाचा सराव.', 'Living a week with one poet teaches more than knowing many by name. Each week brings a poet and five well-known poems, with the languages taking turns. Read each with seven questions: what is seen, who speaks, where it turns. The week ends with a writing exercise.'],
+    s: [['रोज एकच कविता वाचा; ‘वाचा’ दाबलं की ती मूळ जागी उघडते.', 'Read one poem a day; ‘Read’ opens it where it is published.'], ['‘पद्धत: सात प्रश्न’ उघडून त्याप्रमाणे टिपा लिहा.', 'Open ‘The method: seven questions’ and take notes along them.'], ['पाचही झाल्या की खालचा लेखनाचा सराव करा.', 'When all five are done, try the writing exercise below.']],
+    e: ['अज्ञेयांच्या ‘साँप’चं वळण शेवटच्या प्रश्नात आहे. तुमच्या कवितेतही शेवटी एक प्रश्न ठेवून पाहा.', 'Agyeya’s ‘Saanp’ turns on its last question. Try ending a poem of your own with one.'], n: ['lives', 'copies', 'workshop']},
+  copies: {i: 'mark', l: ['आवडलेल्या लेखांच्या पूर्ण प्रती: नेटशिवाय वाचता येतात, आणि संकेतस्थळ बंद पडलं तरी राहतात.', 'Full copies of pieces you love: readable offline, and safe if the site disappears.'],
+    w: ['संकेतस्थळं बंद पडतात, दुवे तुटतात, आणि आवडलेला लेख कायमचा जातो. ‘प्रत जतन’ दाबलं की तो जसाच्या तसा तुमच्या फोनवर राहतो: नेटशिवाय वाचता येतो, अर्थशोधात पूर्ण मजकूर म्हणून सापडतो, आणि वहीच्या प्रतीतही जातो.', 'Sites close, links break, and an essay you loved is gone. ‘Keep a copy’ holds it on your phone exactly as it was: you can read it offline, search its full text, and it goes into your backup too.'],
+    s: [['लेख वाचताना वरचं ‘प्रत जतन’ दाबा.', 'While reading a post, press ‘Keep a copy’ at the top.'], ['इतर ठिकाणचा मजकूर ‘हाताने चिकटवा’ने जोडता येतो.', 'Text from elsewhere can be pasted in by hand.'], ['सगळं जपू नका. पुन्हा वाचाल अशी खात्री असेल तेच.', 'Do not keep everything; only what you are sure to read again.']],
+    e: ['दर महिन्याला तीनच प्रती: वर्षाअखेरीस छत्तीस लेखांचं तुमचं स्वतःचं पुस्तक.', 'Three copies a month: by the year’s end, an anthology of thirty-six pieces of your own.'], n: ['find', 'style', 'unread']},
+  unread: {i: 'clock', l: ['अर्धे राहिलेले लेख, जिथे थांबलात तिथूनच पुढे.', 'Pieces left halfway, ready to go on from where you stopped.'],
+    w: ['मोठा लेख एका बैठकीत संपत नाही, आणि नंतर तो कुठे होता तेच आठवत नाही. वाचायला घेतलेला प्रत्येक लेख आणि प्रत इथे येते, आणि उघडल्यावर तुम्ही थांबला होतात तिथेच पोचता. फक्त जागा लक्षात ठेवली जाते, मजकूर नाही.', 'A long essay is rarely finished in one sitting, and later you cannot find it. Everything you begin comes here, and opens at the place you stopped. Only the place is remembered, not the text.'],
+    s: [['वर टॅप करून पुढे वाचा.', 'Tap one to read on.'], ['संपला की ‘वाचलं’ अशी खूण तुम्हीच करा.', 'Mark it read yourself when you finish.'], ['दोन महिने पडून असलेला लेख सोडून द्या; ती चूक नाही.', 'Let go of anything two months old; that is no failure.']],
+    e: ['झोपण्याआधी इथे या: नवं काही शोधू नका, कालचं पूर्ण करा.', 'Come here before sleep: look for nothing new, finish yesterday’s.'], n: ['discover', 'copies', 'reading']},
+  refs: {i: 'link', l: ['वाचनात उल्लेख आलेली पुस्तकं आणि कविता: कुठे भेटल्या, का वाचायच्या.', 'Books and poems mentioned in your reading: where you met them, why to read them.'],
+    w: ['चांगला लेख आणखी तीन पुस्तकांची नावं देऊन जातो, आणि ती नावं हरवतात. ती इथे लिहा, आणि सोबत दोन गोष्टी: कुठे भेटलं आणि का वाचायचं. सहा महिन्यांनी यादी पाहताना हे ‘का’च ठरवतं की ते पुस्तक घ्यायचं की नाही.', 'A good essay leaves you with three more titles, and the titles get lost. Write them here with two things: where you met them and why they matter. Six months later it is the ‘why’ that decides whether you pick up the book.'],
+    s: [['शीर्षक, लेखक, कुठे भेटलं आणि का वाचायचं ते लिहा.', 'Write the title, the author, where you met it and why to read it.'], ['‘प्रती व वहीतून सुचवा’ दाबलं की तुमच्या वाचनातले उल्लेख शोधून दिले जातात.', '‘Suggest from copies and notebook’ finds mentions in what you have read.'], ['हे सगळं वाचनयादीत दिसतं; तपासेपर्यंत ‘न तपासलेले’ म्हणून.', 'All of it shows in the reading list, marked unverified until you check.']],
+    e: ['‘द पोएटिक्स ऑफ स्पेस, बाशलार. कुठे: कोलटकरांवरच्या लेखात. का: घर आणि कोपरे.’', '‘The Poetics of Space, Bachelard. Where: an essay on Kolatkar. Why: houses and corners.’'], n: ['reading', 'shelf', 'essays']},
+  voices: {i: 'speech', l: ['एक प्रश्न आणि त्यावरची तीन-चार वेगळी मतं, नेमक्या अवतरणांसह.', 'One question and three or four different answers, with exact quotations.'],
+    w: ['एखाद्या प्रश्नावर आपण शेवटचं वाचलेलं मत धरून बसतो. इथे एक प्रश्न लिहा आणि त्यावर वेगवेगळे लेखक काय म्हणतात ते शेजारी ठेवा: तुमच्या शब्दांतलं आकलन, त्यांचं नेमकं वाक्य आणि स्रोत. ते कुठे एकमत होतात आणि कुठे भांडतात ते तुम्ही ठरवता; ॲप कुणाच्याही तोंडी मत घालत नाही.', 'On most questions we hold the last opinion we read. Write a question here and set beside it what different writers say: your understanding, their exact words, and the source. Where they agree and where they quarrel is for you to decide; the app puts words in no one’s mouth.'],
+    s: [['‘नवा विषय’ दाबा आणि प्रश्न एका वाक्यात लिहा.', 'Press ‘New question’ and write it in one sentence.'], ['प्रत्येक आवाजासाठी: कोण, तुमचं आकलन, नेमकं अवतरण, स्रोत.', 'For each voice: who, your understanding, the exact quotation, the source.'], ['तीन आवाज झाल्यावरच तुमचं मत लिहा.', 'Write your own view only after three voices.']],
+    e: ['‘अनुवादात कविता हरवते का?’ यावर एक कवी, एक अनुवादक आणि एक वाचक.', '‘Is poetry lost in translation?’: a poet, a translator and a reader.'], n: ['dossiers', 'copies', 'lab']},
+  shelf: {i: 'book', l: ['तुमच्याकडे असलेली पुस्तकं: आधी कोणती वाचायची, आणि त्यातले उतारे.', 'The books you own: which to read first, and your passages from them.'],
+    w: ['पुस्तकं विकत घेतली जातात आणि कपाटात राहतात. इथे तुमच्या संग्रहातल्या पुस्तकांची यादी आहे, त्यातली आधी कोणती वाचावीत याची निवड, आणि वाचताना आवडलेले उतारे ठेवायची जागा. नवं पुस्तक घेण्याआधी एकदा इथे या.', 'Books get bought and stay on the shelf. Here is the list of what you own, a choice of what to read first, and a place for the passages you like. Come here once before buying a new one.'],
+    s: [['‘आधी वाचा’ या यादीतून एक पुस्तक निवडा.', 'Pick one from ‘Read first’.'], ['पुस्तकावर ‘वाचायचं, वाचतोय, वाचलं’ अशी खूण करा.', 'Mark each book to read, reading or read.'], ['आवडलेला उतारा लगेच जपा; Kindle वापरत असाल तर My Clippings.txt आयात करा.', 'Keep a passage as you meet it; on Kindle, import My Clippings.txt.']],
+    e: ['रोज दहा पानं: महिन्यात एक पुस्तक, कपाटातूनच.', 'Ten pages a day: a book a month, from your own shelf.'], n: ['reading', 'refs', 'essays']},
+  reading: {i: 'list', l: ['सोबत राहावीत अशी पुस्तकं दहा परंपरांतून, प्रत्येकासोबत ‘का’ एका ओळीत.', 'Books worth living with from ten traditions, each with its ‘why’ in a line.'],
+    w: ['‘काय वाचू?’ या प्रश्नाचं उत्तर याद्यांत नसतं, कारणांत असतं. इथे मराठी केंद्रस्थानी आणि मग हिंदी, उर्दू, रशियन, लॅटिन अमेरिकन अशा दहा परंपरांतली पुस्तकं आहेत, आणि प्रत्येकासोबत ते का वाचायचं ते एका ओळीत. तुम्ही जोडलेल्या पुस्तकांसोबत ते कोणी आणि कुठे सुचवलं तेही राहतं.', 'The answer to ‘What shall I read?’ is not in lists but in reasons. Here are books from ten traditions, Marathi first, then Hindi, Urdu, Russian, Latin American and others, each with one line on why. The books you add keep who suggested them, and where.'],
+    s: [['वरून परंपरा निवडा; डावीकडे सरकवलं की पुढची.', 'Pick a tradition at the top; swipe left for the next.'], ['‘वाचनयादीत घ्या’ दाबलं की पुस्तक खाली तुमच्या यादीत येतं.', '‘Add to my list’ moves a book to your own list below.'], ['एका वेळी एकच ‘वाचतोय’ ठेवा.', 'Keep only one book at a time as ‘reading’.']],
+    e: ['एक मराठी, एक हिंदी, एक दूरचं: अशी तीनची साखळी वर्षभर पुरते.', 'One Marathi, one Hindi, one from far away: a chain of three that lasts all year.'], n: ['shelf', 'refs', 'trails']},
+  essays: {i: 'feather', l: ['कविता म्हणजे काय यावर कवींनी आणि समीक्षकांनी लिहिलेले महत्त्वाचे निबंध.', 'Key essays by poets and critics on what a poem is.'],
+    w: ['तंत्र शिकताना एक वेळ येते की ‘का’ हा प्रश्न पडतो: कविता कशासाठी, परंपरा म्हणजे काय, वाचक कोण. त्यावर मोठ्या कवींनी आणि समीक्षकांनी स्वतः लिहिलेले निबंध इथे आहेत, प्रत्येकाचा गाभा एका ओळीत. वर्षात चार वाचलेत तरी स्वतःची भूमिका घडायला लागते.', 'Learning craft, you come to a point where the question is ‘why’: what a poem is for, what tradition means, who the reader is. Here are essays by great poets and critics on just that, each with its core in a line. Read four a year and a position of your own begins to form.'],
+    s: [['ओळ वाचून एक निवडा; ‘+ वाचनयादी’ दाबा.', 'Choose one by its line and add it to the reading list.'], ['वाचताना फक्त एकाच वाक्याशी भांडा.', 'As you read, argue with just one sentence.'], ['पटलेलं किंवा न पटलेलं ‘मतांतरे’मध्ये नोंदवा.', 'Note what you accept or resist in ‘Debates’.']],
+    e: ['रिल्केची पत्रं आधी, एलियटचा ‘परंपरा’ निबंध नंतर: एक धीर देतो, दुसरा धक्का.', 'Rilke’s letters first, then Eliot on tradition: one steadies you, the other shakes you.'], n: ['craft', 'dossiers', 'refs']},
+  know: {i: 'globe', l: ['कवीला लागणारा इतिहास आणि विज्ञान: कोणतं पुस्तक, आणि ते का.', 'The history and science a poet needs: which book, and why.'],
+    w: ['फक्त कविता वाचून कविता लिहिली की ती कवितेसारखीच होते. जग कसं घडलं ते कळलं की ओळीला वजन येतं: फाळणी, जात, उत्क्रांती, ताऱ्यांचा मृत्यू. इथे इतिहास आणि विज्ञानातली वाचनीय पुस्तकं आहेत, तज्ज्ञांसाठी नव्हे, लिहिणाऱ्यांसाठी निवडलेली.', 'Read only poems and you write poems that sound like poems. Knowing how the world was made gives a line its weight: Partition, caste, evolution, the death of stars. These are readable books of history and science, chosen for writers rather than experts.'],
+    s: [['एक इतिहासाचं आणि एक विज्ञानाचं पुस्तक निवडा.', 'Pick one book of history and one of science.'], ['वाचताना कल्पना नव्हे, नेमके तपशील टिपा: वर्ष, वस्तू, आकडा, नाव.', 'As you read, note details rather than ideas: a year, an object, a number, a name.'], ['तो तपशील ‘बिंबांची वही’त घ्या.', 'Take that detail into the notebook of images.']],
+    e: ['‘प्रकाश आपल्यापर्यंत पोचतो तोवर तो तारा कदाचित नसतोही’ ही माहिती आहे, आणि विरहाची ओळही.', '‘By the time its light arrives the star may be gone’ is a fact, and also a line about absence.'], n: ['reading', 'daily', 'motifs']},
+  dossiers: {i: 'scale', l: ['एक दावा, दोन्ही बाजू, पुरावा, आणि तुमचं आजचं मत तारखेसह.', 'A claim, both sides, the evidence, and your view today, dated.'],
+    w: ['मत असणं सोपं; ते का आहे आणि कधी बदललं ते सांगता येणं अवघड. इथे एकेका वादासाठी दावा, समर्थन, विरोध आणि मूळ पुरावा वेगळा ठेवला जातो, आणि तुमचं मत तारखेसह. काही वर्षांनी मत बदललं तर नवं लिहा; जुनं पुसलं जात नाही, आणि तुमच्या विचाराचा प्रवास दिसतो.', 'Having an opinion is easy; saying why you hold it, and when it changed, is hard. For each debate this page keeps the claim, the case for, the case against and the primary evidence apart, with your own view dated. If you change your mind years later, write the new one; the old is not erased, and you can see how your thinking travelled.'],
+    s: [['तयार वादांपैकी एक ‘मतांतरांत घ्या’, किंवा नवा उघडा.', 'Take one of the ready debates into your dossiers, or open a new one.'], ['आधी विरुद्ध बाजू लिहा, तिला पटेल इतक्या नीट.', 'Write the opposing side first, fairly enough that it would agree.'], ['मग तुमचं मत, तारखेसह, तीन वाक्यांत.', 'Then your own view, dated, in three sentences.']],
+    e: ['‘कलेसाठी कला की जीवनासाठी?’ आज एक उत्तर लिहा, आणि पुढच्या डिसेंबरमध्ये पुन्हा.', '‘Art for art’s sake, or for life?’ Answer today, and again next December.'], n: ['voices', 'essays', 'thinker']},
+
+  /* ---------- writing ---------- */
+  workshop: {i: 'feather', l: ['तुमची हस्तलिखितं, प्रत्येक खर्ड्यासह; आणि वर्षभराचा लेखनाचा अभ्यासक्रम.', 'Your manuscripts, every draft kept; and a year-long course in writing.'],
+    w: ['वाचन साठत जातं आणि लेखन मागे पडतं; ते होऊ नये म्हणून ही जागा. इथे तुमच्या कवितांचे सगळे खर्डे राहतात, म्हणजे पहिला आणि पाचवा शेजारी ठेवून काय सुधारलं ते पाहता येतं. सोबत ४८ आठवड्यांचा अभ्यासक्रम: काहीतरी पाहा, काहीतरी वाचा, आणि त्यावरून लिहा.', 'Reading piles up while writing falls behind; this page is here to stop that. Every draft of your poems is kept, so you can set the first beside the fifth and see what changed. With it comes a 48-week course: watch something, read something, and write from it.'],
+    s: [['नवं लिहायला ‘आजचं बीज’वरून सुरू करा, किंवा कोरं हस्तलिखित उघडा.', 'Start from today’s seed, or open a blank manuscript.'], ['मोठा बदल करण्याआधी खर्डा जपा; आधीचा कायम राहतो.', 'Keep a draft before a big change; the earlier one always stays.'], ['आठवड्याच्या अभ्यासक्रमातलं एक काम पूर्ण करा आणि ✓ दाबा.', 'Do one task of the week’s course and tick it.']],
+    e: ['केदारनाथ सिंहांची कविता गद्यात लिहा, मग पुन्हा तुमच्या पद्धतीने ओळींत तोडा.', 'Write a Kedarnath Singh poem out as prose, then break it into lines your own way.'], n: ['craft', 'voice', 'mags']},
+  craft: {i: 'quill', l: ['बिंब, ओळ, यादी, स्वर: एकेक तंत्र, त्याचं कारण, सराव आणि तुमचे प्रयत्न.', 'Image, line, list, voice: one technique at a time, with why, practice and your attempts.'],
+    w: ['एखादी कविता का चालते ते सांगता आलं की ते स्वतःच्या कवितेत आणता येतं. इथे प्रत्येक तंत्र वेगळं आहे: ते काय करतं, कधी फसतं आणि छोटा सराव. तुमच्या वहीतली उदाहरणं आणि तुमचे स्वतःचे प्रयत्न त्याच तंत्राखाली तारखेसह साठतात, म्हणून प्रगती दिसते.', 'Once you can say why a poem works, you can bring that into your own. Here each technique stands alone: what it does, when it fails, and a short practice. Examples from your notebook and your own dated attempts gather under it, so progress shows.'],
+    s: [['या महिन्यासाठी एकच तंत्र निवडा.', 'Choose one technique for the month.'], ['सराव करा आणि प्रयत्न तिथेच जपा.', 'Do the practice and keep the attempt right there.'], ['वाचताना त्याच तंत्राचं उदाहरण दिसलं की जोडा.', 'When you meet an example in your reading, add it.']],
+    e: ['‘यादी’: बसस्थानकावर दिसलेल्या बारा गोष्टी, दिसल्या त्या क्रमाने. फक्त शेवटची निवडून ठेवा.', '‘List’: twelve things seen at a bus stand, in the order you saw them. Choose only the last.'], n: ['workshop', 'close', 'guide']},
+  guide: {i: 'layers', l: ['मुक्तछंदापासून समकालीन कवितेपर्यंत: हिंदीतली २३ पानांची कार्यशाळा.', 'From free verse to contemporary poetry: a 23-page workshop in Hindi.'],
+    w: ['मुक्तछंद म्हणजे काय, ओळ कुठे तोडायची, बिंब कधी मरतं: हे प्रश्न वेगवेगळ्या पुस्तकांत विखुरलेले असतात. ही पुस्तिका त्यांची उत्तरं क्रमाने देते: पाया, शिल्प, वीस कवी, सामान्य चुका आणि शेवटी सराव. एका वेळी एक पान, आणि जिथे थांबलात तिथून पुढे.', 'What free verse is, where to break a line, when an image dies: the answers lie scattered across many books. This handbook gives them in order: foundations, craft, twenty poets, common mistakes, and practice at the end. One page at a time, and it opens where you stopped.'],
+    s: [['क्रमाने वाचा, किंवा अडलेला विषय शोधा.', 'Read in order, or search for what troubles you.'], ['पान उघडल्यावर डावीकडे सरकवलं की पुढचं पान.', 'Inside a page, swipe left for the next.'], ['प्रत्येक पानातला एक सराव त्याच दिवशी करा.', 'Do one exercise from each page the same day.']],
+    e: ['‘पंक्ति-विभाजन’ वाचा आणि कालच्या मसुद्यातली एकच ओळ वेगळ्या ठिकाणी तोडा.', 'Read the page on line breaks, then break one line of yesterday’s draft somewhere else.'], n: ['craft', 'workshop', 'close']},
+  ghazal: {i: 'moon', l: ['ओळीचं वज़न, बहर, रदीफ़-क़ाफ़िया: यंत्र मोजतं, ऐकणं तुमचं.', 'Weight, metre, refrain and rhyme: the machine counts, the listening is yours.'],
+    w: ['गझलेत किंवा गणवृत्तात ओळ कुठे अडखळते ते कानाला जाणवतं, पण दाखवता येत नाही. इथे ओळी चिकटवल्या की प्रत्येक अक्षराचं वज़न, बहर किंवा वृत्त, रदीफ़, क़ाफ़िया आणि मतला दिसतो. यंत्र उच्चारात चुकलं तर तुम्ही वज़न शिकवू शकता. बहरांची पूर्ण यादी आणि उदाहरणं बिंबकोशमध्ये आहेत.', 'In a ghazal or a classical metre your ear knows where a line stumbles, but cannot show it. Paste the lines here and see each syllable’s weight, the metre, the refrain, the rhyme and the opening couplet. If the machine mishears a word, teach it the weight. The full list of metres with examples lives in Bimbkosh.'],
+    s: [['एका ओळीत एक मिसरा असं लिहा.', 'Write one hemistich to a line.'], ['वरून ‘आपोआप’, ‘मराठी’ किंवा ‘हिंदी-उर्दू’ निवडा.', 'Choose detect, Marathi or Hindi-Urdu at the top.'], ['लाल खूण म्हणजे चूक नव्हे, तपासायची जागा: कदाचित तिथे मात्रा गिरते.', 'A red mark is not an error but a place to check: a syllable may be dropped there.']],
+    e: ['‘मोहब्बत’ लिपीत २२२ दिसतं, उच्चारात १२२. एकदा शिकवलं की पुढे लक्षात राहतं.', '‘Mohabbat’ looks like 222 in script but sounds 122. Teach it once and it remembers.'], n: ['craft', 'workshop', 'words']},
+  lab: {i: 'shuffle', l: ['मूळ, शब्दशः अर्थ, छापलेला अनुवाद आणि तुमचा अनुवाद, शेजारी शेजारी.', 'The original, a literal gloss, a published version and yours, side by side.'],
+    w: ['अनुवाद म्हणजे सगळ्यात सावकाश वाचन: प्रत्येक शब्दासमोर थांबावं लागतं. इथे मूळ, शब्दशः अर्थ, प्रकाशित अनुवाद, तुमचा अनुवाद आणि त्याच्या पुढच्या आवृत्त्या शेजारी राहतात. आणि एक वेगळी जागा: जे उतरत नाही ते. अनेकदा कविता नेमकी तिथेच असते.', 'Translation is the slowest reading there is: you must stop at every word. Here the original, a literal gloss, a published version, yours and its later revisions stand side by side. And one more column: what does not cross over. Often that is exactly where the poem is.'],
+    s: [['मूळ उतारा, भाषा, लेखक आणि स्रोत लिहा.', 'Enter the passage, its language, author and source.'], ['आधी शब्दशः अर्थ, मग तुमचा अनुवाद; छापलेला शेवटी पाहा.', 'Literal gloss first, then your version; look at the published one last.'], ['जे उतरत नाही ते एका वाक्यात नोंदवा.', 'Note in one sentence what would not cross.']],
+    e: ['‘आम्हा घरी धन शब्दांचीच रत्ने’: ‘आम्हा घरी’ला इंग्रजीत काय? तिथेच अर्धा दिवस जातो.', 'In Tukaram’s ‘āmhā gharī dhan’, what is ‘āmhā gharī’ in English? Half a day goes there.'], n: ['words', 'voices', 'close']},
+  words: {i: 'stream', l: ['वाचताना थांबवणारे शब्द, ते भेटलेल्या वाक्यासह.', 'Words that stopped you, each with the sentence you met it in.'],
+    w: ['शब्द यादीत राहिला की विसरला जातो; वाक्यात राहिला की आठवतो. म्हणून इथे प्रत्येक शब्दासोबत तो भेटलेलं वाक्य, स्रोत आणि तुमच्या शब्दांतला अर्थ असतो. हिंदी आणि उर्दू शब्द वेगळे ठेवले जातात, आणि सगळे तुमच्या Google Doc मध्येही जातात.', 'A word in a list is forgotten; a word in a sentence is remembered. So each word here keeps the sentence you met it in, its source, and the meaning in your own words. Hindi and Urdu words are kept apart, and all of them go to your Google Doc too.'],
+    s: [['लेख वाचताना शब्दावर टॅप करून जपा, किंवा इथे हाताने जोडा.', 'Tap a word while reading to keep it, or add one here by hand.'], ['‘हिंदी की उर्दू?’ यादीतले शब्द ठरवून टाका.', 'Settle the words waiting under ‘Hindi or Urdu?’.'], ['आठवड्यातून एकदा एका शब्दाचं स्वतःचं वाक्य लिहा.', 'Once a week, write a sentence of your own for one word.']],
+    e: ['‘मुश्ताक़’, कुठे भेटला: ग़ालिबच्या शेरात. अर्थ तुमच्या शब्दांत: ओढीने वाट पाहणारा.', '‘Mushtaq’, met in a Ghalib couplet. In your words: one who waits with longing.'], n: ['recall', 'wjour', 'motifs']},
+  recall: {i: 'again', l: ['जपलेले शब्द आणि ओळी, रोज पाच कार्डं: विसरायच्या बेतात पुन्हा भेटतात.', 'Saved words and lines, five cards a day, back just before you forget them.'],
+    w: ['जपलेलं सगळं लक्षात राहत नाही; पुन्हा भेटलेलं राहतं. इथे तुमचेच शब्द आणि ओळी रोज थोडे कार्डांच्या रूपात येतात. आठवलं तर ते कार्ड लांब जातं, विसरलं तर लवकर परत येतं. ‘कवीचा शब्द’मध्ये ओळीतला एक शब्द झाकलेला असतो: कवीने तिथे काय लिहिलं असेल?', 'What you save is not remembered; what you meet again is. Your own words and lines come back here as a few cards a day. Remember one and it moves further off; forget it and it returns soon. In ‘the poet’s word’ one word of a line is hidden: what did the poet write there?'],
+    s: [['कार्ड पाहा, उत्तर मनात म्हणा, मग टॅप करा.', 'Look at the card, answer in your mind, then tap.'], ['खरं सांगा: आठवलं, की विसरलं?', 'Be honest: did you remember it or not?'], ['रोज ५ पुरेत; जास्त हवी असतील तर १० किंवा २० निवडा.', 'Five a day is enough; choose ten or twenty if you want more.']],
+    e: ['‘चलती चक्की देख कर, दिया कबीरा ____’: झाकलेला शब्द सांगता आला की दोहा तुमचा झाला.', 'Kabir’s couplet with its last word hidden: once you can supply it, the couplet is yours.'], n: ['words', 'copies', 'motifs']},
+  motifs: {i: 'eye', l: ['वाचनात पुन्हा पुन्हा भेटणारी बिंबं आणि रूपकं, नेमक्या शब्दांसह.', 'Images and metaphors that keep turning up, in their exact words.'],
+    w: ['दिवा, नदी, चाळ, माती: प्रत्येक कवीच्या काही वस्तू ठरलेल्या असतात, आणि तुमच्याही. इथे वाचनात भेटलेलं बिंब त्याच्या नेमक्या शब्दांसह आणि स्रोतासह ठेवा, आणि ते तुम्हाला काय सांगतं ते लिहा. दहा-बारा झाले की एक बिंब वेगवेगळ्या कवींनी कसं वापरलं ते शेजारी दिसतं, आणि ते झिजलंय का तेही.', 'A lamp, a river, a tenement, soil: every poet has a few settled objects, and so do you. Keep each image you meet with its exact words and source, and write what it says to you. After ten or twelve you see how different poets used one image, and whether it has worn out.'],
+    s: [['बिंब, नेमका शब्दसमूह आणि स्रोत लिहा.', 'Write the image, the exact phrase and the source.'], ['‘तुमचं आकलन’मध्ये एकच वाक्य.', 'One sentence under ‘your reading’.'], ['‘शब्दसमूह शोधा’ने ते बिंब तुमच्या प्रतींत आणखी कुठे आहे ते पाहा.', 'Use ‘Find a phrase’ to see where else it occurs in your copies.']],
+    e: ['‘दिवा’: तीन कवी, तीन वेगळे अर्थ. मग तुमच्या कवितेत दिवा लागतो का, की टॉर्च?', '‘Lamp’: three poets, three meanings. So does your poem need a lamp, or a torch?'], n: ['ideas', 'wjour', 'workshop']},
+  wjour: {i: 'arrow', l: ['एका शब्दाचा अर्थ काळानुसार कसा बदलला, तारखेसह.', 'How one word’s meaning changed over time, with dates.'],
+    w: ['शब्दांनाही वय असतं. ‘क्रांती’ म्हणजे आधी ओलांडणं, सूर्याची वाट; उलथापालथ हा अर्थ नंतरचा. इथे एका शब्दाची रूपं आणि अर्थ वेगवेगळ्या काळातल्या अवतरणांसह नोंदवा: कोश, अभंग, वर्तमानपत्र. जुना अर्थ माहीत असला की ओळीत तो शब्द दोन आवाजांत बोलतो.', 'Words have ages too. ‘Kranti’ first meant a stepping across, the sun’s path; an uprising came later. Record a word’s forms and meanings here with quotations from different times: a dictionary, an abhang, a newspaper. When you know the old sense, the word speaks in two voices in your line.'],
+    s: [['एक शब्द निवडा; जुना आणि रोज वापरातला असेल तर उत्तम.', 'Choose a word, ideally an old one still in daily use.'], ['प्रत्येक टप्प्यासाठी अवतरण आणि स्रोत लिहा.', 'For each stage, write a quotation and its source.'], ['तपासलेलं आणि तुमचा अंदाज वेगळे ठेवा.', 'Keep what you checked apart from what you guess.']],
+    e: ['‘संसार’: संतांच्या ओळीत एक, मोल्सवर्थमध्ये दुसरा, आजच्या स्वयंपाकघरात तिसरा.', '‘Sansar’: one sense in the saints, another in Molesworth, a third in today’s kitchen.'], n: ['words', 'motifs', 'lab']},
+  style: {i: 'ruler', l: ['एखाद्या मजकुरात कोणते शब्द, किती वेळा, कुणासोबत: मोजून पाहायला.', 'Which words a text uses, how often and beside what: measured.'],
+    w: ['आपली सवय आपल्याला दिसत नाही. मजकूर इथे दिला की कोणते शब्द पुन्हा पुन्हा येतात, ते कोणत्या शब्दांसोबत येतात आणि शब्दांचं वैविध्य किती आहे ते मोजून दिसतं; आणि दोन मजकुरांची तुलनाही करता येते. हे मोजमाप आहे, गुणांकन नव्हे: आकडा प्रश्न दाखवतो, उत्तर तुमचं.', 'We cannot see our own habits. Give this page a text and it counts which words recur, what they keep company with and how varied the vocabulary is; it can set two texts side by side too. It measures, it does not grade: the number raises the question and the answer is yours.'],
+    s: [['मजकूर निवडा: एक प्रत, वहीतले उतारे, किंवा चिकटवलेला.', 'Choose a text: a copy, your passages, or something pasted.'], ['एक शब्द लिहिला की तो जिथे जिथे आला ती वाक्यं दिसतात.', 'Type a word to see every sentence it appears in.'], ['तुलनेसाठी दुसरा मजकूर निवडा.', 'Pick a second text to compare.']],
+    e: ['तुमच्या दहा कविता चिकटवा: ‘मी’ किती वेळा येतं? मग आवडत्या कवीच्या दहा.', 'Paste ten of your poems: how often does ‘I’ appear? Then ten by a poet you admire.'], n: ['voice', 'copies', 'craft']},
+  voice: {i: 'speech', l: ['तुम्ही काय करू पाहताय ते तारखेसह; आणि तुमचे परत परत येणारे शब्द.', 'What you are trying to do, dated; and the words that keep coming back to you.'],
+    w: ['स्वतःचा आवाज एका दिवसात सापडत नाही; तो मागे वळून पाहिल्यावर दिसतो. इथे काही महिन्यांनी एकदा ‘मी आत्ता काय करू पाहतो’ ते एक-दोन वाक्यांत लिहा. खाली तुमच्या लेखनात परत परत येणारे शब्द आणि बिंबं दिसतात, आणि कोणत्या लेखकांशी शब्द जुळतात तेही. जुनी वाक्यं पुसली जात नाहीत.', 'You do not find your voice in a day; you see it looking back. Every few months, write here in a sentence or two what you are trying to do now. Below are the words and images that keep returning in your work, and the writers whose words you share. Earlier statements are never erased.'],
+    s: [['आजचं विधान लिहा आणि ‘नवं विधान जपा’.', 'Write today’s statement and keep it.'], ['परत येणाऱ्या शब्दांकडे पाहा: ही सवय आहे की गरज?', 'Look at the returning words: habit, or need?'], ['‘अनुकरण, मग फारकत’ हा सराव महिन्यातून एकदा करा.', 'Once a month, try ‘Imitate, then depart’.']],
+    e: ['‘भावनेचं नाव न घेता, रोजच्या वस्तूंमधून इतिहास लिहिणं.’ सहा महिन्यांनी हे खरं ठरलं का ते पाहा.', '‘To write history through everyday things, without naming a feeling.’ Check in six months whether it came true.'], n: ['style', 'workshop', 'dossiers']},
+  mags: {i: 'text', l: ['कविता कुठे पाठवायची: मराठी, हिंदी आणि इंग्रजी नियतकालिकं, प्रत्येकाचा स्वभाव.', 'Where to send a poem: Marathi, Hindi and English magazines, and what each is like.'],
+    w: ['कविता तयार झाली की ‘कुठे पाठवू?’ हा प्रश्न अडवतो. इथे नियतकालिकं भाषेनुसार आहेत, प्रत्येकाचा स्वभाव एका ओळीत, आणि संकेतस्थळाचा दुवा. पाठवण्याआधी त्यातला एक अंक वाचा: तुमची कविता तिथे शोभते का ते तिथेच कळतं.', 'With a poem ready, ‘where do I send it?’ becomes the obstacle. Here are magazines by language, each with its character in a line and a link. Read one issue before you send: that alone tells you whether your poem belongs there.'],
+    s: [['तुमच्या कवितेच्या स्वभावाची दोन-तीन नावं निवडा.', 'Choose two or three that suit your poem.'], ['सध्याचे नियम त्यांच्या संकेतस्थळावर तपासा; ते बदलतात.', 'Check the current rules on their own sites; they change.'], ['कुठे, कधी, काय पाठवलं ते हस्तलिखितात नोंदवा.', 'Note in the manuscript what you sent, where and when.']],
+    e: ['एका वेळी तीन ते पाच कविता, एकाच नियतकालिकाला. नकार आला की त्याच आठवड्यात पुढे.', 'Three to five poems at a time, to one magazine. If they decline, send them on the same week.'], n: ['workshop', 'discover', 'voice']},
+
+  /* ---------- the notebook and set-up ---------- */
+  charter: {i: 'book', l: ['या वहीचे नियम: काय जपायचं, यंत्राने काय करायचं नाही, आणि का.', 'The rules of this notebook: what to keep, what the machine must not do, and why.'],
+    w: ['साठवणं सोपं असतं, म्हणून वही लवकरच गोदाम होते. ते होऊ नये म्हणून ही संहिता: भेट, टिपण, स्रोत, चिंतन आणि शेवटी मूळ लेखन, असा प्रवास. यंत्र फक्त सुचवतं; ठरवता तुम्ही. वर्षातून एकदा वाचा आणि स्वतःला विचारा: मी अजून लिहितोय, की फक्त साठवतोय?', 'Storing is easy, so a notebook soon turns into a warehouse. This charter guards against that: from encounter to note, source, reflection and finally your own writing. The machine only suggests; you decide. Read it once a year and ask: am I still writing, or only storing?'],
+    s: [['वरची पाच तत्त्वं वाचा.', 'Read the five principles.'], ['तुमचा धोका निवडा (उदा. साठवत राहणं); ॲप त्याप्रमाणे आठवण करतं.', 'Name your danger, such as hoarding; the app reminds you accordingly.'], ['डिसेंबरमध्ये परत या.', 'Come back in December.']],
+    e: ['‘या महिन्यात दहा जतन केले, शून्य लिहिलं’ असं दिसलं, तर आज आवक उघडू नका.', 'If the month shows ten things saved and none written, do not open the inbox today.'], n: ['voice', 'archive', 'data']},
+  data: {i: 'gear', l: ['Google Doc, प्रत काढणं, परत आणणं आणि यंत्राची किल्ली: सगळ्या जोडण्या इथे.', 'Google Doc, backup, restore and the machine’s key: every connection is here.'],
+    w: ['तुमची वही या फोनवर राहते, म्हणून तिची प्रत दुसरीकडे असायलाच हवी. इथे तीन गोष्टी आहेत: Google Doc जोडणं (शब्द आणि उतारे आपोआप तिकडे जातात), सगळं एका .zip फाइलमध्ये काढणं आणि परत आणणं, आणि मोफत यंत्राची किल्ली. एकदा नीट जोडलं की पुन्हा इथे यायची फारशी गरज पडत नाही.', 'Your notebook lives on this phone, so a copy must live somewhere else. Three things are here: connecting a Google Doc, so words and passages go there on their own; exporting everything to one .zip and bringing it back; and the key for the free machine. Set it up well once and you will rarely need to return.'],
+    s: [['आधी ‘Google Doc मध्ये प्रत’ जोडा.', 'First connect ‘A copy in your Google Doc’.'], ['महिन्यातून एकदा ‘सगळं निर्यात करा (.zip)’ आणि Files मध्ये ठेवा.', 'Once a month, export everything and save the .zip to Files.'], ['नवा फोन घेतला की इथे ‘आयात’: आधीचं काही पुसलं जात नाही.', 'On a new phone, import it here; nothing already there is erased.']],
+    e: ['दर महिन्याच्या पहिल्या रविवारी एक प्रत: दोन मिनिटं.', 'A backup on the first Sunday of each month: two minutes.'], n: ['archive', 'bin', 'charter']},
+  archive: {i: 'clock', l: ['तुम्ही आजवर टिपलेल्या सगळ्या नोंदी, तारखेनुसार आणि अवस्थेनुसार.', 'Everything you have noted so far, by date and by stage.'],
+    w: ['हे तुमच्या वहीचं संपूर्ण मागचं पान. प्रत्येक नोंद एका अवस्थेत असते: नुकती भेटलेली, जोडलेली, पुन्हा भेटलेली, आणि शेवटी तुम्हाला घडवणारी. जुनं झालं म्हणून काही पुसलं जात नाही; बराच काळ न उघडलेल्या नोंदी ‘सुप्त’मध्ये झोपतात, आणि तिथूनच कधीकधी कविता उठते.', 'This is the whole back of your notebook. Each entry has a stage: just met, connected, met again, and at last one that shaped you. Nothing is erased for being old; entries long unopened sleep under ‘dormant’, and now and then a poem gets up from there.'],
+    s: [['शब्द, प्रकार किंवा भाषा निवडून शोधा.', 'Search by word, kind or language.'], ['‘सुप्त’ उघडा आणि एक जुनी नोंद वाचा.', 'Open ‘dormant’ and read one old entry.'], ['पुन्हा भावली तर तिला आजचं चिंतन जोडा; मूळ नोंद तशीच राहते.', 'If it moves you again, add today’s thought; the original stays as it was.']],
+    e: ['दोन वर्षांपूर्वीचं एक ऐकलेलं वाक्य, आणि आजच्या कवितेची पहिली ओळ.', 'A sentence overheard two years ago, and the first line of today’s poem.'], n: ['home', 'workshop', 'find']},
+  home: {i: 'plus', l: ['जे थांबवून गेलं ते लगेच टिपायला: वाक्य, आठवण, चित्र, प्रश्न.', 'To catch at once what stopped you: a sentence, a memory, a picture, a question.'],
+    w: ['चांगली गोष्ट घडते तेव्हा वही हातात नसते, आणि संध्याकाळपर्यंत नेमके शब्द जातात. हे पान त्या क्षणासाठी आहे: एकच चौकट, प्रकार निवडा आणि लिहा. का थांबलात ते एका ओळीत लिहिलंत तर उत्तम; सहा महिन्यांनी तेच सगळ्यात मौल्यवान असतं.', 'When something good happens the notebook is not in your hand, and by evening the exact words are gone. This page is for that moment: one box, choose the kind and write. Add a line on why you stopped if you can; in six months that is the most precious part.'],
+    s: [['जसंच्या तसं लिहा; सुधारू नका.', 'Write it as it was; do not improve it.'], ['कुठे आणि का थांबलात ते जोडा (ऐच्छिक).', 'Add where, and why you stopped, if you like.'], ['‘वहीत लिहा’ दाबा. दुरुस्ती नंतरही करता येते; मूळ नोंद कायम राहते.', 'Press ‘Write it down’. You can correct it later; the original stays.']],
+    e: ['‘तिकीट काढलंय, पण कुठचं ते आठवत नाही.’ दादर स्टेशन, एक म्हातारे गृहस्थ, फोनवर, हसत.', '‘I’ve bought the ticket, but I can’t recall where to.’ Dadar station, an old man, on the phone, laughing.'], n: ['archive', 'workshop', 'motifs']},
+  bin: {i: 'bin', l: ['तुम्ही पुसलेलं सगळं इथे थांबतं; परत आणता येतं.', 'Everything you delete waits here and can be brought back.'],
+    w: ['चुकून पुसलेली नोंद ही सगळ्यात वाईट हानी असते. म्हणून या ॲपमध्ये ‘पुसा’ म्हणजे लगेच नष्ट होणं नाही: नोंद, शब्द, व्यक्ती किंवा प्रत इथे येऊन थांबते, तुम्ही ठरवेपर्यंत. आपोआप काहीही जात नाही.', 'An entry erased by mistake is the worst kind of loss. So here ‘delete’ does not destroy at once: the entry, word, person or copy comes and waits until you decide. Nothing leaves on its own.'],
+    s: [['‘परत आणा’ दाबलं की ती जिथे होती तिथे जाते.', '‘Bring back’ returns it to where it was.'], ['‘कायमचं पुसा’ खरोखर कायमचं आहे.', '‘Erase for good’ really is for good.']],
+    e: ['', ''], n: ['archive', 'data']},
+  surprise: {i: 'dice', l: ['न वाचलेल्यांतून एक लेख, तुमच्या अटींवर: भाषा, प्रकार, लांबी.', 'One unread piece, on your terms: language, kind, length.'],
+    w: ['हजारो लेखांतून निवडताना आपण नेहमीच्या नावांकडेच वळतो. इथे निवड यंत्राची आणि अट तुमची: भाषा, प्रकार आणि लांबी ठरवा, आणि एकच लेख येतो. जो लेख तुम्ही स्वतः कधीच उघडला नसता, त्यातूनच नवं काहीतरी मिळतं.', 'Choosing among thousands of posts, we turn to the names we know. Here the machine picks and you set the terms: language, kind and length, and one piece comes. The one you would never have opened yourself is often the one that gives you something new.'],
+    s: [['अटी ठेवा, किंवा सगळं मोकळं सोडा.', 'Set your terms, or leave everything open.'], ['आलेला लेख पहिल्या तीन परिच्छेदांपर्यंत वाचा, मगच ठरवा.', 'Read the first three paragraphs before deciding.'], ['नको असेल तर ‘आणखी एक’.', 'If it is not for you, ‘Another’.']],
+    e: ['हिंदी, कविता, छोटं: बस येईपर्यंत होतं.', 'Hindi, poem, short: done before the bus arrives.'], n: ['discover', 'daily', 'unread']},
+  library: {i: 'book', l: ['तुमचं वाचन, लेखन आणि नोंदी.', 'Your reading, writing and notes.'],
+    w: ['या विभागात तीन भाग आहेत: वाचन (सावकाश वाचायची जागा), लेखन (तुमची हस्तलिखितं आणि तंत्र), आणि वही (नोंदी, प्रत आणि जोडण्या). प्रत्येक ओळीत ती खोली कधी उघडायची ते लिहिलं आहे.', 'This section has three parts: reading (where to read slowly), writing (your manuscripts and craft) and the notebook (entries, backup and connections). Each line says when to open that page.'], s: [], e: ['', ''], n: []}
+};
+ABOUT.cards = ABOUT.recall;
+/* a line for each section and for each group in it */
+const SECD = {
+  discover: ['आवक', 'Inbox', 'नवं काय आलंय ते पाहायला आणि निवडायला.', 'To see what is new, and choose.'],
+  tube: ['ऐका-पाहा', 'Watch', 'लेखकांचे आवाज, चित्रं आणि संगीत.', 'Writers’ voices, paintings and music.'],
+  atlas: ['लेखक', 'Writers', 'लेखक, विचारवंत आणि त्यांच्यातली नाती समजून घ्यायला.', 'To understand writers, thinkers and the ties between them.'],
+  close: ['वाचन', 'Reading', 'सावकाश आणि खोल वाचायला; काय वाचायचं ते ठरवायला.', 'To read slowly and deeply, and to decide what to read.'],
+  workshop: ['लेखन', 'Writing', 'लिहायला, तंत्र शिकायला आणि स्वतःचे शब्द जमवायला.', 'To write, to learn craft and to gather your own words.'],
+  charter: ['नोंदी आणि जोडण्या', 'Entries and set-up', 'जुन्या नोंदी, प्रत काढणं आणि जोडण्या.', 'Old entries, backup and connections.']
+};
+/* what do you want to do? each answer names a few pages, in the order to use them */
+const KAAM = [
+  [['पाच मिनिटं वाचायचंय', 'Five minutes to read'], ['चहा होईपर्यंत काहीतरी चांगलं.', 'Something good while the tea brews.'], 'clock', ['surprise', 'daily', 'recall', 'quiet']],
+  [['खोल वाचायचंय', 'Read deeply'], ['एकच गोष्ट, सावकाश.', 'One thing, slowly.'], 'eye', ['close', 'unread', 'copies', 'thinker', 'shelf']],
+  [['लेखक समजून घ्यायचाय', 'Understand a writer'], ['ओळख, आवाज, कविता: या क्रमाने.', 'The life, the voice, the poems, in that order.'], 'person', ['writers', 'lives', 'tube', 'close', 'authors']],
+  [['काय वाचू ते सुचवा', 'What shall I read?'], ['पुढचं पुस्तक किंवा वाचनाची दिशा.', 'The next book, or a direction.'], 'list', ['reading', 'shelf', 'trails', 'essays', 'know']],
+  [['काहीतरी शोधायचंय', 'Find something'], ['कुठेतरी वाचलं होतं, सापडत नाहीये.', 'I read it somewhere and cannot find it.'], 'search', ['find', 'authors', 'archive', 'copies']],
+  [['लिहायचंय', 'Write'], ['मसुदा, तंत्र, वृत्त, आणि शेवटी पाठवणं.', 'A draft, the craft, the metre, and sending it out.'], 'quill', ['workshop', 'craft', 'guide', 'ghazal', 'mags']],
+  [['शब्द-ओळी लक्षात ठेवायच्यात', 'Remember words and lines'], ['जपलेलं विसरू नये म्हणून.', 'So that what you saved is not lost.'], 'again', ['recall', 'words', 'motifs', 'wjour']],
+  [['विचार करायचाय', 'Think something through'], ['वाद, मतं आणि मोठे प्रश्न.', 'Debates, opinions and large questions.'], 'scale', ['dossiers', 'voices', 'phil', 'ideas']],
+  [['ऐकायचं-पाहायचं', 'Listen and watch'], ['वाचून डोळे थकले असतील तेव्हा.', 'For when the eyes are tired.'], 'play', ['tube', 'arts', 'quiet']],
+  [['माझं जपलेलं हवंय', 'What I saved'], ['प्रती, नोंदी, शब्द, आणि पुसलेलंही.', 'Copies, entries, words, and what you deleted.'], 'mark', ['copies', 'archive', 'words', 'refs', 'bin']]
+];
+
+/* ---- 49zf-way.js ---- */
+/* =================== finding your way (31 Dec 2026) ===================
+   Every page opens with the same frame: the section it belongs to (tap it for the map), its name, and an (i) that folds what it is for.
+   ‘सगळं’ is the map: by what you want to do, or by name. A swipe left or right takes the next or previous option at the top, then the next page of the section.
+   (The swipe itself is in 49zd-gestures.js.) */
+const wayTT = p => p ? tt(p[0], p[1]) : '';
+const waySec = k => Object.keys(SUB).find(g => SUB[g].some(([x]) => x === k)) || '';
+const WAYN = {library: ['वही', 'Library'], writers: ['लेखक', 'Writers'], bin: ['कचरापेटी', 'Bin'], surprise: ['चकित करा', 'Surprise me'], today: ['आज', 'Today'], cards: ['आजची उजळणी', 'Today’s flashcards'], recall: ['आजची उजळणी', 'Today’s flashcards'], discover: ['आवक', 'Inbox']};
+const wayName = k => { if (WAYN[k]) return wayTT(WAYN[k]); const g = waySec(k), x = g && SUB[g].find(y => y[0] === k); return x ? tt(x[1], x[2]) : k; };
+const WAYT = {discover: ['आवक', 'Inbox'], tube: ['ऐका-पाहा', 'Watch'], atlas: ['लेखक', 'Writers']};
+const wayCrumb = k => { const g = waySec(k); if (!g) return k === 'bin' ? wayTT(WAYN.library) : k === 'surprise' ? wayTT(WAYT.discover) : ''; return WAYT[g] ? wayTT(WAYT[g]) : `${wayTT(WAYN.library)} · ${tt(SECD[g][0], SECD[g][1])}`; };
+
+/* ---------- the frame of a page ---------- */
+const abOff = () => { try { return new Set(JSON.parse(lsGet('so.ab0') || '[]')); } catch (e) { return new Set(); } };
+function abHead(k){
+  const A = ABOUT[k], off = abOff().has(k), how = S.abHow === k, c0 = wayCrumb(k), c = c0 === wayName(k) ? '' : c0, ex = wayTT(A.e);
+  return `<header class="pgh"><div class="pght">${c ? `<button type="button" class="pgk" data-a="wayMap" data-k="${esc(k)}">${esc(c)}${bookIcon('chev')}</button>` : ''}<h1>${esc(wayName(k))}</h1></div><button type="button" class="pgi" data-a="abTog" data-k="${esc(k)}" aria-expanded="${!off}" aria-label="${esc(tt('हे पान कशासाठी', 'What this page is for'))}">i</button></header>` +
+    (off ? '' : `<section class="abt" aria-label="${esc(tt('हे पान कशासाठी', 'What this page is for'))}"><p class="abw">${esc(wayTT(A.w))}</p><div class="abr">${A.s.length ? `<button type="button" class="abb" data-a="abHow" data-k="${esc(k)}" aria-expanded="${how}">${bookIcon('list')}<span>${esc(ex ? tt('कसं वापरायचं, उदाहरणासह', 'How to use it, with an example') : tt('कसं वापरायचं', 'How to use it'))}</span></button>` : '<span></span>'}<button type="button" class="abx" data-a="abTog" data-k="${esc(k)}">${esc(tt('लपवा', 'Hide'))}</button></div>${how ? `<div class="abs"><ol>${A.s.map(x => `<li>${esc(wayTT(x))}</li>`).join('')}</ol>${ex ? `<p class="abe"><b>${esc(tt('उदाहरण', 'Example'))}</b>${esc(ex)}</p>` : ''}</div>` : ''}</section>`);
+}
+ACT.abTog = b => { const k = b.dataset.k, o = abOff(); if (o.has(k)) o.delete(k); else o.add(k); lsSet('so.ab0', JSON.stringify([...o])); paint(); };
+ACT.abHow = b => { S.abHow = S.abHow === b.dataset.k ? '' : b.dataset.k; paint(); };
+/* one row for a page, wherever pages are listed */
+function pageRow(k){
+  const A = ABOUT[k]; if (!A) return ''; let n = ''; try { n = k === 'bin' ? binList().length : libCount(k); } catch (e) {}
+  return `<a class="librow" href="#${k}"><span class="lic">${bookIcon(A.i)}</span><span><b>${esc(wayName(k))}</b><small>${esc(wayTT(A.l))}</small></span>${n ? `<span class="ln">${esc(fnum(n))}</span>` : ''}${bookIcon('chev', 'end')}</a>`;
+}
+const abNext = k => { const L = (ABOUT[k].n || []).map(pageRow).join(''); return L ? `<h2 class="libsec">${esc(tt('इथून पुढे', 'Where to go next'))}</h2><div class="librows">${L}</div>` : ''; };
+/* the old one-line notes give way to the new ones; figures and headings of their own stay */
+const ABCUT = {h1: /<h1[^>]*>[\s\S]*?<\/h1>\s*(?:<p class="(?:note|prin)[^"]*"[^>]*>[\s\S]*?<\/p>)?/, h1only: /<h1[^>]*>[\s\S]*?<\/h1>/, h2: /<h2[^>]*>[\s\S]*?<\/h2>\s*<p class="note[^"]*"[^>]*>[\s\S]*?<\/p>/, h2only: /<h2[^>]*>[\s\S]*?<\/h2>/, crumb: /<p class="crumb">[\s\S]*?<\/p>\s*<h1[^>]*>[\s\S]*?<\/h1>\s*(?:<p class="note[^"]*"[^>]*>[\s\S]*?<\/p>)?/};
+const ABHOW = {discover: 'h1only', phil: 'h1only', close: 'h2only', shelf: 'h2', lives: 'h2', mags: 'h2', bin: 'crumb', surprise: 'crumb', thinker: '', guide: '', arts: '', essays: '', know: '', home: '', data: ''};
+function abWrap(k, parts){
+  const how = k in ABHOW ? ABHOW[k] : 'h1', out = parts.slice();
+  if (how){ const i = out.findIndex(p => p[0] !== 'sub' && ABCUT[how].test(p[1])); if (i >= 0) out[i] = [out[i][0], out[i][1].replace(ABCUT[how], '')]; }
+  const s = out.findIndex(p => p[0] === 'sub'); out.splice(s + 1, 0, ['abh', abHead(k)]);
+  const nx = abNext(k); if (nx) out.push(['abn', nx]);
+  return out;
+}
+/* the charter and the data page are two pages now: the backup no longer hides under eight screens of rules */
+{ const c0 = ROUTES.charter, D = ['gdoc', 'data', 'dev']; ROUTES.charter = a => c0(a).filter(p => p[0] === 'sub' || D.includes(p[0]) === (a === 'data')); }
+for (const k of Object.keys(ABOUT)){ if (k === 'data' || k === 'library') continue; const f = ROUTES[k]; if (f) ROUTES[k] = a => abWrap(k === 'charter' && a === 'data' ? 'data' : k === 'cards' ? 'recall' : k, f(a)); }
+
+/* ---------- the library page, every row with its reason ---------- */
+ROUTES.library = () => {
+  const sec = (g, L) => `<h2 class="libsec" id="ls-${g}">${esc(tt(SECD[g][0], SECD[g][1]))}</h2><p class="note secn">${esc(tt(SECD[g][2], SECD[g][3]))}</p><div class="librows">${L.map(pageRow).join('')}</div>`, ks = g => SUB[g].map(x => x[0]);
+  return [['abh', abHead('library')], ['lj', `<nav class="jmp" aria-label="${esc(tt('या विभागातले गट', 'Groups on this page'))}">${['close', 'workshop', 'charter'].map(g => `<button type="button" class="chip" data-a="wayJump" data-k="ls-${g}">${esc(tt(SECD[g][0], SECD[g][1]))}</button>`).join('')}</nav>`],
+    ['lr', sec('close', ks('close'))], ['lw', sec('workshop', ks('workshop'))], ['ln', sec('charter', [...ks('charter'), 'bin'])], ['lt', `<h2 class="libsec">${esc(tt('आणखी', 'More'))}</h2><div class="librows">${pageRow('surprise')}${pageRow('writers')}</div>`]];
+};
+ACT.wayJump = b => { const g = document.getElementById(b.dataset.k); if (g) window.scrollTo({top: g.getBoundingClientRect().top + scrollY - 120, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+{ const w0 = ROUTES.writers; ROUTES.writers = a => w0(a).map(p => p[0] === 'wo' ? ['wo', `<h2 class="libsec">${esc(tt('आणखी', 'More'))}</h2><p class="note secn">${esc(tt(SECD.atlas[2], SECD.atlas[3]))}</p><div class="librows">${SUB.atlas.map(x => pageRow(x[0])).join('')}</div>`] : p); }
+
+/* ---------- ‘सगळं’: the map ---------- */
+const WAYSECS = [['today', ['surprise', 'recall']], ['discover'], ['tube'], ['atlas', ['writers']], ['close'], ['workshop'], ['charter', ['bin']]];
+function wayMapHTML(){
+  return WAYSECS.map(([g, more]) => {
+    const ks = g === 'today' ? ['today', ...more] : g === 'atlas' ? ['writers', ...SUB.atlas.map(x => x[0])] : [...SUB[g].map(x => x[0]).filter(k => k !== 'recall'), ...(more || [])];
+    const nm = g === 'today' ? wayTT(WAYN.today) : WAYT[g] ? wayTT(WAYT[g]) : `${wayTT(WAYN.library)} · ${tt(SECD[g][0], SECD[g][1])}`;
+    return `<section class="rmap"><h2>${esc(nm)}</h2>${SECD[g] ? `<p class="note secn">${esc(tt(SECD[g][2], SECD[g][3]))}</p>` : ''}<div class="rcells">${ks.map(k => `<a class="rcell" href="#${k}"${S.wayAt === k ? ' aria-current="true"' : ''}>${bookIcon(k === 'today' ? 'today' : ABOUT[k].i)}<span>${esc(wayName(k))}</span></a>`).join('')}</div></section>`;
+  }).join('');
+}
+const wayKaam = () => `<p class="note">${esc(tt('आत्ता काय करायचंय ते निवडा. प्रत्येकाखाली काही पानं, वापरायच्या क्रमाने.', 'Choose what you want to do now. Under each are a few pages, in the order to use them.'))}</p>` + KAAM.map(([t, s, ic, L], i) => `<section class="kaam" id="km-${i}"><button type="button" class="kmh" data-a="wayGoal" data-i="${i}" aria-expanded="${S.wayK === i}"><span class="lic">${bookIcon(ic)}</span><span><b>${esc(wayTT(t))}</b><small>${esc(wayTT(s))}</small></span>${bookIcon('chev', 'end')}</button>${S.wayK === i ? `<div class="librows">${L.map(pageRow).join('')}</div>` : ''}</section>`).join('') +
+  `<section class="howto"><h3>${esc(tt('ॲपमध्ये कसं फिरायचं', 'Finding your way'))}</h3><ul>${[[['डावी-उजवीकडे सरकवा:', 'Swipe left or right:'], ['वरचा पुढचा किंवा मागचा पर्याय, आणि मग त्या विभागातलं शेजारचं पान.', 'the next or previous option at the top, then the neighbouring page of the section.']], [['पानाच्या नावावरची छोटी ओळ', 'The small line above a page’s name'], ['(उदा. वही · लेखन) दाबली की सगळ्या पानांचा नकाशा.', '(such as Library · Writing) opens the map of all pages.']], [['i', 'i'], ['दाबलं की ते पान कशासाठी आहे ते दिसतं किंवा लपतं.', 'shows or hides what the page is for.']], [['डाव्या कडेवरून सरकवणं', 'A swipe from the left edge'], ['म्हणजे मागे.', 'goes back.']]].map(([a, b]) => `<li><b>${esc(wayTT(a))}</b> ${esc(wayTT(b))}</li>`).join('')}</ul></section>`;
+ROUTES.all = () => { const v = S.wayV || lsGet('so.way') || 'kaam'; return [['alh', `<header class="pgh"><div class="pght"><h1>${esc(tt('सगळं', 'Everything'))}</h1></div></header><a class="bigfind" href="#find">${bookIcon('search')}<span>${esc(tt('लेख, प्रती, उतारे, शब्द, व्यक्ती शोधा', 'Search posts, copies, passages, words, people'))}</span></a><div class="chips altabs" role="group">${[['kaam', 'काय करायचंय?', 'What do you want to do?'], ['nav', 'सगळी पानं', 'All pages']].map(([k, m, e]) => `<button type="button" class="chip" data-a="wayView" data-k="${k}" aria-pressed="${v === k}">${esc(tt(m, e))}</button>`).join('')}</div>`], ['alb', v === 'nav' ? wayMapHTML() : wayKaam()]]; };
+ACT.wayView = b => { S.wayV = b.dataset.k; lsSet('so.way', S.wayV); paint(); };
+ACT.wayGoal = b => { const i = +b.dataset.i; S.wayK = S.wayK === i ? -1 : i; paint(); };
+ACT.wayMap = b => { S.wayAt = b.dataset.k; S.wayV = 'nav'; S.wayJump = '.rcell[aria-current]'; location.hash = '#all'; };
+ACT.wayKm = b => { S.wayK = +b.dataset.i; S.wayV = 'kaam'; S.wayAt = ''; S.wayJump = '#km-' + S.wayK; location.hash = '#all'; };
+/* the last pages you used, for आज */
+const wayRecent = () => { try { return JSON.parse(lsGet('so.recent') || '[]').filter(k => ABOUT[k] && !['library', 'writers'].includes(k)); } catch (e) { return []; } };
+const wayChips = L => L.map(k => `<a class="kmc" href="#${k}">${bookIcon(ABOUT[k].i)}<span>${esc(wayName(k))}</span></a>`).join('');
+/* on आज: what do you want to do? */
+{ const t0 = ROUTES.today; ROUTES.today = a => { const out = t0(a), i = out.findIndex(p => p[0] === 'hh'); out.splice(i + 1, 0, ['hkm', `<div class="hsec"><h2>${esc(tt('काय करायचंय?', 'What do you want to do?'))}</h2><a class="more" href="#all">${esc(tt('सगळं', 'Everything'))}${bookIcon('chev')}</a></div><div class="kmrow" role="group">${KAAM.map(([t, , ic], j) => `<button type="button" class="kmc" data-a="wayKm" data-i="${j}">${bookIcon(ic)}<span>${esc(wayTT(t))}</span></button>`).join('')}</div>${wayRecent().length ? `<div class="hsec"><h2>${esc(tt('अलीकडे', 'Recently'))}</h2></div><div class="kmrow">${wayChips(wayRecent().slice(0, 6))}</div>` : ''}`]); return out; }; }
+
+/* ---------- after each paint: the chosen chip in the middle of its row; the map at the right place ---------- */
+{
+  const ar0 = afterRender; let last = '';
+  afterRender = function(r){
+    ar0(r); const fresh = r.key !== last; last = r.key;
+    for (const s of ['.subnav', '.dtabs', '.libshelf .cats']){ const b = $(`#view ${s} [aria-current],#view ${s} [aria-selected=true],#view ${s} [aria-pressed=true]`), w = b && b.parentElement; if (w && w.scrollWidth > w.clientWidth + 4){ const x = b.offsetLeft - w.offsetLeft - (w.clientWidth - b.offsetWidth) / 2; if (Math.abs(w.scrollLeft - x) > 6) w.scrollTo({left: x, behavior: 'auto'}); } }
+    if (r.name === 'all' && S.wayJump){ const q = S.wayJump; S.wayJump = ''; requestAnimationFrame(() => { const e = $('#view ' + q) || $(q); if (e) e.scrollIntoView({block: q[0] === '#' ? 'start' : 'center'}); }); }
+    if (r.name !== 'all' && fresh) S.wayAt = '';
+    if (fresh && !S.demo){ const k = r.key === 'cards' ? 'recall' : r.key; if (ABOUT[k] && !['library', 'writers', 'discover'].includes(k)) lsSet('so.recent', JSON.stringify([k, ...wayRecent().filter(x => x !== k)].slice(0, 8))); }
+    if (fresh && !lsGet('so.swh') && waySec(r.key) && matchMedia('(pointer:coarse)').matches){ lsSet('so.swh', '1'); setTimeout(() => toast(tt('बोट डावी-उजवीकडे सरकवलं की वरचा पुढचा पर्याय किंवा पान येतं.', 'Swipe left or right for the next option or page at the top.')), 1200); }
+  };
+}
+/* the keyboard is open: the bottom bar steps aside */
+if (matchMedia('(pointer:coarse)').matches){
+  const typing = el => el && el.matches && el.matches('textarea,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file])');
+  document.addEventListener('focusin', e => { if (typing(e.target)) document.body.classList.add('typing'); });
+  document.addEventListener('focusout', () => setTimeout(() => { if (!typing(document.activeElement)) document.body.classList.remove('typing'); }, 60));
+}
+
+/* ---------- what lies to the left and right, for the swipe ---------- */
+const WAYTABS = ['today', 'discover', 'tube', 'writers', 'library'], WAYIN = {discover: '.dtabs', reading: '.libshelf .cats', ghazal: '[data-rg=gin] .chips,.r-gin .chips', all: '.altabs'};
+window.APP_SWIPE = el => {
+  if (S.dlgClose || S.ws || !el.closest('#view') || el.closest('.atlas,.fig,#ego,.ttssheet')) return null; const im = $('#shimg'); if (im && !im.hidden) return null;
+  const r = route(), V = $('#view'), body = () => $$(':scope > [data-rg]:not(.r-sub):not(.r-abh)', V), key = r.name === 'charter' ? r.key : r.name === 'cards' ? 'recall' : r.name;
+  const drawn = f => new Promise(res => { f(); requestAnimationFrame(() => requestAnimationFrame(() => res(body()))); });
+  const hop = k => k && {t: k === 'data' || waySec(k) ? wayName(k) : k === 'library' ? wayTT(WAYN.library) : wayName(k), go: () => new Promise(res => { addEventListener('hashchange', () => setTimeout(() => res($$(':scope > [data-rg]:not(.r-sub)', V)), 0), {once: true}); location.replace('#' + k); })};
+  if (r.name === 'gd'){ const P = gdPagesSO(), i = Math.max(0, Math.min(P.length - 1, +r.arg || 0)), g = j => P[j] && {t: P[j].t.replace(/\*/g, '').slice(0, 30), go: () => new Promise(res => { addEventListener('hashchange', () => setTimeout(() => res(body()), 0), {once: true}); if (j > i && $('[data-a=gdNext]')) $('[data-a=gdNext]').click(); else location.hash = '#gd-' + j; })}; return {next: g(i + 1), prev: g(i - 1), last: tt('शेवटचं पान', 'The last page'), first: tt('पहिलं पान', 'The first page')}; }
+  const step = d => {
+    const row = WAYIN[key] && V.querySelector(WAYIN[key]);
+    if (row){ const L = [...row.querySelectorAll('button')].filter(b => b.offsetParent && !b.disabled), i = L.findIndex(b => b.getAttribute('aria-selected') === 'true' || b.getAttribute('aria-pressed') === 'true'), b = L[(i < 0 ? 0 : i) + d]; if (b) return {t: (b.querySelector('span') || b).textContent.trim(), go: () => drawn(() => b.click())}; }
+    const g = waySec(key);
+    if (g){ const ks = SUB[g].map(x => x[0]), i = ks.indexOf(key), k = ks[i + d]; if (k) return hop(k);
+      if (d > 0) return hop({discover: 'tube', tube: 'writers', atlas: 'library', close: 'workshop', workshop: 'charter'}[g]);
+      return hop({discover: 'today', tube: 'discover', atlas: 'writers', close: 'library', workshop: SUB.close[SUB.close.length - 1][0], charter: SUB.workshop[SUB.workshop.length - 1][0]}[g]); }
+    const t = WAYTABS.indexOf(key); return t < 0 ? null : hop(WAYTABS[t + d]);
+  };
+  if (key !== 'all' && !waySec(key) && !WAYTABS.includes(key)) return null;   /* a post, a poem, a manuscript: never leave it by accident */
+  return {next: step(1), prev: step(-1), last: key === 'all' ? '' : tt('शेवटचं पान', 'The last page'), first: key === 'all' ? '' : tt('पहिलं पान', 'The first page')};
 };
 
 /* ---- 50-io.js ---- */
@@ -10347,22 +10805,18 @@ function buildDemo(){
 
 /* ---- 90-boot.js ---- */
 /* ================= boot ================= */
-let scrollData = false;
 function afterRender(r){
   drawEgo();
   drawAtlas();
-  if (scrollData && r.key === 'data'){ scrollData = false; const el = $('#dataSec'); if (el) el.scrollIntoView({block: 'start'}); }
 }
 function onRoute(){
   const r = route();
   if (r.name === 'enc' && !S.demo && S.mode !== 'starting'){ const e = get(r.arg); if (e && !e.seenAt) edit(e.id, x => { x.seenAt = nowISO(); }); }
-  if (r.key === 'data') scrollData = true;
   render(true);
 }
 function boot(){
   document.documentElement.lang = UI === 'en' ? 'en' : 'mr';
   try { const dr = JSON.parse(localStorage.getItem('so.draft') || 'null'); if (dr && typeof dr === 'object'){ if (dr.t) D.cText = String(dr.t); if (dr.p) D.cPause = String(dr.p); if (dr.w) D.cWhere = String(dr.w); } } catch (e) {}
-  if (route().key === 'data') scrollData = true;
   render(true);
   window.addEventListener('hashchange', onRoute);
   if (PWA) pwaBoot();
