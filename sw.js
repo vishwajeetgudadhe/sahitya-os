@@ -1,6 +1,6 @@
 /* Sahitya OS: keeps the app usable without a connection. build.py fills in the version and the file list. */
-const V = 'so-7fbc7904bb3a';
-const SHELL = ["./", "index.html", "manifest.webmanifest", "fonts.css", "radar.json", "shelf.json", "icon-512.png", "apple-touch-icon.png", "icon-maskable.png"];
+const V = 'so-c72189187274';
+const SHELL = ["./", "index.html", "manifest.webmanifest", "fonts.css", "radar.json", "shelf.json", "gyan.json", "icon-512.png", "apple-touch-icon.png", "icon-maskable.png"];
 self.addEventListener('install', e => {
   /* each file on its own, so one missing file cannot stop the app from installing */
   e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(f => c.add(f).catch(() => null)))).then(() => self.skipWaiting()));
