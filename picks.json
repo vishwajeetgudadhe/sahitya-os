@@ -769,35 +769,54 @@
    "1519774801": "John Malkovich",
    "1519664101": "John F. Kennedy",
    "1519500302": "Federico Fellini",
-   "1519438802": "David Bowie"
+   "1519438802": "David Bowie",
+   "1519409701": "Aldous Huxley",
+   "1519094701": "Winston Churchill",
+   "1518762901": "Amy Winehouse",
+   "1518614702": "Nelson Mandela",
+   "1518387602": "Bette Davis",
+   "1518229201": "Haruki Murakami",
+   "1518116102": "Tennessee Williams",
+   "1517965382": "Virginia Woolf",
+   "1517710501": "T.S. Eliot",
+   "1517550001": "Antoine de Saint-Exupery",
+   "1517454301": "Carson McCullers",
+   "1517244602": "Georgie O’Keeffe"
   },
   "back": "going",
-  "cursor": "1519438802",
+  "cursor": "1517244602",
   "today": {
-   "id": "1632507485",
-   "name": "Albertine Sarrazin",
-   "url": "https://www.nitch.com/notes/1632507485",
+   "id": "1629221194",
+   "name": "Samuel Beckett",
+   "url": "https://www.nitch.com/notes/1629221194",
    "imgs": [
-    "https://www.nitch.com/content/notes/1632507485-0.jpg",
-    "https://www.nitch.com/content/notes/1632507485-1.jpg",
-    "https://www.nitch.com/content/notes/1632507485-2.jpg",
-    "https://www.nitch.com/content/notes/1632507485-3.jpg",
-    "https://www.nitch.com/content/notes/1632507485-4.jpg",
-    "https://www.nitch.com/content/notes/1632507485-5.jpg",
-    "https://www.nitch.com/content/notes/1632507485-6.jpg",
-    "https://www.nitch.com/content/notes/1632507485-7.jpg",
-    "https://www.nitch.com/content/notes/1632507485-8.jpg",
-    "https://www.nitch.com/content/notes/1632507485-9.jpg"
+    "https://www.nitch.com/content/notes/1629221194-0.jpg",
+    "https://www.nitch.com/content/notes/1629221194-1.jpg",
+    "https://www.nitch.com/content/notes/1629221194-2.jpg",
+    "https://www.nitch.com/content/notes/1629221194-3.jpg",
+    "https://www.nitch.com/content/notes/1629221194-4.jpg",
+    "https://www.nitch.com/content/notes/1629221194-5.jpg",
+    "https://www.nitch.com/content/notes/1629221194-6.jpg",
+    "https://www.nitch.com/content/notes/1629221194-7.jpg",
+    "https://www.nitch.com/content/notes/1629221194-8.jpg",
+    "https://www.nitch.com/content/notes/1629221194-9.jpg"
    ]
   }
  },
  "poetry": {
-  "date": "2026-12-29",
-  "url": "https://www.poetryfoundation.org/poetrymagazine/poems/37118/angels-56d21a7d94501",
-  "title": "Angels",
-  "poet": "Robin Behn",
-  "html": "",
+  "date": "2026-12-30",
+  "url": "https://www.poetryfoundation.org/poems/42874/st-peter-claver",
+  "title": "St. Peter Claver",
+  "poet": "Toi Derricotte",
+  "html": "<p>Every town with black Catholics has a St. Peter Claver’s.<br>\nMy first was nursery school.<br>\nMiss Maturin made us fold our towels in a regulation square and nap on army cots.<br>\nNo mother questioned; no child sassed.<br>\nIn blue pleated skirts, pants, and white shirts,<br>\nwe stood in line to use the open toilets<br>\nand conserved light by walking in darkness.<br>\nUnsmiling, mostly light-skinned, we were the children of the middle class, preparing to take our parents’ places in a world that would demand we fold our hands and wait.<br>\nThey said it was good for us, the bowl of soup, its pasty whiteness;<br>\nI learned to swallow and distrust my senses.<br>\n<br>\nOn holy cards St. Peter’s face is olive-toned, his hair near kinky;<br>\nI thought he was one of us who pass between the rich and poor, the light and dark.<br>\nNow I read he was “a Spanish Jesuit priest who labored for the salvation of the African Negroes and the abolition of the slave trade.”<br>\nI was tricked again, robbed of my patron,<br>\nand left with a debt to another white man.</p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/articles/161392/toi-derricotte-selections\">Read more of Toi Derricotte's poems in this poem sampler.</a></p></em></p>",
   "list": [
+   {
+    "date": "2026-12-30",
+    "url": "https://www.poetryfoundation.org/poems/42874/st-peter-claver",
+    "title": "St. Peter Claver",
+    "poet": "Toi Derricotte",
+    "html": "<p>Every town with black Catholics has a St. Peter Claver’s.<br>\nMy first was nursery school.<br>\nMiss Maturin made us fold our towels in a regulation square and nap on army cots.<br>\nNo mother questioned; no child sassed.<br>\nIn blue pleated skirts, pants, and white shirts,<br>\nwe stood in line to use the open toilets<br>\nand conserved light by walking in darkness.<br>\nUnsmiling, mostly light-skinned, we were the children of the middle class, preparing to take our parents’ places in a world that would demand we fold our hands and wait.<br>\nThey said it was good for us, the bowl of soup, its pasty whiteness;<br>\nI learned to swallow and distrust my senses.<br>\n<br>\nOn holy cards St. Peter’s face is olive-toned, his hair near kinky;<br>\nI thought he was one of us who pass between the rich and poor, the light and dark.<br>\nNow I read he was “a Spanish Jesuit priest who labored for the salvation of the African Negroes and the abolition of the slave trade.”<br>\nI was tricked again, robbed of my patron,<br>\nand left with a debt to another white man.</p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/articles/161392/toi-derricotte-selections\">Read more of Toi Derricotte's poems in this poem sampler.</a></p></em></p>"
+   },
    {
     "date": "2026-12-29",
     "url": "https://www.poetryfoundation.org/poetrymagazine/poems/37118/angels-56d21a7d94501",
@@ -888,13 +907,6 @@
     "title": "From “Substitute Heart”",
     "poet": "Tsering Wangmo Dhompa",
     "html": "<p>A single human life migrates through many lifetimes,<br>\naccording to the books she read to me.<br>\n<br>\nThe word migrant is cousin to nomad which is what her ancestors were.<br>\n<br>\nWhen she turned refugee, she was told not to confuse herself with migrant.<br>\n<br>\nThere is no uniform legal definition of migrant. Blurring the terms generates confusion, aid workers explained.<br>\n<br>\nWe are often asked who we are and where we come from. We tell the story we’ve memorized by heart, we know when to insert facts and what emotions are better left in our bodies.<br>\n<br>\nPractice compassion, the teacher says when we ask him to make decisions for us.<br>\n<br>\nGood thoughts generate good thoughts without asking for an exchange.<br>\n<br>\nJust the thought of wanting to help others is worth thinking on, he says.</p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/collections/144265/poems-on-immigration\">Read more poems from our Poems on Immigration collection in honor of International Migrants Day.</a></p></em></p>"
-   },
-   {
-    "date": "2026-12-17",
-    "url": "https://www.poetryfoundation.org/poetrymagazine/poems/56251/out-of-water",
-    "title": "Out of Water",
-    "poet": "Marie Ponsot",
-    "html": "<p>A new embroidery of flowers, canary color,<br>                        dots the grass already dotty<br>                        with aster-white and clover.<br><br>I warn, “They won’t last, out of water.”<br>The children pick some anyway.<br><br>In or out of  water<br>children don’t last either.<br><br>I watch them as they pick.<br>Still free of  what’s next<br>            and what was yesterday<br>they pick today.</p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/audio/76427/2013-ruth-lilly-poetry-prize-winner-marie-ponsot\">Listen to 2013 Ruth Lilly Poetry Prize recipient Marie Ponsot on an episode of <i>Poetry Off the Shelf</i>.</a></p></em></p>"
    }
   ]
  },
@@ -1171,6 +1183,851 @@
    {
     "url": "https://marathivishwakosh.maharashtra.gov.in/36486/",
     "title": "सेंटर फॉर मायक्रोबायोलॉजी अँड बायोटेक्नॉलॉजी रिसर्च अँड ट्रेनिंग इन्स्टिट्यूट (Center For Microbiology and Biotechnology Research and Training Institute )"
+   }
+  ]
+ },
+ "quiet": {
+  "date": "2026-12-30",
+  "list": [
+   {
+    "url": "https://hindi.mongabay.com/2026/12/30/manipur-loktak-lake-climate-change-rohu-fish/",
+    "title": "रोहू मछली ने दिए मणिपुर की लोकटक झील पर बढ़ते संकट के संकेत",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://hindi.mongabay.com/2026/12/29/arsenic-in-rice-irrigation-and-policy-gaps/",
+    "title": "सिंचाई से चावल में पहुँचता आर्सेनिक, पर उपाय सिर्फ़ नल तक सीमित (कमेंट्री)",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://hindi.mongabay.com/2026/12/28/chhattisgarh-26-years-mining-and-tribal-rights/",
+    "title": "छत्तीसगढ़ विधानसभा की दीवारों तक क्यों पहुंची आदिवासियों की 26 साल की बेचैनी?",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://hindi.mongabay.com/2026/12/28/el-nino-puts-indias-climate-readiness-to-the-test-editors-review/",
+    "title": "अल-नीनो: भारत में जलवायु तैयारियों की अग्निपरीक्षा [संपादक की समीक्षा]",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://hindi.mongabay.com/2026/12/26/chinakuri-coal-mine-accident-open-violation-of-safety-standards-and-questions-over-mdo-policy/",
+    "title": "चिनाकुड़ी खदान हादसा: ठेका देने से लेकर सुरक्षा की निगरानी तक उठे सवाल",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://hindi.mongabay.com/2026/12/24/caracal-habitat-ravines-scrublands-ranthambore/",
+    "title": "रणथंभौर के बीहड़ों में दुर्लभ जंगली बिल्ली कैराकल के संरक्षण की उम्मीद",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://hindi.mongabay.com/2026/12/23/mugger-key-habitats-are-outside-protected-areas/",
+    "title": "संरक्षित क्षेत्रों के बाहर स्थित हैं मगरमच्छों के मुख्य आवास",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://hindi.mongabay.com/2026/12/22/chhattisgarh-nandraj-hill-mining-without-gram-sabha-consent-amid-tribal-protests/",
+    "title": "बिना ग्रामसभा की अनुमति, आदिवासियों के विरोध के बीच शुरू हुआ छत्तीसगढ़ के नंदराज पहाड़ पर खनन",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://hindi.mongabay.com/2026/12/21/three-years-later-aravalli-green-belt-remains-confined-to-paper/",
+    "title": "तीन साल बाद भी कागज़ों में सिमटी अरावली की हरित पट्टी",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://hindi.mongabay.com/2026/12/18/west-bengal-coal-mine-explosion-claims-lives-of-several-workers/",
+    "title": "पश्चिम बंगाल की कोयला खदान में विस्फोट, कई श्रमिकों की गई जान",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://hindi.mongabay.com/2026/12/17/caught-escaped-tiger-but-wildlife-conservation-communication-gaps-exposed/",
+    "title": "पकड़ा गया भागा हुआ बाघ, पर वन्यजीव संरक्षण और संवाद की खामियाँ उजागर",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://hindi.mongabay.com/2026/12/16/rising-temperatures-and-unpredictable-rainfall-put-indias-tea-industry-under-pressure/",
+    "title": "चाय की प्याली में उबालः बेमौसम बारिश, गर्मी से उत्पादक बेहाल",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://hindi.mongabay.com/2026/12/15/tigress-translocation-in-buxa-leads-to-tourism-restrictions-villagers-protest-2/",
+    "title": "बक्सा में बाघिन की वापसी के बाद पर्यटन पर पाबंदी, ग्रामीणों का विरोध",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://hindi.mongabay.com/2026/12/14/life-of-dholes-in-songs-folktales-and-local-knowledge/",
+    "title": "गीतों, लोककथाओं और स्थानीय ज्ञान में ढोलों की ज़िंदगी",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://hindi.mongabay.com/2026/12/10/supreme-court-committee-calls-for-a-special-management-plan-for-the-aravallis/",
+    "title": "अरावली के लिए तैयार की जाए ख़ास प्रबंध योजना: सुप्रीम कोर्ट समिति",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://india.mongabay.com/short-article/2026/12/the-deer-that-can-outweigh-a-lion/",
+    "title": "The deer that can outweigh a lion",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://india.mongabay.com/2026/12/coal-mine-blast-raises-questions-over-worker-safety-and-mine-allocation/",
+    "title": "Coal mine blast raises questions about safety and mine allocation",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://india.mongabay.com/2026/12/food-faith-and-waste-lead-to-darjeelings-monkey-troubles/",
+    "title": "Food, faith and waste lead to Darjeeling’s monkey troubles",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://india.mongabay.com/video/2026/12/darjeelings-struggle-to-coexist-with-monkeys/",
+    "title": "Darjeeling’s struggle to coexist with monkeys",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://india.mongabay.com/2026/12/snow-leopard-conservation-in-sikkim-thrives-on-science-and-local-governance/",
+    "title": "Snow leopard conservation in Sikkim thrives on science and local governance",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://india.mongabay.com/2026/12/india-tightens-animal-import-rules-under-cites-but-questions-over-past-acquisitions-remain/",
+    "title": "India tightens animal import rules under CITES, but questions over past acquisitions remain",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://india.mongabay.com/2026/12/the-short-toed-snake-eagles-reptile-appetite-extends-beyond-just-snakes/",
+    "title": "The short-toed snake eagle’s reptile appetite extends beyond just snakes",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://india.mongabay.com/2026/12/indias-remarkable-biodiversity-discoveries-in-2026/",
+    "title": "India’s remarkable biodiversity discoveries in 2026",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://india.mongabay.com/2026/12/translating-environmental-negotiations-to-action-on-the-ground-commentary/",
+    "title": "Translating environmental negotiations to action on the ground [Commentary]",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://india.mongabay.com/short-article/2026/12/the-amphibians-hiding-under-our-feet/",
+    "title": "The amphibians hiding under our feet",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://news.mongabay.com/2026/12/endangered-malayan-tapirs-fall-through-the-cracks-in-indonesias-conservation-planning/",
+    "title": "Endangered Malayan tapirs fall through the cracks in Indonesia’s conservation planning",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://news.mongabay.com/2026/12/polluted-soils-release-arsenic-into-water-at-old-mine-site-on-northern-canadas-indigenous-lands/",
+    "title": "Polluted soils release arsenic into water at old mine site on Indigenous lands in Canada’s north",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://news.mongabay.com/short-article/2026/12/why-storm-is-japans-kanji-of-the-year/",
+    "title": "Why ‘storm’ is Japan’s kanji of the year",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://news.mongabay.com/2026/12/millions-of-skate-eggs-reveal-remarkable-deep-sea-nurseries-off-canada/",
+    "title": "Millions of skate eggs reveal remarkable deep-sea nurseries off Canada",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://news.mongabay.com/2026/12/ancient-reef-off-canadas-coast-threatened-by-fishing-climate-change/",
+    "title": "Unique, ancient reef off Canada’s coast threatened by fishing, climate change",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://news.mongabay.com/2026/12/off-canadas-pacific-coast-scientists-and-indigenous-nations-uncover-the-secrets-of-the-deep/",
+    "title": "Off Canada’s Pacific coast, scientists and Indigenous nations uncover the secrets of the deep",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://news.mongabay.com/2026/12/funai-warned-brazil-authorities-of-risk-over-a-year-before-invasion-of-ituna-itata-indigenous-land/",
+    "title": "Funai warned Brazil authorities of risk over a year before invasion of Ituna/Itatá Indigenous land",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://news.mongabay.com/short-article/2026/12/ocean-conservation-made-progress-in-2026-but-30-by-30-target-remains-off-track-experts-say/",
+    "title": "Ocean conservation made progress in 2026 but 30 by 30 target remains off track, experts say",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://news.mongabay.com/short-article/2026/12/an-australian-lizard-finds-allies-in-indigenous-rangers/",
+    "title": "An Australian lizard finds allies in Indigenous rangers",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://news.mongabay.com/short-article/2026/12/giving-our-journalism-a-life-beyond-publication/",
+    "title": "Giving our journalism a life beyond publication",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://news.mongabay.com/short-article/2026/12/eu-antideforestation-law-goes-into-effect-finally/",
+    "title": "EU antideforestation law goes into effect — finally",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://news.mongabay.com/2026/12/mine-expansion-threatens-to-drown-out-marine-soundscape-for-whales-in-canadian-arctic-wwf-warns/",
+    "title": "Mine expansion threatens to drown out marine soundscape for whales in Canadian Arctic, WWF warns",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://news.mongabay.com/podcast/2026/12/the-eudr-is-set-to-commence-heres-what-it-will-do/",
+    "title": "The EUDR is set to commence. Here’s what it will do.",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://news.mongabay.com/2026/12/the-amazon-in-2027-rainforest-dodges-right-wing-sweep-but-el-nino-and-mining-loom/",
+    "title": "The Amazon in 2027: Rainforest dodges right-wing sweep, but El Niño and mining loom",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://news.mongabay.com/2026/12/as-argentina-deepens-parana-waterway-fishers-fear-losing-their-livelihoods/",
+    "title": "As Argentina deepens Paraná waterway, fishers fear losing their livelihoods",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://e360.yale.edu/digest/nasa-satellite-images-2026",
+    "title": "The Global Impact of El Niño, as Shown in NASA Imagery",
+    "s": "Yale E360",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://globalvoices.org/2026/12/30/piecing-taiwan-into-the-world-one-puzzle-at-a-time/",
+    "title": "Piecing Taiwan into the world, one puzzle at a time",
+    "s": "Global Voices",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/fort-louis",
+    "title": "Fort Louis in Marigot, Saint Martin",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://www.theguardian.com/environment/2026/dec/29/songs-midwifery-chat-technology-understanding-whales-cetaceans-conservation",
+    "title": "The secret world of whales: how science is revealing the truth about these extraordinary creatures",
+    "s": "The Guardian",
+    "k": "arctic",
+    "lang": "en",
+    "date": "2026-12-29"
+   },
+   {
+    "url": "https://globalvoices.org/2026/12/29/how-romance-author-kit-rocha-turned-a-fandom-into-a-force-for-change/",
+    "title": "How romance author Kit Rocha turned a fandom into a force for change",
+    "s": "Global Voices",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-29"
+   },
+   {
+    "url": "https://globalvoices.org/2026/12/29/in-nigerias-repressed-civic-space-online-organizing-offers-both-refuge-and-risk-ahead-of-elections/",
+    "title": "In Nigeria’s repressed civic space, online organizing offers both refuge and risk ahead of elections",
+    "s": "Global Voices",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-29"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/topiary-man-of-pearl-alley",
+    "title": "Topiary Man of Pearl Alley in Columbus, Ohio",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-29"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/romney-manor",
+    "title": "Romney Manor in Old Road Town, Saint Kitts and Nevis",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-29"
+   },
+   {
+    "url": "https://e360.yale.edu/digest/climate-models-heat-waves",
+    "title": "Climate Models Are Underestimating the Risk of Extreme Heat Waves",
+    "s": "Yale E360",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-28"
+   },
+   {
+    "url": "https://globalvoices.org/2026/12/28/the-urgent-need-for-legal-reform-equal-protection-and-justice-for-marital-rape-survivors-in-nepal/",
+    "title": "The urgent need for legal reform, equal protection, and justice for marital rape survivors in Nepal",
+    "s": "Global Voices",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-28"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/silurian-mineral-springhouse",
+    "title": "Silurian Mineral Springhouse in Waukesha, Wisconsin",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-28"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/four-tree-island",
+    "title": "Four Tree Island in Portsmouth, New Hampshire",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-28"
+   },
+   {
+    "url": "https://globalvoices.org/2026/12/27/ai-race-and-a-new-alternative-for-democracy-a-serbian-story/",
+    "title": "AI race and a new alternative for democracy: A Serbian story",
+    "s": "Global Voices",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-27"
+   },
+   {
+    "url": "https://globalvoices.org/2026/12/26/qa-meet-onyekachi-ogbu-igbo-language-activist/",
+    "title": "Q&A: Meet Onyekachi Ogbu, Igbo language activist",
+    "s": "Global Voices",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://www.theguardian.com/environment/2026/dec/25/italy-town-votes-bees-rights-first-europe",
+    "title": "Italian town votes on granting rights to bees as sentient beings in European first",
+    "s": "The Guardian",
+    "k": "amazon",
+    "lang": "en",
+    "date": "2026-12-25"
+   },
+   {
+    "url": "https://globalvoices.org/2026/12/25/tirudui-ped-a-bamboo-voice-that-carries-a-community/",
+    "title": "Tirudui ped: A bamboo voice that carries a community in India",
+    "s": "Global Voices",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-25"
+   },
+   {
+    "url": "https://www.theguardian.com/world/2026/dec/24/lemmings-cliffs-could-air-be-driving-them-out-snow",
+    "title": "Lemmings don’t jump off cliffs, but could toxic air be driving them out from under the snow?",
+    "s": "The Guardian",
+    "k": "arctic",
+    "lang": "en",
+    "date": "2026-12-24"
+   },
+   {
+    "url": "https://globalvoices.org/2026/12/24/shared-island-complex-history-how-haiti-and-the-dominican-republic-coexist/",
+    "title": "Shared island, complex history: How Haiti and the Dominican Republic coexist",
+    "s": "Global Voices",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-24"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/basilica-of-the-sacred-heart",
+    "title": "Basilica of the Sacred Heart in Notre Dame, Indiana",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-24"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/the-cordero-coat-of-arms",
+    "title": "The Cordero Coat of Arms in Madrid, Spain",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-24"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/revolution-tbilisi",
+    "title": "Revolution in Tbilisi, Georgia",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-24"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/monument-to-human-rights",
+    "title": "Monument to Human Rights in Paris, France",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-24"
+   },
+   {
+    "url": "https://e360.yale.edu/digest/most-read-2026",
+    "title": "Our Most-Read Stories of 2026",
+    "s": "Yale E360",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-23"
+   },
+   {
+    "url": "https://globalvoices.org/2026/12/23/brazil-bids-farewell-to-the-leader-who-showed-indigenous-peoples-struggle-to-the-world/",
+    "title": "Brazil bids farewell to the leader who showed Indigenous peoples’ struggle to the world",
+    "s": "Global Voices",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-23"
+   },
+   {
+    "url": "https://globalvoices.org/2026/12/23/from-lagos-to-abuja-wikipedia-volunteers-are-making-nigeria-visible-online/",
+    "title": "From Lagos to Abuja, Wikipedia volunteers are making Nigeria visible online",
+    "s": "Global Voices",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-23"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/balboa-island-ferry",
+    "title": "Balboa Island Ferry in Newport Beach, California",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-23"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/salzburg-witch-tower-memorial",
+    "title": "Salzburg Witch Tower Memorial in Salzburg, Austria",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-23"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/heaven-skate-park",
+    "title": "Heaven Skate Park in Hartford, Connecticut",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-23"
+   },
+   {
+    "url": "https://e360.yale.edu/digest/el-nino-great-barrier-reef-2026",
+    "title": "As El Niño Bears Down, Great Barrier Reef Faces Severe Coral Beaching",
+    "s": "Yale E360",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-22"
+   },
+   {
+    "url": "https://globalvoices.org/2026/12/22/a-human-resource-specialist-in-china-admits-men-prioritized-in-hiring-decisions/",
+    "title": "A human resource specialist in China admits men are prioritized in hiring decisions",
+    "s": "Global Voices",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-22"
+   },
+   {
+    "url": "https://www.theguardian.com/commentisfree/2026/dec/21/the-guardian-view-on-the-climate-crisis-vulnerable-communities-need-our-help",
+    "title": "The Guardian view on the climate crisis: vulnerable communities need our help | Editorial",
+    "s": "The Guardian",
+    "k": "amazon",
+    "lang": "en",
+    "date": "2026-12-21"
+   },
+   {
+    "url": "https://e360.yale.edu/digest/ai-emissions",
+    "title": "A.I. Could Drive Up Global Emissions by 11 Percent Over Next 15 Years",
+    "s": "Yale E360",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-21"
+   },
+   {
+    "url": "https://globalvoices.org/2026/12/21/ultra-processed-food-industry-turns-to-the-courts-to-delay-public-health-policies-in-brazil/",
+    "title": "Ultra-processed food industry turns to the courts to delay public health policies in Brazil",
+    "s": "Global Voices",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-21"
+   },
+   {
+    "url": "https://www.atlasobscura.com/articles/st-francis-relic-tour-across-america",
+    "title": "On the Road With a Relic of St. Francis of Assisi",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-21"
+   },
+   {
+    "url": "https://e360.yale.edu/digest/eskimo-curlew-extinct",
+    "title": "Eskimo Curlew the First Canadian Bird to Be Declared Extinct in 100 Years",
+    "s": "Yale E360",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-18"
+   },
+   {
+    "url": "https://e360.yale.edu/features/europe-lapwings-storks-agriculture",
+    "title": "Why Europe's White Storks Are Thriving as Other Birds Vanish",
+    "s": "Yale E360",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-17"
+   },
+   {
+    "url": "https://e360.yale.edu/digest/land-degradation-report-2026",
+    "title": "Degrading Farmland a ‘Catalyst for Conflict,’ U.N. Report Warns",
+    "s": "Yale E360",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-16"
+   },
+   {
+    "url": "https://e360.yale.edu/digest/monaca-ethane-plant",
+    "title": "A Notorious Pennsylvania Plastics Plant May Soon Be Allowed to Pollute Even More",
+    "s": "Yale E360",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-15"
+   },
+   {
+    "url": "https://www.theguardian.com/environment/2026/dec/14/raoni-metuktire-obituary",
+    "title": "Raoni Metuktire obituary",
+    "s": "The Guardian",
+    "k": "amazon",
+    "lang": "en",
+    "date": "2026-12-14"
+   },
+   {
+    "url": "https://e360.yale.edu/digest/europe-china-evs",
+    "title": "Europe, China Hit Major EV Milestones",
+    "s": "Yale E360",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-14"
+   },
+   {
+    "url": "https://www.theguardian.com/society/2026/dec/12/amazonian-fire-brigade-fighting-rainforest",
+    "title": "‘It’s a climate war’: the Amazonian fire brigade fighting for the life of the forest and planet",
+    "s": "The Guardian",
+    "k": "amazon",
+    "lang": "en",
+    "date": "2026-12-12"
+   },
+   {
+    "url": "https://www.theguardian.com/tv-and-radio/2026/dec/09/louise-minchin-toes-amputated-frostbite-arctic-charity-bike-race",
+    "title": "Louise Minchin had toes amputated after suffering frostbite in Arctic",
+    "s": "The Guardian",
+    "k": "arctic",
+    "lang": "en",
+    "date": "2026-12-09"
+   },
+   {
+    "url": "https://www.theguardian.com/environment/2026/dec/03/why-norways-retailers-are-picking-up-the-tab-for-coastal-cleanups-in-one-of-the-most-remote-places-in-the-world",
+    "title": "Why Norway’s retailers are picking up the tab for coastal cleanups in one of the most remote places in the world",
+    "s": "The Guardian",
+    "k": "arctic",
+    "lang": "en",
+    "date": "2026-12-03"
+   },
+   {
+    "url": "https://www.theguardian.com/world/2026/dec/03/criminal-drug-groups-strengthening-hold-on-brazilian-amazon-report-finds",
+    "title": "Criminal drug groups strengthening hold on Brazilian Amazon, report finds",
+    "s": "The Guardian",
+    "k": "amazon",
+    "lang": "en",
+    "date": "2026-12-03"
+   },
+   {
+    "url": "https://www.theguardian.com/environment/2026/nov/30/el-nino-drought-amazon-europe-brace-minus-15-cold-snap",
+    "title": "El Niño drives drought in Amazon as parts of Europe brace for -15C cold snap",
+    "s": "The Guardian",
+    "k": "amazon",
+    "lang": "en",
+    "date": "2026-11-30"
+   },
+   {
+    "url": "https://www.theguardian.com/global-development/2026/nov/25/tin-cassiterite-brazil-amazon-illegal-mining-datacentres-evs",
+    "title": "How datacentres are driving an illegal mining rush in the Amazon ‘more devastating than gold’",
+    "s": "The Guardian",
+    "k": "amazon",
+    "lang": "en",
+    "date": "2026-11-25"
+   },
+   {
+    "url": "https://www.theguardian.com/environment/2026/nov/23/arctic-air-colder-temperatures-europe-this-week",
+    "title": "Arctic air brings colder temperatures to Europe this week",
+    "s": "The Guardian",
+    "k": "arctic",
+    "lang": "en",
+    "date": "2026-11-23"
+   },
+   {
+    "url": "https://www.theguardian.com/world/2026/nov/17/polar-vortex-flipped-uk-snow-explainer",
+    "title": "What is the polar vortex, why has it flipped and will it bring snow?",
+    "s": "The Guardian",
+    "k": "arctic",
+    "lang": "en",
+    "date": "2026-11-17"
+   },
+   {
+    "url": "https://www.theguardian.com/world/2026/nov/17/brazil-amazon-isolated-indigenous-people",
+    "title": "Isolated Brazilian tribe emerges amid alarm over threats to group’s way of life",
+    "s": "The Guardian",
+    "k": "amazon",
+    "lang": "en",
+    "date": "2026-11-17"
+   },
+   {
+    "url": "https://www.theguardian.com/global-development/2026/nov/17/indigenous-groups-ashaninka-amazon-peru-crime-drug-gangs",
+    "title": "Bows and old guns: Indigenous militias left to fight Peru’s cocaine gangs alone",
+    "s": "The Guardian",
+    "k": "amazon",
+    "lang": "en",
+    "date": "2026-11-17"
+   },
+   {
+    "url": "https://www.theguardian.com/commentisfree/2026/nov/15/the-guardian-view-on-cop31-the-green-transition-must-not-be-derailed",
+    "title": "The Guardian view on Cop31: the green transition must not be derailed | Editorial",
+    "s": "The Guardian",
+    "k": "amazon",
+    "lang": "en",
+    "date": "2026-11-15"
+   },
+   {
+    "url": "https://www.theguardian.com/global-development/2026/nov/03/the-amazons-canary-in-the-coalmine-what-a-tropical-fish-can-tell-us-about-climate-upheaval",
+    "title": "The Amazon’s canary in the coalmine: what a tropical fish can tell us about climate upheaval",
+    "s": "The Guardian",
+    "k": "amazon",
+    "lang": "en",
+    "date": "2026-11-03"
+   },
+   {
+    "url": "https://www.theguardian.com/global-development/2026/nov/02/chinese-cigarettes-and-bolivian-beer-the-amazonian-town-transformed-by-a-rampant-mining-boom",
+    "title": "Chinese cigarettes and Bolivian beer: the Amazonian town transformed by a rampant mining boom",
+    "s": "The Guardian",
+    "k": "amazon",
+    "lang": "en",
+    "date": "2026-11-02"
+   },
+   {
+    "url": "https://www.theguardian.com/world/2026/oct/29/brazil-victory-planet-democracy-lessons-lula-win",
+    "title": "Brazil’s victory for the planet and democracy: seven lessons from Lula’s win",
+    "s": "The Guardian",
+    "k": "amazon",
+    "lang": "en",
+    "date": "2026-10-29"
+   },
+   {
+    "url": "https://www.theguardian.com/global-development/2026/oct/28/i-am-mother-leader-warrior-of-the-amazon-nemonte-nenquimo-on-why-the-west-needs-to-be-rescued",
+    "title": "‘I am mother, leader, warrior of the Amazon’: Nemonte Nenquimo on why the west needs to be rescued",
+    "s": "The Guardian",
+    "k": "amazon",
+    "lang": "en",
+    "date": "2026-10-28"
+   },
+   {
+    "url": "https://www.theguardian.com/world/2026/oct/24/jair-bolsonaro-fascism-journalist-dom-phillips-predicted-brazil-future",
+    "title": "‘Bolso shows all signs of fascism’: the journalist who predicted Brazil’s future – and paid the ultimate price",
+    "s": "The Guardian",
+    "k": "amazon",
+    "lang": "en",
+    "date": "2026-10-24"
+   },
+   {
+    "url": "https://www.theguardian.com/environment/2026/oct/21/norway-svalbard-environment-longyearbyen-climate-heating-glacier-permafrost",
+    "title": "This Norwegian village is one of the fastest-warming places on Earth. How can its people save it?",
+    "s": "The Guardian",
+    "k": "arctic",
+    "lang": "en",
+    "date": "2026-10-21"
+   },
+   {
+    "url": "https://www.theguardian.com/environment/2026/oct/19/tap-water-no-longer-drinkable-norwegian-town-climate-related-thawing-heavy-metals-arctic-longyearbyen-svalbard",
+    "title": "Tap water no longer drinkable in Norwegian village as climate-related thawing releases heavy metals",
+    "s": "The Guardian",
+    "k": "arctic",
+    "lang": "en",
+    "date": "2026-10-19"
+   },
+   {
+    "url": "https://www.theguardian.com/environment/2026/sep/09/arctic-ecosystem-evolve-adapt-climate-crisis-aoe",
+    "title": "Can an entire Arctic ecosystem evolve to adapt to the climate crisis?",
+    "s": "The Guardian",
+    "k": "arctic",
+    "lang": "en",
+    "date": "2026-09-09"
+   },
+   {
+    "url": "https://www.theguardian.com/environment/2026/sep/03/the-place-that-never-freezes-the-arctic-habitat-where-global-heating-threatens-more-ice-not-less",
+    "title": "The place that never freezes: the Arctic habitat where global heating threatens more ice, not less",
+    "s": "The Guardian",
+    "k": "arctic",
+    "lang": "en",
+    "date": "2026-09-03"
+   },
+   {
+    "url": "https://www.theguardian.com/world/2026/aug/17/strait-hormuz-alternative-china-ships-north-sea-route-arctic-ice-silk-road",
+    "title": "After Hormuz, China looks to the promise – and peril – of the Arctic’s ‘ice silk road’",
+    "s": "The Guardian",
+    "k": "arctic",
+    "lang": "en",
+    "date": "2026-08-17"
+   },
+   {
+    "url": "https://www.theguardian.com/us-news/2026/aug/12/trump-administration-arctic-environmental-report",
+    "title": "Trump administration pulls support for annual Arctic environmental report",
+    "s": "The Guardian",
+    "k": "arctic",
+    "lang": "en",
+    "date": "2026-08-12"
+   },
+   {
+    "url": "https://www.theguardian.com/environment/2026/jul/20/slowdown-arctic-sea-ice-melt-largest-winter-decline-record",
+    "title": "Slowdown in Arctic ice melt ends after largest winter decline on record",
+    "s": "The Guardian",
+    "k": "arctic",
+    "lang": "en",
+    "date": "2026-07-20"
+   },
+   {
+    "url": "https://www.theguardian.com/environment/2026/jul/06/five-outlandish-plans-to-remodel-earth-climate",
+    "title": "Bomb the Arctic, dam the Mediterranean and build a second moon: five outlandish plans to remodel our climate",
+    "s": "The Guardian",
+    "k": "arctic",
+    "lang": "en",
+    "date": "2026-07-05"
+   },
+   {
+    "url": "https://www.theguardian.com/environment/2026/jul/02/arctic-tara-ocean-foundation-expedition-floating-lab-explore-life-adrift-ice",
+    "title": "Voyage to the end of the world: floating lab to explore life in Arctic adrift in ice",
+    "s": "The Guardian",
+    "k": "arctic",
+    "lang": "en",
+    "date": "2026-07-02"
    }
   ]
  }
