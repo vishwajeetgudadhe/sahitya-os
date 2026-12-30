@@ -1,6 +1,6 @@
 {
  "nitch": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "notes": {
    "1787762075": "Dolly Parton",
    "1786630496": "Glen Hansard",
@@ -781,25 +781,37 @@
    "1517710501": "T.S. Eliot",
    "1517550001": "Antoine de Saint-Exupery",
    "1517454301": "Carson McCullers",
-   "1517244602": "Georgie O’Keeffe"
+   "1517244602": "Georgie O’Keeffe",
+   "1517072102": "Albert Camus",
+   "1516852801": "Anais Nin",
+   "1516566601": "Yayoi Kusama",
+   "1516305302": "George Orwell",
+   "1515964502": "Jean Cocteau",
+   "1515895201": "John Steinbeck",
+   "1515894902": "Frank Lloyd Wright",
+   "1515691202": "Anne Frank",
+   "1515690902": "Andy Warhol",
+   "1515631997": "Ai Weiwei",
+   "1515631995": "David Bowie",
+   "1515631682": "Walt Whitman"
   },
   "back": "going",
-  "cursor": "1517244602",
+  "cursor": "1515631682",
   "today": {
-   "id": "1629221194",
-   "name": "Samuel Beckett",
-   "url": "https://www.nitch.com/notes/1629221194",
+   "id": "1686007777",
+   "name": "Joni Mitchell",
+   "url": "https://www.nitch.com/notes/1686007777",
    "imgs": [
-    "https://www.nitch.com/content/notes/1629221194-0.jpg",
-    "https://www.nitch.com/content/notes/1629221194-1.jpg",
-    "https://www.nitch.com/content/notes/1629221194-2.jpg",
-    "https://www.nitch.com/content/notes/1629221194-3.jpg",
-    "https://www.nitch.com/content/notes/1629221194-4.jpg",
-    "https://www.nitch.com/content/notes/1629221194-5.jpg",
-    "https://www.nitch.com/content/notes/1629221194-6.jpg",
-    "https://www.nitch.com/content/notes/1629221194-7.jpg",
-    "https://www.nitch.com/content/notes/1629221194-8.jpg",
-    "https://www.nitch.com/content/notes/1629221194-9.jpg"
+    "https://www.nitch.com/content/notes/1686007777-0.jpg",
+    "https://www.nitch.com/content/notes/1686007777-1.jpg",
+    "https://www.nitch.com/content/notes/1686007777-2.jpg",
+    "https://www.nitch.com/content/notes/1686007777-3.jpg",
+    "https://www.nitch.com/content/notes/1686007777-4.jpg",
+    "https://www.nitch.com/content/notes/1686007777-5.jpg",
+    "https://www.nitch.com/content/notes/1686007777-6.jpg",
+    "https://www.nitch.com/content/notes/1686007777-7.jpg",
+    "https://www.nitch.com/content/notes/1686007777-8.jpg",
+    "https://www.nitch.com/content/notes/1686007777-9.jpg"
    ]
   }
  },
@@ -918,7 +930,7 @@
    "https://metrograph.com/the-day-she-arrives-he-returns/"
   ]
  },
- "made": "2026-12-30",
+ "made": "2026-12-31",
  "vishwakosh": {
   "date": "2026-12-26",
   "pool": [
@@ -1187,8 +1199,176 @@
   ]
  },
  "quiet": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "list": [
+   {
+    "url": "https://india.mongabay.com/2026/12/80-of-the-worlds-insects-are-tropical-yet-rarely-studied/",
+    "title": "80% of the world’s insects are tropical, yet rarely studied",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://india.mongabay.com/2026/12/the-year-climate-impacts-outpaced-climate-talks/",
+    "title": "The year climate impacts outpaced climate talks",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://india.mongabay.com/2026/12/operation-gaja-shows-why-elephant-management-needs-long-term-vision/",
+    "title": "Operation Gaja shows Karnataka’s elephant management needs long-term vision",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://india.mongabay.com/2026/12/el-nino-puts-indias-climate-readiness-to-the-test-editors-review/",
+    "title": "El Niño puts India’s climate readiness to the test [Editor’s review]",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://india.mongabay.com/2026/12/sulphate-pollution-from-coal-plants-can-travel-hundreds-of-kilometres-study-finds/",
+    "title": "Sulphate pollution from coal plants can travel hundreds of kilometres, study finds",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://news.mongabay.com/2026/12/top-10-editors-picks-of-the-mongabay-newscast-for-2026/",
+    "title": "Top 10 Editor’s picks of the Mongabay Newscast for 2026",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://news.mongabay.com/2026/12/what-birds-teach-us-about-colombias-dry-forest-recovery-after-fire/",
+    "title": "What birds teach us about Colombia’s dry forest recovery after fire",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://news.mongabay.com/2026/12/cacti-the-plants-built-for-drought-are-running-out-of-ways-to-cope-with-climate-extremes/",
+    "title": "Cacti, the plants built for drought, can’t cope with climate extremes",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://globalvoices.org/2026/12/30/a-community-fighting-over-lithium-mining-in-portugal-is-using-social-media-to-gain-new-allies/",
+    "title": "A community fighting over lithium mining in Portugal is using social media to gain new allies",
+    "s": "Global Voices",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/salt-river-salt-deposits",
+    "title": "Salt River Salt Deposits in Salt River, Northwest Territories",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/kinder-downfall",
+    "title": "Kinder Downfall in Hayfield, England",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/comfort-station-one",
+    "title": "Comfort Station One in St. Petersburg, Florida",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/robert-rowleys-art-deco-tram-stops",
+    "title": "Robert Rowley's Art Deco Tram Stop Shelters in Leicester, England",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/celestial-ceiling-mural",
+    "title": "Celestial Ceiling Mural in Glasgow, Scotland",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/richard-harris-statue",
+    "title": "Richard Harris Statue in Byrnes Cove, Ireland",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/north-clear-creek-falls",
+    "title": "North Clear Creek Falls in Creede, Colorado",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/don-garlits-museum-of-drag-racing",
+    "title": "Don Garlits Museum of Drag Racing in Ocala, Florida",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/new-bolsover-model-village",
+    "title": "New Bolsover Model Village in Bolsover, England",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/mornington-crescent-tube-station-2",
+    "title": "Mornington Crescent Tube Station in London, England",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/tandle-hill",
+    "title": "Tandle Hill in Royton, England",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
+   {
+    "url": "https://www.atlasobscura.com/places/cocktails-and-screams",
+    "title": "Cocktails and Screams in Orlando, Florida",
+    "s": "Atlas Obscura",
+    "k": "world",
+    "lang": "en",
+    "date": "2026-12-30"
+   },
    {
     "url": "https://hindi.mongabay.com/2026/12/30/manipur-loktak-lake-climate-change-rohu-fish/",
     "title": "रोहू मछली ने दिए मणिपुर की लोकटक झील पर बढ़ते संकट के संकेत",
@@ -1344,46 +1524,6 @@
    {
     "url": "https://india.mongabay.com/2026/12/snow-leopard-conservation-in-sikkim-thrives-on-science-and-local-governance/",
     "title": "Snow leopard conservation in Sikkim thrives on science and local governance",
-    "s": "Mongabay India",
-    "k": "india",
-    "lang": "en",
-    "date": "2026-12-30"
-   },
-   {
-    "url": "https://india.mongabay.com/2026/12/india-tightens-animal-import-rules-under-cites-but-questions-over-past-acquisitions-remain/",
-    "title": "India tightens animal import rules under CITES, but questions over past acquisitions remain",
-    "s": "Mongabay India",
-    "k": "india",
-    "lang": "en",
-    "date": "2026-12-30"
-   },
-   {
-    "url": "https://india.mongabay.com/2026/12/the-short-toed-snake-eagles-reptile-appetite-extends-beyond-just-snakes/",
-    "title": "The short-toed snake eagle’s reptile appetite extends beyond just snakes",
-    "s": "Mongabay India",
-    "k": "india",
-    "lang": "en",
-    "date": "2026-12-30"
-   },
-   {
-    "url": "https://india.mongabay.com/2026/12/indias-remarkable-biodiversity-discoveries-in-2026/",
-    "title": "India’s remarkable biodiversity discoveries in 2026",
-    "s": "Mongabay India",
-    "k": "india",
-    "lang": "en",
-    "date": "2026-12-30"
-   },
-   {
-    "url": "https://india.mongabay.com/2026/12/translating-environmental-negotiations-to-action-on-the-ground-commentary/",
-    "title": "Translating environmental negotiations to action on the ground [Commentary]",
-    "s": "Mongabay India",
-    "k": "india",
-    "lang": "en",
-    "date": "2026-12-30"
-   },
-   {
-    "url": "https://india.mongabay.com/short-article/2026/12/the-amphibians-hiding-under-our-feet/",
-    "title": "The amphibians hiding under our feet",
     "s": "Mongabay India",
     "k": "india",
     "lang": "en",
@@ -1646,46 +1786,6 @@
     "date": "2026-12-24"
    },
    {
-    "url": "https://globalvoices.org/2026/12/24/shared-island-complex-history-how-haiti-and-the-dominican-republic-coexist/",
-    "title": "Shared island, complex history: How Haiti and the Dominican Republic coexist",
-    "s": "Global Voices",
-    "k": "world",
-    "lang": "en",
-    "date": "2026-12-24"
-   },
-   {
-    "url": "https://www.atlasobscura.com/places/basilica-of-the-sacred-heart",
-    "title": "Basilica of the Sacred Heart in Notre Dame, Indiana",
-    "s": "Atlas Obscura",
-    "k": "world",
-    "lang": "en",
-    "date": "2026-12-24"
-   },
-   {
-    "url": "https://www.atlasobscura.com/places/the-cordero-coat-of-arms",
-    "title": "The Cordero Coat of Arms in Madrid, Spain",
-    "s": "Atlas Obscura",
-    "k": "world",
-    "lang": "en",
-    "date": "2026-12-24"
-   },
-   {
-    "url": "https://www.atlasobscura.com/places/revolution-tbilisi",
-    "title": "Revolution in Tbilisi, Georgia",
-    "s": "Atlas Obscura",
-    "k": "world",
-    "lang": "en",
-    "date": "2026-12-24"
-   },
-   {
-    "url": "https://www.atlasobscura.com/places/monument-to-human-rights",
-    "title": "Monument to Human Rights in Paris, France",
-    "s": "Atlas Obscura",
-    "k": "world",
-    "lang": "en",
-    "date": "2026-12-24"
-   },
-   {
     "url": "https://e360.yale.edu/digest/most-read-2026",
     "title": "Our Most-Read Stories of 2026",
     "s": "Yale E360",
@@ -1694,58 +1794,10 @@
     "date": "2026-12-23"
    },
    {
-    "url": "https://globalvoices.org/2026/12/23/brazil-bids-farewell-to-the-leader-who-showed-indigenous-peoples-struggle-to-the-world/",
-    "title": "Brazil bids farewell to the leader who showed Indigenous peoples’ struggle to the world",
-    "s": "Global Voices",
-    "k": "world",
-    "lang": "en",
-    "date": "2026-12-23"
-   },
-   {
-    "url": "https://globalvoices.org/2026/12/23/from-lagos-to-abuja-wikipedia-volunteers-are-making-nigeria-visible-online/",
-    "title": "From Lagos to Abuja, Wikipedia volunteers are making Nigeria visible online",
-    "s": "Global Voices",
-    "k": "world",
-    "lang": "en",
-    "date": "2026-12-23"
-   },
-   {
-    "url": "https://www.atlasobscura.com/places/balboa-island-ferry",
-    "title": "Balboa Island Ferry in Newport Beach, California",
-    "s": "Atlas Obscura",
-    "k": "world",
-    "lang": "en",
-    "date": "2026-12-23"
-   },
-   {
-    "url": "https://www.atlasobscura.com/places/salzburg-witch-tower-memorial",
-    "title": "Salzburg Witch Tower Memorial in Salzburg, Austria",
-    "s": "Atlas Obscura",
-    "k": "world",
-    "lang": "en",
-    "date": "2026-12-23"
-   },
-   {
-    "url": "https://www.atlasobscura.com/places/heaven-skate-park",
-    "title": "Heaven Skate Park in Hartford, Connecticut",
-    "s": "Atlas Obscura",
-    "k": "world",
-    "lang": "en",
-    "date": "2026-12-23"
-   },
-   {
     "url": "https://e360.yale.edu/digest/el-nino-great-barrier-reef-2026",
     "title": "As El Niño Bears Down, Great Barrier Reef Faces Severe Coral Beaching",
     "s": "Yale E360",
     "k": "earth",
-    "lang": "en",
-    "date": "2026-12-22"
-   },
-   {
-    "url": "https://globalvoices.org/2026/12/22/a-human-resource-specialist-in-china-admits-men-prioritized-in-hiring-decisions/",
-    "title": "A human resource specialist in China admits men are prioritized in hiring decisions",
-    "s": "Global Voices",
-    "k": "world",
     "lang": "en",
     "date": "2026-12-22"
    },
@@ -1766,22 +1818,6 @@
     "date": "2026-12-21"
    },
    {
-    "url": "https://globalvoices.org/2026/12/21/ultra-processed-food-industry-turns-to-the-courts-to-delay-public-health-policies-in-brazil/",
-    "title": "Ultra-processed food industry turns to the courts to delay public health policies in Brazil",
-    "s": "Global Voices",
-    "k": "world",
-    "lang": "en",
-    "date": "2026-12-21"
-   },
-   {
-    "url": "https://www.atlasobscura.com/articles/st-francis-relic-tour-across-america",
-    "title": "On the Road With a Relic of St. Francis of Assisi",
-    "s": "Atlas Obscura",
-    "k": "world",
-    "lang": "en",
-    "date": "2026-12-21"
-   },
-   {
     "url": "https://e360.yale.edu/digest/eskimo-curlew-extinct",
     "title": "Eskimo Curlew the First Canadian Bird to Be Declared Extinct in 100 Years",
     "s": "Yale E360",
@@ -1798,34 +1834,10 @@
     "date": "2026-12-17"
    },
    {
-    "url": "https://e360.yale.edu/digest/land-degradation-report-2026",
-    "title": "Degrading Farmland a ‘Catalyst for Conflict,’ U.N. Report Warns",
-    "s": "Yale E360",
-    "k": "earth",
-    "lang": "en",
-    "date": "2026-12-16"
-   },
-   {
-    "url": "https://e360.yale.edu/digest/monaca-ethane-plant",
-    "title": "A Notorious Pennsylvania Plastics Plant May Soon Be Allowed to Pollute Even More",
-    "s": "Yale E360",
-    "k": "earth",
-    "lang": "en",
-    "date": "2026-12-15"
-   },
-   {
     "url": "https://www.theguardian.com/environment/2026/dec/14/raoni-metuktire-obituary",
     "title": "Raoni Metuktire obituary",
     "s": "The Guardian",
     "k": "amazon",
-    "lang": "en",
-    "date": "2026-12-14"
-   },
-   {
-    "url": "https://e360.yale.edu/digest/europe-china-evs",
-    "title": "Europe, China Hit Major EV Milestones",
-    "s": "Yale E360",
-    "k": "earth",
     "lang": "en",
     "date": "2026-12-14"
    },
