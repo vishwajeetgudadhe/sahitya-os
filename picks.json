@@ -793,25 +793,37 @@
    "1515690902": "Andy Warhol",
    "1515631997": "Ai Weiwei",
    "1515631995": "David Bowie",
-   "1515631682": "Walt Whitman"
+   "1515631682": "Walt Whitman",
+   "1515630182": "Simone de Beauvoir",
+   "1515629641": "Albert Einstein",
+   "1515629024": "Jean-Luc Godard",
+   "1515628387": "Diana Vreeland",
+   "1515627691": "Kurt Vonnegut",
+   "1515627650": "J.K. Rowling",
+   "1515626977": "Pablo Picasso",
+   "1515626942": "Muhammad Ali",
+   "1515623838": "Charlie Chaplin",
+   "1515623747": "Joan Didion",
+   "1515622370": "Charles Bukowski",
+   "1515622303": "Rick Rubin"
   },
   "back": "going",
-  "cursor": "1515631682",
+  "cursor": "1515622303",
   "today": {
-   "id": "1686007777",
-   "name": "Joni Mitchell",
-   "url": "https://www.nitch.com/notes/1686007777",
+   "id": "1680831526",
+   "name": "Charles Bowden",
+   "url": "https://www.nitch.com/notes/1680831526",
    "imgs": [
-    "https://www.nitch.com/content/notes/1686007777-0.jpg",
-    "https://www.nitch.com/content/notes/1686007777-1.jpg",
-    "https://www.nitch.com/content/notes/1686007777-2.jpg",
-    "https://www.nitch.com/content/notes/1686007777-3.jpg",
-    "https://www.nitch.com/content/notes/1686007777-4.jpg",
-    "https://www.nitch.com/content/notes/1686007777-5.jpg",
-    "https://www.nitch.com/content/notes/1686007777-6.jpg",
-    "https://www.nitch.com/content/notes/1686007777-7.jpg",
-    "https://www.nitch.com/content/notes/1686007777-8.jpg",
-    "https://www.nitch.com/content/notes/1686007777-9.jpg"
+    "https://www.nitch.com/content/notes/1680831526-0.jpg",
+    "https://www.nitch.com/content/notes/1680831526-1.jpg",
+    "https://www.nitch.com/content/notes/1680831526-2.jpg",
+    "https://www.nitch.com/content/notes/1680831526-3.jpg",
+    "https://www.nitch.com/content/notes/1680831526-4.jpg",
+    "https://www.nitch.com/content/notes/1680831526-5.jpg",
+    "https://www.nitch.com/content/notes/1680831526-6.jpg",
+    "https://www.nitch.com/content/notes/1680831526-7.jpg",
+    "https://www.nitch.com/content/notes/1680831526-8.jpg",
+    "https://www.nitch.com/content/notes/1680831526-9.jpg"
    ]
   }
  },
@@ -1202,6 +1214,46 @@
   "date": "2026-12-31",
   "list": [
    {
+    "url": "https://india.mongabay.com/2026/12/india-tightens-animal-import-rules-under-cites-but-questions-over-past-acquisitions-remain/",
+    "title": "India tightens animal import rules under CITES, but questions over past acquisitions remain",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://india.mongabay.com/2026/12/the-short-toed-snake-eagles-reptile-appetite-extends-beyond-just-snakes/",
+    "title": "The short-toed snake eagle’s reptile appetite extends beyond just snakes",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://india.mongabay.com/2026/12/indias-remarkable-biodiversity-discoveries-in-2026/",
+    "title": "India’s remarkable biodiversity discoveries in 2026",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://india.mongabay.com/2026/12/translating-environmental-negotiations-to-action-on-the-ground-commentary/",
+    "title": "Translating environmental negotiations to action on the ground [Commentary]",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://india.mongabay.com/short-article/2026/12/the-amphibians-hiding-under-our-feet/",
+    "title": "The amphibians hiding under our feet",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
     "url": "https://india.mongabay.com/2026/12/80-of-the-worlds-insects-are-tropical-yet-rarely-studied/",
     "title": "80% of the world’s insects are tropical, yet rarely studied",
     "s": "Mongabay India",
@@ -1487,46 +1539,6 @@
     "s": "मोंगाबे हिन्दी",
     "k": "india",
     "lang": "hi",
-    "date": "2026-12-30"
-   },
-   {
-    "url": "https://india.mongabay.com/short-article/2026/12/the-deer-that-can-outweigh-a-lion/",
-    "title": "The deer that can outweigh a lion",
-    "s": "Mongabay India",
-    "k": "india",
-    "lang": "en",
-    "date": "2026-12-30"
-   },
-   {
-    "url": "https://india.mongabay.com/2026/12/coal-mine-blast-raises-questions-over-worker-safety-and-mine-allocation/",
-    "title": "Coal mine blast raises questions about safety and mine allocation",
-    "s": "Mongabay India",
-    "k": "india",
-    "lang": "en",
-    "date": "2026-12-30"
-   },
-   {
-    "url": "https://india.mongabay.com/2026/12/food-faith-and-waste-lead-to-darjeelings-monkey-troubles/",
-    "title": "Food, faith and waste lead to Darjeeling’s monkey troubles",
-    "s": "Mongabay India",
-    "k": "india",
-    "lang": "en",
-    "date": "2026-12-30"
-   },
-   {
-    "url": "https://india.mongabay.com/video/2026/12/darjeelings-struggle-to-coexist-with-monkeys/",
-    "title": "Darjeeling’s struggle to coexist with monkeys",
-    "s": "Mongabay India",
-    "k": "india",
-    "lang": "en",
-    "date": "2026-12-30"
-   },
-   {
-    "url": "https://india.mongabay.com/2026/12/snow-leopard-conservation-in-sikkim-thrives-on-science-and-local-governance/",
-    "title": "Snow leopard conservation in Sikkim thrives on science and local governance",
-    "s": "Mongabay India",
-    "k": "india",
-    "lang": "en",
     "date": "2026-12-30"
    },
    {
