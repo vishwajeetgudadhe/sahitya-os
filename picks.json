@@ -805,35 +805,52 @@
    "1515623838": "Charlie Chaplin",
    "1515623747": "Joan Didion",
    "1515622370": "Charles Bukowski",
-   "1515622303": "Rick Rubin"
+   "1515622303": "Rick Rubin",
+   "1515621955": "Bob Dylan",
+   "1515621892": "James Baldwin",
+   "1515621638": "J.D. Salinger",
+   "1515618125": "Tom Waits",
+   "1515618050": "Joni Mitchell",
+   "1515616501": "Claude Monet",
+   "1515616408": "Patti Smith",
+   "1515616254": "David Lynch",
+   "1515614925": "Frida Kahlo",
+   "1515614807": "Steve Jobs"
   },
-  "back": "going",
+  "back": "done",
   "cursor": "1515622303",
   "today": {
-   "id": "1680831526",
-   "name": "Charles Bowden",
-   "url": "https://www.nitch.com/notes/1680831526",
+   "id": "1677023287",
+   "name": "Peter Lindbergh",
+   "url": "https://www.nitch.com/notes/1677023287",
    "imgs": [
-    "https://www.nitch.com/content/notes/1680831526-0.jpg",
-    "https://www.nitch.com/content/notes/1680831526-1.jpg",
-    "https://www.nitch.com/content/notes/1680831526-2.jpg",
-    "https://www.nitch.com/content/notes/1680831526-3.jpg",
-    "https://www.nitch.com/content/notes/1680831526-4.jpg",
-    "https://www.nitch.com/content/notes/1680831526-5.jpg",
-    "https://www.nitch.com/content/notes/1680831526-6.jpg",
-    "https://www.nitch.com/content/notes/1680831526-7.jpg",
-    "https://www.nitch.com/content/notes/1680831526-8.jpg",
-    "https://www.nitch.com/content/notes/1680831526-9.jpg"
+    "https://www.nitch.com/content/notes/1677023287-0.jpg",
+    "https://www.nitch.com/content/notes/1677023287-1.jpg",
+    "https://www.nitch.com/content/notes/1677023287-2.jpg",
+    "https://www.nitch.com/content/notes/1677023287-3.jpg",
+    "https://www.nitch.com/content/notes/1677023287-4.jpg",
+    "https://www.nitch.com/content/notes/1677023287-5.jpg",
+    "https://www.nitch.com/content/notes/1677023287-6.jpg",
+    "https://www.nitch.com/content/notes/1677023287-7.jpg",
+    "https://www.nitch.com/content/notes/1677023287-8.jpg",
+    "https://www.nitch.com/content/notes/1677023287-9.jpg"
    ]
   }
  },
  "poetry": {
-  "date": "2026-12-30",
-  "url": "https://www.poetryfoundation.org/poems/42874/st-peter-claver",
-  "title": "St. Peter Claver",
-  "poet": "Toi Derricotte",
-  "html": "<p>Every town with black Catholics has a St. Peter Claver’s.<br>\nMy first was nursery school.<br>\nMiss Maturin made us fold our towels in a regulation square and nap on army cots.<br>\nNo mother questioned; no child sassed.<br>\nIn blue pleated skirts, pants, and white shirts,<br>\nwe stood in line to use the open toilets<br>\nand conserved light by walking in darkness.<br>\nUnsmiling, mostly light-skinned, we were the children of the middle class, preparing to take our parents’ places in a world that would demand we fold our hands and wait.<br>\nThey said it was good for us, the bowl of soup, its pasty whiteness;<br>\nI learned to swallow and distrust my senses.<br>\n<br>\nOn holy cards St. Peter’s face is olive-toned, his hair near kinky;<br>\nI thought he was one of us who pass between the rich and poor, the light and dark.<br>\nNow I read he was “a Spanish Jesuit priest who labored for the salvation of the African Negroes and the abolition of the slave trade.”<br>\nI was tricked again, robbed of my patron,<br>\nand left with a debt to another white man.</p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/articles/161392/toi-derricotte-selections\">Read more of Toi Derricotte's poems in this poem sampler.</a></p></em></p>",
+  "date": "2026-12-31",
+  "url": "https://www.poetryfoundation.org/poems/55670/on-new-years-eve",
+  "title": "on new year’s eve",
+  "poet": "Evie Shockley",
+  "html": "<p><br>\n       we make midnight a maquette of the year:</p>\n\n<p>frostlight glinting off snow to solemnize</p>\n\n<p>       the vows we offer to ourselves in near</p>\n\n<p>silence: the competition shimmerwise</p>\n\n<p> </p>\n\n<p>       of champagne and chandeliers to attract</p>\n\n<p>laughter and cheers: the glow from the fireplace</p>\n\n<p>       reflecting the burning intra-red pact</p>\n\n<p>between beloveds: we cosset the space</p>\n\n<p> </p>\n\n<p>       of a fey hour, anxious gods molding our</p>\n\n<p>hoped-for adams with this temporal clay:</p>\n\n<p>       each of us edacious for shining or</p>\n\n<p>rash enough to think sacrifice will stay</p>\n\n<p> </p>\n\n<p>       this fugacious time: while stillness suspends</p>\n\n<p>vitality in balance, as passions</p>\n\n<p>       struggle with passions for sway, the mind wends</p>\n\n<p>towards what’s to come: a callithump of fashions,</p>\n\n<p> </p>\n\n<p>       ersatz smiles, crowded days: a bloodless cut</p>\n\n<p>that severs soul from bone: a long aching</p>\n\n<p>       quiet in which we will hear nothing but</p>\n\n<p>the clean crack of our promises breaking.</p>",
   "list": [
+   {
+    "date": "2026-12-31",
+    "url": "https://www.poetryfoundation.org/poems/55670/on-new-years-eve",
+    "title": "on new year’s eve",
+    "poet": "Evie Shockley",
+    "html": "<p><br>\n       we make midnight a maquette of the year:</p>\n\n<p>frostlight glinting off snow to solemnize</p>\n\n<p>       the vows we offer to ourselves in near</p>\n\n<p>silence: the competition shimmerwise</p>\n\n<p> </p>\n\n<p>       of champagne and chandeliers to attract</p>\n\n<p>laughter and cheers: the glow from the fireplace</p>\n\n<p>       reflecting the burning intra-red pact</p>\n\n<p>between beloveds: we cosset the space</p>\n\n<p> </p>\n\n<p>       of a fey hour, anxious gods molding our</p>\n\n<p>hoped-for adams with this temporal clay:</p>\n\n<p>       each of us edacious for shining or</p>\n\n<p>rash enough to think sacrifice will stay</p>\n\n<p> </p>\n\n<p>       this fugacious time: while stillness suspends</p>\n\n<p>vitality in balance, as passions</p>\n\n<p>       struggle with passions for sway, the mind wends</p>\n\n<p>towards what’s to come: a callithump of fashions,</p>\n\n<p> </p>\n\n<p>       ersatz smiles, crowded days: a bloodless cut</p>\n\n<p>that severs soul from bone: a long aching</p>\n\n<p>       quiet in which we will hear nothing but</p>\n\n<p>the clean crack of our promises breaking.</p>"
+   },
    {
     "date": "2026-12-30",
     "url": "https://www.poetryfoundation.org/poems/42874/st-peter-claver",
@@ -924,13 +941,6 @@
     "title": "Letter to My Cousin, Long Removed",
     "poet": "Kevin Young",
     "html": "<p>Lately all my dreams are literal—<br>The place is a mess so I dream<br>Of a housekeeper in a house&nbsp;<br>I don’t own. I gotta go so<br>I dream of latrines, tiled white<br>&amp; welcoming, in restaurants<br>Now closed. I’m hungry so I dream<br>I’m dying. I only dream of you<br>When I’m awake. Lately<br>That is late &amp; early too—<br>Worry &amp; sorry<br>Tap my shoulder while the world<br>Though burning remains<br>Dark. Folks play music &amp; light<br>Fireworks late in the park—<br>The drums we carried here&nbsp;<br>Across an ocean in our pulse<br>&amp; palms beat back<br>The ghosts. I want to tell you<br>How much has changed—<br><i>Goat</i> now means<br>Greatest of All, &amp; <i>Dead</i><br>Is now a compliment—<br>Though I’m sure somehow<br>You know. It’s been long enough<br>Lately I cannot recall<br>Your voice. Instead I catch it<br>In every aunt &amp; street,<br>Each of us a chorus<br>Of one: <i>Keep going</i><br>We sing, <i>Tell me</i><br>We moan, <i>Come</i><br><i>On home</i>.</p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/audio/161036/kevin-young-and-cindy-juyoung-ok-on-all-the-things-poetry-does\">Listen to Kevin Young talk about all that poetry can do in this episode of the <i>Poetry Magazine Podcast</i>.</a></p></em></p>"
-   },
-   {
-    "date": "2026-12-18",
-    "url": "https://www.poetryfoundation.org/poetrymagazine/poems/157521/from-substitute-heart",
-    "title": "From “Substitute Heart”",
-    "poet": "Tsering Wangmo Dhompa",
-    "html": "<p>A single human life migrates through many lifetimes,<br>\naccording to the books she read to me.<br>\n<br>\nThe word migrant is cousin to nomad which is what her ancestors were.<br>\n<br>\nWhen she turned refugee, she was told not to confuse herself with migrant.<br>\n<br>\nThere is no uniform legal definition of migrant. Blurring the terms generates confusion, aid workers explained.<br>\n<br>\nWe are often asked who we are and where we come from. We tell the story we’ve memorized by heart, we know when to insert facts and what emotions are better left in our bodies.<br>\n<br>\nPractice compassion, the teacher says when we ask him to make decisions for us.<br>\n<br>\nGood thoughts generate good thoughts without asking for an exchange.<br>\n<br>\nJust the thought of wanting to help others is worth thinking on, he says.</p>\n<h3>Editor's Note</h3>\n<p><em><p><a href=\"https://www.poetryfoundation.org/collections/144265/poems-on-immigration\">Read more poems from our Poems on Immigration collection in honor of International Migrants Day.</a></p></em></p>"
    }
   ]
  },
@@ -1214,6 +1224,110 @@
   "date": "2026-12-31",
   "list": [
    {
+    "url": "https://india.mongabay.com/2026/12/between-mineral-riches-and-denied-rights-adivasis-protest/",
+    "title": "Between mineral riches and denied rights, Adivasis protest",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://india.mongabay.com/2026/12/a-new-jungle-cat-captured-on-camera-spotlights-melanism-in-wildcats/",
+    "title": "A new jungle cat captured on camera spotlights melanism in wildcats",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://india.mongabay.com/short-article/2026/12/the-deer-that-can-outweigh-a-lion/",
+    "title": "The deer that can outweigh a lion",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://india.mongabay.com/2026/12/coal-mine-blast-raises-questions-over-worker-safety-and-mine-allocation/",
+    "title": "Coal mine blast raises questions about safety and mine allocation",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://india.mongabay.com/2026/12/food-faith-and-waste-lead-to-darjeelings-monkey-troubles/",
+    "title": "Food, faith and waste lead to Darjeeling’s monkey troubles",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://india.mongabay.com/video/2026/12/darjeelings-struggle-to-coexist-with-monkeys/",
+    "title": "Darjeeling’s struggle to coexist with monkeys",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://india.mongabay.com/2026/12/snow-leopard-conservation-in-sikkim-thrives-on-science-and-local-governance/",
+    "title": "Snow leopard conservation in Sikkim thrives on science and local governance",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://news.mongabay.com/short-article/2026/12/satellites-are-getting-better-at-telling-forests-from-plantations/",
+    "title": "Satellites are getting better at telling forests from plantations",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://news.mongabay.com/2026/12/as-dal-lake-changes-kashmirs-lotus-harvesters-face-a-shrinking-livelihood/",
+    "title": "As Dal Lake changes, Kashmir’s lotus harvesters face a shrinking livelihood",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://news.mongabay.com/short-article/2026/12/the-year-in-insects-new-species-described-and-emerging-conservation-challenges/",
+    "title": "The year in insects: New species described and emerging conservation challenges",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://news.mongabay.com/2026/12/taiwans-wind-energy-ambition-collides-with-islands-endangered-white-dolphins/",
+    "title": "Taiwan’s wind energy ambition collides with island’s endangered white dolphins",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://news.mongabay.com/2026/12/indonesia-court-rules-strategic-projects-cannot-override-environmental-community-protections/",
+    "title": "Indonesia court rules strategic projects cannot override environmental, community protections",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
+    "url": "https://news.mongabay.com/2026/12/environmental-crises-gripped-southeast-asias-air-water-and-wildlife-in-2026/",
+    "title": "Environmental crises gripped Southeast Asia’s air, water and wildlife in 2026",
+    "s": "Mongabay",
+    "k": "earth",
+    "lang": "en",
+    "date": "2026-12-31"
+   },
+   {
     "url": "https://india.mongabay.com/2026/12/india-tightens-animal-import-rules-under-cites-but-questions-over-past-acquisitions-remain/",
     "title": "India tightens animal import rules under CITES, but questions over past acquisitions remain",
     "s": "Mongabay India",
@@ -1486,62 +1600,6 @@
     "date": "2026-12-30"
    },
    {
-    "url": "https://hindi.mongabay.com/2026/12/21/three-years-later-aravalli-green-belt-remains-confined-to-paper/",
-    "title": "तीन साल बाद भी कागज़ों में सिमटी अरावली की हरित पट्टी",
-    "s": "मोंगाबे हिन्दी",
-    "k": "india",
-    "lang": "hi",
-    "date": "2026-12-30"
-   },
-   {
-    "url": "https://hindi.mongabay.com/2026/12/18/west-bengal-coal-mine-explosion-claims-lives-of-several-workers/",
-    "title": "पश्चिम बंगाल की कोयला खदान में विस्फोट, कई श्रमिकों की गई जान",
-    "s": "मोंगाबे हिन्दी",
-    "k": "india",
-    "lang": "hi",
-    "date": "2026-12-30"
-   },
-   {
-    "url": "https://hindi.mongabay.com/2026/12/17/caught-escaped-tiger-but-wildlife-conservation-communication-gaps-exposed/",
-    "title": "पकड़ा गया भागा हुआ बाघ, पर वन्यजीव संरक्षण और संवाद की खामियाँ उजागर",
-    "s": "मोंगाबे हिन्दी",
-    "k": "india",
-    "lang": "hi",
-    "date": "2026-12-30"
-   },
-   {
-    "url": "https://hindi.mongabay.com/2026/12/16/rising-temperatures-and-unpredictable-rainfall-put-indias-tea-industry-under-pressure/",
-    "title": "चाय की प्याली में उबालः बेमौसम बारिश, गर्मी से उत्पादक बेहाल",
-    "s": "मोंगाबे हिन्दी",
-    "k": "india",
-    "lang": "hi",
-    "date": "2026-12-30"
-   },
-   {
-    "url": "https://hindi.mongabay.com/2026/12/15/tigress-translocation-in-buxa-leads-to-tourism-restrictions-villagers-protest-2/",
-    "title": "बक्सा में बाघिन की वापसी के बाद पर्यटन पर पाबंदी, ग्रामीणों का विरोध",
-    "s": "मोंगाबे हिन्दी",
-    "k": "india",
-    "lang": "hi",
-    "date": "2026-12-30"
-   },
-   {
-    "url": "https://hindi.mongabay.com/2026/12/14/life-of-dholes-in-songs-folktales-and-local-knowledge/",
-    "title": "गीतों, लोककथाओं और स्थानीय ज्ञान में ढोलों की ज़िंदगी",
-    "s": "मोंगाबे हिन्दी",
-    "k": "india",
-    "lang": "hi",
-    "date": "2026-12-30"
-   },
-   {
-    "url": "https://hindi.mongabay.com/2026/12/10/supreme-court-committee-calls-for-a-special-management-plan-for-the-aravallis/",
-    "title": "अरावली के लिए तैयार की जाए ख़ास प्रबंध योजना: सुप्रीम कोर्ट समिति",
-    "s": "मोंगाबे हिन्दी",
-    "k": "india",
-    "lang": "hi",
-    "date": "2026-12-30"
-   },
-   {
     "url": "https://news.mongabay.com/2026/12/endangered-malayan-tapirs-fall-through-the-cracks-in-indonesias-conservation-planning/",
     "title": "Endangered Malayan tapirs fall through the cracks in Indonesia’s conservation planning",
     "s": "Mongabay",
@@ -1726,14 +1784,6 @@
     "date": "2026-12-29"
    },
    {
-    "url": "https://e360.yale.edu/digest/climate-models-heat-waves",
-    "title": "Climate Models Are Underestimating the Risk of Extreme Heat Waves",
-    "s": "Yale E360",
-    "k": "earth",
-    "lang": "en",
-    "date": "2026-12-28"
-   },
-   {
     "url": "https://globalvoices.org/2026/12/28/the-urgent-need-for-legal-reform-equal-protection-and-justice-for-marital-rape-survivors-in-nepal/",
     "title": "The urgent need for legal reform, equal protection, and justice for marital rape survivors in Nepal",
     "s": "Global Voices",
@@ -1798,52 +1848,12 @@
     "date": "2026-12-24"
    },
    {
-    "url": "https://e360.yale.edu/digest/most-read-2026",
-    "title": "Our Most-Read Stories of 2026",
-    "s": "Yale E360",
-    "k": "earth",
-    "lang": "en",
-    "date": "2026-12-23"
-   },
-   {
-    "url": "https://e360.yale.edu/digest/el-nino-great-barrier-reef-2026",
-    "title": "As El Niño Bears Down, Great Barrier Reef Faces Severe Coral Beaching",
-    "s": "Yale E360",
-    "k": "earth",
-    "lang": "en",
-    "date": "2026-12-22"
-   },
-   {
     "url": "https://www.theguardian.com/commentisfree/2026/dec/21/the-guardian-view-on-the-climate-crisis-vulnerable-communities-need-our-help",
     "title": "The Guardian view on the climate crisis: vulnerable communities need our help | Editorial",
     "s": "The Guardian",
     "k": "amazon",
     "lang": "en",
     "date": "2026-12-21"
-   },
-   {
-    "url": "https://e360.yale.edu/digest/ai-emissions",
-    "title": "A.I. Could Drive Up Global Emissions by 11 Percent Over Next 15 Years",
-    "s": "Yale E360",
-    "k": "earth",
-    "lang": "en",
-    "date": "2026-12-21"
-   },
-   {
-    "url": "https://e360.yale.edu/digest/eskimo-curlew-extinct",
-    "title": "Eskimo Curlew the First Canadian Bird to Be Declared Extinct in 100 Years",
-    "s": "Yale E360",
-    "k": "earth",
-    "lang": "en",
-    "date": "2026-12-18"
-   },
-   {
-    "url": "https://e360.yale.edu/features/europe-lapwings-storks-agriculture",
-    "title": "Why Europe's White Storks Are Thriving as Other Birds Vanish",
-    "s": "Yale E360",
-    "k": "earth",
-    "lang": "en",
-    "date": "2026-12-17"
    },
    {
     "url": "https://www.theguardian.com/environment/2026/dec/14/raoni-metuktire-obituary",
