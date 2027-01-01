@@ -1,6 +1,6 @@
 {
  "nitch": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "notes": {
    "1787762075": "Dolly Parton",
    "1786630496": "Glen Hansard",
@@ -820,20 +820,20 @@
   "back": "done",
   "cursor": "1515622303",
   "today": {
-   "id": "1677023287",
-   "name": "Peter Lindbergh",
-   "url": "https://www.nitch.com/notes/1677023287",
+   "id": "1653680075",
+   "name": "Albert Camus",
+   "url": "https://www.nitch.com/notes/1653680075",
    "imgs": [
-    "https://www.nitch.com/content/notes/1677023287-0.jpg",
-    "https://www.nitch.com/content/notes/1677023287-1.jpg",
-    "https://www.nitch.com/content/notes/1677023287-2.jpg",
-    "https://www.nitch.com/content/notes/1677023287-3.jpg",
-    "https://www.nitch.com/content/notes/1677023287-4.jpg",
-    "https://www.nitch.com/content/notes/1677023287-5.jpg",
-    "https://www.nitch.com/content/notes/1677023287-6.jpg",
-    "https://www.nitch.com/content/notes/1677023287-7.jpg",
-    "https://www.nitch.com/content/notes/1677023287-8.jpg",
-    "https://www.nitch.com/content/notes/1677023287-9.jpg"
+    "https://www.nitch.com/content/notes/1653680075-0.jpg",
+    "https://www.nitch.com/content/notes/1653680075-1.jpg",
+    "https://www.nitch.com/content/notes/1653680075-2.jpg",
+    "https://www.nitch.com/content/notes/1653680075-3.jpg",
+    "https://www.nitch.com/content/notes/1653680075-4.jpg",
+    "https://www.nitch.com/content/notes/1653680075-5.jpg",
+    "https://www.nitch.com/content/notes/1653680075-6.jpg",
+    "https://www.nitch.com/content/notes/1653680075-7.jpg",
+    "https://www.nitch.com/content/notes/1653680075-8.jpg",
+    "https://www.nitch.com/content/notes/1653680075-9.jpg"
    ]
   }
  },
@@ -945,14 +945,15 @@
   ]
  },
  "metrograph": {
-  "month": "2026-12",
-  "url": "https://metrograph.com/the-day-she-arrives-he-returns/",
-  "title": "The Day He Arrives She Returns",
+  "month": "2027-01",
+  "url": "https://metrograph.com/10-best-reads-of-2026/",
+  "title": "Metrograph Journal 10 Best Reads of 2026",
   "seen": [
+   "https://metrograph.com/10-best-reads-of-2026/",
    "https://metrograph.com/the-day-she-arrives-he-returns/"
   ]
  },
- "made": "2026-12-31",
+ "made": "2027-01-01",
  "vishwakosh": {
   "date": "2026-12-26",
   "pool": [
@@ -1221,8 +1222,72 @@
   ]
  },
  "quiet": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "list": [
+   {
+    "url": "https://hindi.mongabay.com/2026/12/30/manipur-loktak-lake-climate-change-rohu-fish/",
+    "title": "रोहू मछली ने दिए मणिपुर की लोकटक झील पर बढ़ते संकट के संकेत",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2027-01-01"
+   },
+   {
+    "url": "https://hindi.mongabay.com/2026/12/29/arsenic-in-rice-irrigation-and-policy-gaps/",
+    "title": "सिंचाई से चावल में पहुँचता आर्सेनिक, पर उपाय सिर्फ़ नल तक सीमित (कमेंट्री)",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2027-01-01"
+   },
+   {
+    "url": "https://hindi.mongabay.com/2026/12/28/chhattisgarh-26-years-mining-and-tribal-rights/",
+    "title": "छत्तीसगढ़ विधानसभा की दीवारों तक क्यों पहुंची आदिवासियों की 26 साल की बेचैनी?",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2027-01-01"
+   },
+   {
+    "url": "https://hindi.mongabay.com/2026/12/28/el-nino-puts-indias-climate-readiness-to-the-test-editors-review/",
+    "title": "अल-नीनो: भारत में जलवायु तैयारियों की अग्निपरीक्षा [संपादक की समीक्षा]",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2027-01-01"
+   },
+   {
+    "url": "https://hindi.mongabay.com/2026/12/26/chinakuri-coal-mine-accident-open-violation-of-safety-standards-and-questions-over-mdo-policy/",
+    "title": "चिनाकुड़ी खदान हादसा: ठेका देने से लेकर सुरक्षा की निगरानी तक उठे सवाल",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2027-01-01"
+   },
+   {
+    "url": "https://hindi.mongabay.com/2026/12/24/caracal-habitat-ravines-scrublands-ranthambore/",
+    "title": "रणथंभौर के बीहड़ों में दुर्लभ जंगली बिल्ली कैराकल के संरक्षण की उम्मीद",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2027-01-01"
+   },
+   {
+    "url": "https://hindi.mongabay.com/2026/12/23/mugger-key-habitats-are-outside-protected-areas/",
+    "title": "संरक्षित क्षेत्रों के बाहर स्थित हैं मगरमच्छों के मुख्य आवास",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2027-01-01"
+   },
+   {
+    "url": "https://hindi.mongabay.com/2026/12/22/chhattisgarh-nandraj-hill-mining-without-gram-sabha-consent-amid-tribal-protests/",
+    "title": "बिना ग्रामसभा की अनुमति, आदिवासियों के विरोध के बीच शुरू हुआ छत्तीसगढ़ के नंदराज पहाड़ पर खनन",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2027-01-01"
+   },
    {
     "url": "https://hindi.mongabay.com/2026/12/31/maharashtra-kirkasal-village-water-conservation/",
     "title": "जब पानी बचाने के लिए एकजुट हुआ पूरा गांव",
@@ -1488,62 +1553,6 @@
     "date": "2026-12-31"
    },
    {
-    "url": "https://india.mongabay.com/2026/12/translating-environmental-negotiations-to-action-on-the-ground-commentary/",
-    "title": "Translating environmental negotiations to action on the ground [Commentary]",
-    "s": "Mongabay India",
-    "k": "india",
-    "lang": "en",
-    "date": "2026-12-31"
-   },
-   {
-    "url": "https://india.mongabay.com/short-article/2026/12/the-amphibians-hiding-under-our-feet/",
-    "title": "The amphibians hiding under our feet",
-    "s": "Mongabay India",
-    "k": "india",
-    "lang": "en",
-    "date": "2026-12-31"
-   },
-   {
-    "url": "https://india.mongabay.com/2026/12/80-of-the-worlds-insects-are-tropical-yet-rarely-studied/",
-    "title": "80% of the world’s insects are tropical, yet rarely studied",
-    "s": "Mongabay India",
-    "k": "india",
-    "lang": "en",
-    "date": "2026-12-31"
-   },
-   {
-    "url": "https://india.mongabay.com/2026/12/the-year-climate-impacts-outpaced-climate-talks/",
-    "title": "The year climate impacts outpaced climate talks",
-    "s": "Mongabay India",
-    "k": "india",
-    "lang": "en",
-    "date": "2026-12-31"
-   },
-   {
-    "url": "https://india.mongabay.com/2026/12/operation-gaja-shows-why-elephant-management-needs-long-term-vision/",
-    "title": "Operation Gaja shows Karnataka’s elephant management needs long-term vision",
-    "s": "Mongabay India",
-    "k": "india",
-    "lang": "en",
-    "date": "2026-12-31"
-   },
-   {
-    "url": "https://india.mongabay.com/2026/12/el-nino-puts-indias-climate-readiness-to-the-test-editors-review/",
-    "title": "El Niño puts India’s climate readiness to the test [Editor’s review]",
-    "s": "Mongabay India",
-    "k": "india",
-    "lang": "en",
-    "date": "2026-12-31"
-   },
-   {
-    "url": "https://india.mongabay.com/2026/12/sulphate-pollution-from-coal-plants-can-travel-hundreds-of-kilometres-study-finds/",
-    "title": "Sulphate pollution from coal plants can travel hundreds of kilometres, study finds",
-    "s": "Mongabay India",
-    "k": "india",
-    "lang": "en",
-    "date": "2026-12-31"
-   },
-   {
     "url": "https://news.mongabay.com/2026/12/top-10-editors-picks-of-the-mongabay-newscast-for-2026/",
     "title": "Top 10 Editor’s picks of the Mongabay Newscast for 2026",
     "s": "Mongabay",
@@ -1568,10 +1577,10 @@
     "date": "2026-12-31"
    },
    {
-    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBkTXY3MGhoc09Ed0E1UnV4bWZhYldsdUEyWi1KR2JQTzR4SVJDUUhueUhqMlNvam1HNThPaWpvUnNNUkZCUVRhUGJfNmVaQUpLaU1GV2RDUXZuRzJmVDVZcTVhbzRWSTNZRG1obQ?oc=5",
-    "title": "In 2026: the many faces of India",
-    "s": "PARI",
-    "k": "india",
+    "url": "https://e360.yale.edu/digest/nasa-satellite-images-2026",
+    "title": "The Global Impact of El Niño, as Shown in NASA Imagery",
+    "s": "Yale E360",
+    "k": "earth",
     "lang": "en",
     "date": "2026-12-30"
    },
@@ -1738,14 +1747,6 @@
    {
     "url": "https://news.mongabay.com/short-article/2026/12/ocean-conservation-made-progress-in-2026-but-30-by-30-target-remains-off-track-experts-say/",
     "title": "Ocean conservation made progress in 2026 but 30 by 30 target remains off track, experts say",
-    "s": "Mongabay",
-    "k": "earth",
-    "lang": "en",
-    "date": "2026-12-30"
-   },
-   {
-    "url": "https://news.mongabay.com/short-article/2026/12/an-australian-lizard-finds-allies-in-indigenous-rangers/",
-    "title": "An Australian lizard finds allies in Indigenous rangers",
     "s": "Mongabay",
     "k": "earth",
     "lang": "en",
