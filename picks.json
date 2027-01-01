@@ -1,6 +1,6 @@
 {
  "nitch": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "notes": {
    "1787762075": "Dolly Parton",
    "1786630496": "Glen Hansard",
@@ -820,20 +820,20 @@
   "back": "done",
   "cursor": "1515622303",
   "today": {
-   "id": "1653680075",
-   "name": "Albert Camus",
-   "url": "https://www.nitch.com/notes/1653680075",
+   "id": "1566841202",
+   "name": "Jane Goodall",
+   "url": "https://www.nitch.com/notes/1566841202",
    "imgs": [
-    "https://www.nitch.com/content/notes/1653680075-0.jpg",
-    "https://www.nitch.com/content/notes/1653680075-1.jpg",
-    "https://www.nitch.com/content/notes/1653680075-2.jpg",
-    "https://www.nitch.com/content/notes/1653680075-3.jpg",
-    "https://www.nitch.com/content/notes/1653680075-4.jpg",
-    "https://www.nitch.com/content/notes/1653680075-5.jpg",
-    "https://www.nitch.com/content/notes/1653680075-6.jpg",
-    "https://www.nitch.com/content/notes/1653680075-7.jpg",
-    "https://www.nitch.com/content/notes/1653680075-8.jpg",
-    "https://www.nitch.com/content/notes/1653680075-9.jpg"
+    "https://www.nitch.com/content/notes/1566841202-0.jpg",
+    "https://www.nitch.com/content/notes/1566841202-1.jpg",
+    "https://www.nitch.com/content/notes/1566841202-2.jpg",
+    "https://www.nitch.com/content/notes/1566841202-3.jpg",
+    "https://www.nitch.com/content/notes/1566841202-4.jpg",
+    "https://www.nitch.com/content/notes/1566841202-5.jpg",
+    "https://www.nitch.com/content/notes/1566841202-6.jpg",
+    "https://www.nitch.com/content/notes/1566841202-7.jpg",
+    "https://www.nitch.com/content/notes/1566841202-8.jpg",
+    "https://www.nitch.com/content/notes/1566841202-9.jpg"
    ]
   }
  },
@@ -953,7 +953,7 @@
    "https://metrograph.com/the-day-she-arrives-he-returns/"
   ]
  },
- "made": "2027-01-01",
+ "made": "2027-01-02",
  "vishwakosh": {
   "date": "2026-12-26",
   "pool": [
@@ -1222,8 +1222,64 @@
   ]
  },
  "quiet": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "list": [
+   {
+    "url": "https://hindi.mongabay.com/2026/12/14/life-of-dholes-in-songs-folktales-and-local-knowledge/",
+    "title": "गीतों, लोककथाओं और स्थानीय ज्ञान में ढोलों की ज़िंदगी",
+    "s": "मोंगाबे हिन्दी",
+    "k": "india",
+    "lang": "hi",
+    "date": "2027-01-02"
+   },
+   {
+    "url": "https://india.mongabay.com/2026/12/between-mineral-riches-and-denied-rights-adivasis-protest/",
+    "title": "Between mineral riches and denied rights, Adivasis protest",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2027-01-02"
+   },
+   {
+    "url": "https://india.mongabay.com/2026/12/a-new-jungle-cat-captured-on-camera-spotlights-melanism-in-wildcats/",
+    "title": "A new jungle cat captured on camera spotlights melanism in wildcats",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2027-01-02"
+   },
+   {
+    "url": "https://india.mongabay.com/short-article/2026/12/the-deer-that-can-outweigh-a-lion/",
+    "title": "The deer that can outweigh a lion",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2027-01-02"
+   },
+   {
+    "url": "https://india.mongabay.com/2026/12/coal-mine-blast-raises-questions-over-worker-safety-and-mine-allocation/",
+    "title": "Coal mine blast raises questions about safety and mine allocation",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2027-01-02"
+   },
+   {
+    "url": "https://india.mongabay.com/2026/12/food-faith-and-waste-lead-to-darjeelings-monkey-troubles/",
+    "title": "Food, faith and waste lead to Darjeeling’s monkey troubles",
+    "s": "Mongabay India",
+    "k": "india",
+    "lang": "en",
+    "date": "2027-01-02"
+   },
+   {
+    "url": "https://globalvoices.org/2027/01/01/south-african-journalist-paula-slier-discusses-gender-based-harassment-and-online-abuse/",
+    "title": "South African journalist Paula Slier discusses gender-based harassment and online abuse",
+    "s": "Global Voices",
+    "k": "world",
+    "lang": "en",
+    "date": "2027-01-01"
+   },
    {
     "url": "https://india.mongabay.com/2027/01/elusive-bird-hodgsons-frogmouth-recorded-after-75-years/",
     "title": "Elusive bird Hodgson’s frogmouth recorded after 75 years",
@@ -1470,54 +1526,6 @@
     "s": "Global Voices",
     "k": "world",
     "lang": "en",
-    "date": "2026-12-31"
-   },
-   {
-    "url": "https://hindi.mongabay.com/2026/12/31/maharashtra-kirkasal-village-water-conservation/",
-    "title": "जब पानी बचाने के लिए एकजुट हुआ पूरा गांव",
-    "s": "मोंगाबे हिन्दी",
-    "k": "india",
-    "lang": "hi",
-    "date": "2026-12-31"
-   },
-   {
-    "url": "https://hindi.mongabay.com/2026/12/21/three-years-later-aravalli-green-belt-remains-confined-to-paper/",
-    "title": "तीन साल बाद भी कागज़ों में सिमटी अरावली की हरित पट्टी",
-    "s": "मोंगाबे हिन्दी",
-    "k": "india",
-    "lang": "hi",
-    "date": "2026-12-31"
-   },
-   {
-    "url": "https://hindi.mongabay.com/2026/12/18/west-bengal-coal-mine-explosion-claims-lives-of-several-workers/",
-    "title": "पश्चिम बंगाल की कोयला खदान में विस्फोट, कई श्रमिकों की गई जान",
-    "s": "मोंगाबे हिन्दी",
-    "k": "india",
-    "lang": "hi",
-    "date": "2026-12-31"
-   },
-   {
-    "url": "https://hindi.mongabay.com/2026/12/17/caught-escaped-tiger-but-wildlife-conservation-communication-gaps-exposed/",
-    "title": "पकड़ा गया भागा हुआ बाघ, पर वन्यजीव संरक्षण और संवाद की खामियाँ उजागर",
-    "s": "मोंगाबे हिन्दी",
-    "k": "india",
-    "lang": "hi",
-    "date": "2026-12-31"
-   },
-   {
-    "url": "https://hindi.mongabay.com/2026/12/16/rising-temperatures-and-unpredictable-rainfall-put-indias-tea-industry-under-pressure/",
-    "title": "चाय की प्याली में उबालः बेमौसम बारिश, गर्मी से उत्पादक बेहाल",
-    "s": "मोंगाबे हिन्दी",
-    "k": "india",
-    "lang": "hi",
-    "date": "2026-12-31"
-   },
-   {
-    "url": "https://hindi.mongabay.com/2026/12/15/tigress-translocation-in-buxa-leads-to-tourism-restrictions-villagers-protest-2/",
-    "title": "बक्सा में बाघिन की वापसी के बाद पर्यटन पर पाबंदी, ग्रामीणों का विरोध",
-    "s": "मोंगाबे हिन्दी",
-    "k": "india",
-    "lang": "hi",
     "date": "2026-12-31"
    },
    {
@@ -1823,14 +1831,6 @@
     "k": "world",
     "lang": "en",
     "date": "2026-12-29"
-   },
-   {
-    "url": "https://globalvoices.org/2026/12/28/the-urgent-need-for-legal-reform-equal-protection-and-justice-for-marital-rape-survivors-in-nepal/",
-    "title": "The urgent need for legal reform, equal protection, and justice for marital rape survivors in Nepal",
-    "s": "Global Voices",
-    "k": "world",
-    "lang": "en",
-    "date": "2026-12-28"
    },
    {
     "url": "https://www.theguardian.com/environment/2026/dec/25/italy-town-votes-bees-rights-first-europe",
